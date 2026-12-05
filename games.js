@@ -138,21 +138,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "basketball-stars",
-    "name": "Basketball Stars",
-    "category": "Multiplayer",
-    "popularity": 83,
-    "added": "2026-11-18",
-    "emoji": "🏀",
-    "colors": [
-      "#ff8a3d",
-      "#6a2ec7"
-    ],
-    "desc": "Partidas rápidas de basquete 1 contra 1, contra o computador ou um amigo.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "tetris",
     "name": "Tetris",
     "category": "Puzzle",

@@ -178,3 +178,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .ce-body input[type=file]{font-size:.84rem}
 .ce-msg{font-size:.84rem;color:#b9a8ff}
 .ce-note{font-size:.78rem;color:#7f88a1}
+
+
+/* anúncios */
+.ad{margin:36px 0;text-align:center;min-height:90px}
+.ad-label{display:block;margin-bottom:6px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#6f7891}

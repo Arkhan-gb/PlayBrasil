@@ -48,21 +48,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "2048",
-    "name": "2048",
-    "category": "Puzzle",
-    "popularity": 90,
-    "added": "2026-10-21",
-    "emoji": "🔢",
-    "colors": [
-      "#ffb03b",
-      "#c4501f"
-    ],
-    "desc": "Deslize e combine blocos iguais até chegar ao número 2048.",
-    "cover": "img/2048.jpg?v=1796510346055",
-    "url": ""
-  },
-  {
     "id": "plants-vs-zombies",
     "name": "Plants vs. Zombies",
     "category": "Estratégia",

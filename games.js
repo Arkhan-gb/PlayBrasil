@@ -48,21 +48,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "plants-vs-zombies",
-    "name": "Plants vs. Zombies",
-    "category": "Estratégia",
-    "popularity": 92,
-    "added": "2026-11-05",
-    "emoji": "🌻",
-    "colors": [
-      "#6fd35b",
-      "#1f6b3a"
-    ],
-    "desc": "Plante defensores no jardim e segure a invasão de zumbis até o amanhecer.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "worlds-hardest-game",
     "name": "World's Hardest Game",
     "category": "Ação",

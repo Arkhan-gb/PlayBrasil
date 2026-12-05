@@ -61,20 +61,5 @@ const GAMES = /*GAMES*/[
     "desc": "Encaixe as peças que caem, complete linhas e aguente o ritmo que acelera.",
     "cover": "",
     "url": ""
-  },
-  {
-    "id": "super-mario-63",
-    "name": "Super Mario 63",
-    "category": "Plataforma",
-    "popularity": 86,
-    "added": "2026-10-14",
-    "emoji": "⭐",
-    "colors": [
-      "#ff5252",
-      "#2b4fd6"
-    ],
-    "desc": "Fã-game de plataforma com dezenas de fases, poderes e chefes para explorar.",
-    "cover": "",
-    "url": ""
   }
 ]/*END*/;

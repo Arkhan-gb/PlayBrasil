@@ -148,3 +148,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   .logo span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* busca com sugestões */
+.suggest{position:absolute;top:calc(100% + 10px);right:0;width:min(420px,calc(100vw - 32px));padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.55);z-index:60}
+.sg-item{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;transition:background .15s}
+.sg-item.on{background:rgba(130,101,255,.2)}
+.sg-item img{width:64px;height:40px;object-fit:cover;border-radius:8px;flex:none;background:var(--surface-2)}
+.sg-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.sg-text strong{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-text mark{background:none;color:#b9a8ff}
+.sg-text small{color:var(--muted);font-size:.76rem}
+.sg-pop{font-size:.76rem;color:var(--muted);flex:none}
+.sg-all{display:block;margin-top:4px;padding:10px 8px 6px;border-top:1px solid var(--line);color:var(--blue);font-size:.86rem;text-align:center}
+.sg-all:hover{text-decoration:underline}
+.sg-empty{padding:14px 10px;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.suggest{left:0;right:auto}}
+
+/* editor de capa */
+.cover-edit{margin-top:24px;max-width:560px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.cover-edit summary{cursor:pointer;padding:12px 16px;font-size:.9rem;color:var(--muted);list-style:none}
+.cover-edit summary::-webkit-details-marker{display:none}
+.cover-edit summary:hover{color:var(--text)}
+.ce-body{display:grid;gap:14px;padding:0 16px 16px}
+.ce-body label{display:grid;gap:6px;font-size:.84rem;color:var(--muted)}
+.ce-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ce-body input[type=url]{flex:1;min-width:200px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);outline:none}
+.ce-body input[type=url]:focus{border-color:var(--violet)}
+.ce-body input[type=file]{font-size:.84rem}
+.ce-msg{font-size:.84rem;color:#b9a8ff}
+.ce-note{font-size:.78rem;color:#7f88a1}

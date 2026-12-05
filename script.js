@@ -3,6 +3,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const page = document.body.dataset.page;
   const params = new URLSearchParams(location.search);
+
+  /* ---------- ANÚNCIOS (Google AdSense) ----------
+   * Preencha depois que o AdSense aprovar o seu site.
+   * client: seu ID de editor, ex.: "ca-pub-1234567890123456"
+   * slots:  IDs dos blocos de anúncio criados no painel do AdSense.
+   * Com client vazio, nenhum anúncio é carregado e nenhum espaço fica reservado. */
+  const ADS = { client: "", slots: { home: "", catalog: "", game: "" } };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
@@ -67,6 +74,33 @@
         <p>${esc(g.desc)}</p>
         ${date ? `<span class="date">Adicionado em ${fmtDate(g.added)}</span>` : ""}
       </div></article>`;
+  }
+
+  let adsLoaded = false;
+  const adSlot = name => !ADS.client || !ADS.slots[name] ? "" :
+    `<div class="ad"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(ADS.slots[name])}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
+  function loadAds() {
+    if (!ADS.client) return;
+    if (!adsLoaded) {
+      adsLoaded = true;
+      const s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADS.client);
+      document.head.appendChild(s);
+    }
+    document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(() => {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+    });
+  }
+
+  /* ---------- tela cheia em about:blank ---------- */
+  function openInBlank(g) {
+    const w = window.open("about:blank", "_blank");
+    if (!w) return false;
+    w.document.open();
+    w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(g.name)}</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}button{position:fixed;top:10px;right:10px;z-index:2;opacity:.25;border:0;border-radius:8px;padding:8px 12px;background:#8265ff;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}button:hover{opacity:1}</style></head><body><iframe src="${esc(g.url)}" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe><button id="f" type="button">Tela cheia</button><script>document.getElementById("f").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}}<\/script></body></html>`);
+    w.document.close();
+    return true;
   }
 
   function mountChrome() {
@@ -142,6 +176,9 @@
         <span class="ic" aria-hidden="true">${c.icon}</span><strong>${c.name}</strong><span>${n} ${n === 1 ? "jogo" : "jogos"}</span></a>`;
     }).join("");
     $("#recent").innerHTML = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4).map(g => card(g, { date: true })).join("");
+    const ad = adSlot("home");
+    if (ad) $("#popular").closest("section").insertAdjacentHTML("afterend", `<div class="wrap">${ad}</div>`);
+    loadAds();
   }
 
   /* ---------- catálogo ---------- */
@@ -192,7 +229,10 @@
     $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderCatalog(); });
     $("#favOnly").addEventListener("click", () => { state.fav = !state.fav; renderCatalog(); });
     $("#clear").addEventListener("click", () => { Object.assign(state, { q: "", cat: "", fav: false }); $("#q").value = ""; renderCatalog(); });
+    const ad = adSlot("catalog");
+    if (ad) $("#grid").insertAdjacentHTML("afterend", ad);
     renderCatalog();
+    loadAds();
   }
 
   /* ---------- editor de capa (salvo neste navegador) ---------- */
@@ -236,6 +276,7 @@
       <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
         <span style="display:flex;gap:10px;align-items:center">${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
       <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>🔥 Popularidade ${g.popularity}</span><span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      ${adSlot("game")}
       <details class="cover-edit" ${keepOpen ? "open" : ""}><summary>Editar capa</summary>
         <div class="ce-body">
           <label>Endereço da imagem<div class="ce-row"><input type="url" id="coverUrl" placeholder="https://… ou img/${g.id}.jpg"><button class="btn small" id="coverApply" type="button">Aplicar</button></div></label>
@@ -247,6 +288,7 @@
 
     const box = $("#player");
     $("#fs").addEventListener("click", () => {
+      if (g.url && openInBlank(g)) return;
       if (document.fullscreenElement) return document.exitFullscreen();
       if (box.classList.contains("fs-fallback")) return box.classList.remove("fs-fallback");
       const req = box.requestFullscreen || box.webkitRequestFullscreen;
@@ -264,6 +306,7 @@
       try { done(Covers.set(g.id, await fileToCover(f))); } catch { renderGame("Não consegui ler essa imagem.", true); }
     });
     $("#coverReset").addEventListener("click", () => { Covers.remove(g.id); renderGame("Capa original restaurada.", true); });
+    loadAds();
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = $("#player"); if (p) p.classList.remove("fs-fallback"); } });
 

@@ -14,28 +14,40 @@
     heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>'
   };
 
-  /* ---------- favoritos (localStorage, com fallback em memória) ---------- */
+  /* ---------- armazenamento local (favoritos e capas editadas) ---------- */
+  function store(key, fallback) {
+    let mem = fallback;
+    return {
+      get() { try { const v = JSON.parse(localStorage.getItem(key)); if (v && typeof v === "object") return v; } catch {} return mem; },
+      set(v) { mem = v; try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch { return false; } }
+    };
+  }
+  const favStore = store("playhub:favorites", []);
   const Favs = {
-    key: "playhub:favorites", mem: [],
-    get() { try { const v = JSON.parse(localStorage.getItem(this.key)); if (Array.isArray(v)) return v; } catch {} return this.mem; },
-    has(id) { return this.get().includes(id); },
+    has: id => favStore.get().includes(id),
     toggle(id) {
-      const list = this.get().slice(), i = list.indexOf(id);
+      const list = favStore.get().slice(), i = list.indexOf(id);
       i < 0 ? list.push(id) : list.splice(i, 1);
-      this.mem = list;
-      try { localStorage.setItem(this.key, JSON.stringify(list)); } catch {}
+      favStore.set(list);
       return i < 0;
     }
   };
+  const coverStore = store("playhub:covers", {});
+  const Covers = {
+    get: id => coverStore.get()[id] || "",
+    set(id, src) { const all = { ...coverStore.get(), [id]: src }; return coverStore.set(all); },
+    remove(id) { const all = { ...coverStore.get() }; delete all[id]; coverStore.set(all); }
+  };
 
-  /* ---------- capas: arte gerada quando não há imagem ou ela falha ---------- */
+  /* ---------- capas: personalizada > games.js > arte gerada ---------- */
   function art(g) {
     const [a, b] = g.colors;
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='640' height='400' fill='url(#g)'/><circle cx='540' cy='70' r='190' fill='#fff' opacity='.09'/><circle cx='60' cy='400' r='200' fill='#000' opacity='.2'/><rect x='-40' y='300' width='720' height='24' fill='#fff' opacity='.06' transform='rotate(-8 320 300)'/><text x='320' y='215' font-size='150' text-anchor='middle' dominant-baseline='middle'>${g.emoji}</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
+  const coverSrc = g => Covers.get(g.id) || g.cover || art(g);
   const cover = (g, cls = "", eager = false) =>
-    `<img class="${cls}" src="${esc(g.cover || art(g))}" alt="Capa de ${esc(g.name)}" ${eager ? "" : 'loading="lazy"'} data-art="${esc(g.id)}">`;
+    `<img class="${cls}" src="${esc(coverSrc(g))}" alt="Capa de ${esc(g.name)}" ${eager ? "" : 'loading="lazy"'} data-art="${esc(g.id)}">`;
   document.addEventListener("error", e => {
     const el = e.target;
     if (el.tagName === "IMG" && el.dataset.art && !el.dataset.failed) {
@@ -58,17 +70,54 @@
   }
 
   function mountChrome() {
-    const favView = page === "games" && params.get("fav") === "1";
-    const cur = (name) => (name === "Início" && page === "home") || (name === "Favoritos" && favView) ||
-      (name === "Jogos" && (page === "game" || (page === "games" && !favView))) ? ' aria-current="page"' : "";
-    const links = [["Início", "index.html"], ["Jogos", "games.html"], ["Categorias", "index.html#categorias"], ["Favoritos", "games.html?fav=1"]];
+    const links = [["Início", "index.html", page === "home"], ["Jogos", "games.html", page === "games" || page === "game"]];
     $("#site-header").innerHTML = `<header class="site-header"><div class="bar">
       <a class="logo" href="index.html" aria-label="PLAYHUB — início">${ICONS.pad}<span>PLAYHUB</span></a>
-      <nav class="nav" aria-label="Principal">${links.map(([n, h]) => `<a href="${h}"${cur(n)}>${n}</a>`).join("")}</nav>
-      <form class="search" role="search" action="games.html">${ICONS.search}
-        <input type="search" name="q" id="q" placeholder="Buscar jogos" autocomplete="off" aria-label="Buscar jogos" value="${esc(params.get("q") || "")}">
+      <nav class="nav" aria-label="Principal">${links.map(([n, h, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
+      <form class="search" role="search" action="games.html" autocomplete="off">${ICONS.search}
+        <input type="search" name="q" id="q" placeholder="Buscar jogos" aria-label="Buscar jogos" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" value="${esc(params.get("q") || "")}">
+        <div class="suggest" id="suggest" role="listbox" hidden></div>
       </form></div></header>`;
     $("#site-footer").innerHTML = `<footer><div class="wrap"><span>PLAYHUB — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
+  }
+
+  /* ---------- busca com sugestões enquanto digita ---------- */
+  function initSearch(onChange) {
+    const input = $("#q"), box = $("#suggest"), form = $(".search");
+    let active = -1;
+    const rows = () => [...box.querySelectorAll(".sg-item")];
+    const close = () => { box.hidden = true; active = -1; input.setAttribute("aria-expanded", "false"); };
+    const setActive = i => { rows().forEach((el, n) => el.classList.toggle("on", n === i)); active = i; };
+    const hl = (name, q) => {
+      const i = norm(name).indexOf(q);
+      return i < 0 ? esc(name) : esc(name.slice(0, i)) + "<mark>" + esc(name.slice(i, i + q.length)) + "</mark>" + esc(name.slice(i + q.length));
+    };
+    function open() {
+      const raw = input.value.trim(), q = norm(raw);
+      if (!q) return close();
+      const hits = GAMES.map(g => {
+        const i = norm(g.name).indexOf(q);
+        return { g, score: i === 0 ? 0 : i > 0 ? 1 : norm(g.category).includes(q) ? 2 : 9 };
+      }).filter(x => x.score < 9).sort((a, b) => a.score - b.score || b.g.popularity - a.g.popularity).slice(0, 6);
+      box.innerHTML = hits.length
+        ? hits.map(({ g }) => `<a class="sg-item" role="option" href="game.html?id=${g.id}"><img src="${esc(coverSrc(g))}" alt="" data-art="${g.id}"><span class="sg-text"><strong>${hl(g.name, q)}</strong><small>${esc(g.category)}</small></span><span class="sg-pop">🔥 ${g.popularity}</span></a>`).join("") +
+          `<a class="sg-all" href="games.html?q=${encodeURIComponent(raw)}">Ver todos os resultados</a>`
+        : `<div class="sg-empty">Nenhum jogo encontrado para “${esc(raw)}”</div>`;
+      box.hidden = false; active = -1;
+      input.setAttribute("aria-expanded", "true");
+    }
+    input.addEventListener("input", () => { open(); onChange && onChange(input.value); });
+    input.addEventListener("focus", open);
+    input.addEventListener("keydown", e => {
+      const r = rows();
+      if (e.key === "ArrowDown" && r.length) { e.preventDefault(); setActive((active + 1) % r.length); }
+      else if (e.key === "ArrowUp" && r.length) { e.preventDefault(); setActive((active - 1 + r.length) % r.length); }
+      else if (e.key === "Enter" && active >= 0) { e.preventDefault(); location.href = r[active].href; }
+      else if (e.key === "Escape") close();
+    });
+    box.addEventListener("mousemove", e => { const el = e.target.closest(".sg-item"); if (el) setActive(rows().indexOf(el)); });
+    document.addEventListener("click", e => { if (!form.contains(e.target)) close(); });
+    form.addEventListener("submit", e => { if (onChange) { e.preventDefault(); onChange(input.value); close(); } });
   }
 
   document.addEventListener("click", e => {
@@ -109,7 +158,7 @@
     if (state.sort !== "az") p.set("sort", state.sort);
     if (state.fav) p.set("fav", "1");
     const s = p.toString();
-    history.replaceState(null, "", s ? "?" + s : location.pathname);
+    try { history.replaceState(null, "", s ? "?" + s : location.pathname); } catch {}
   }
   function renderCatalog() {
     const q = norm(state.q.trim());
@@ -123,9 +172,9 @@
     const empty = !list.length;
     $("#empty").hidden = !empty;
     if (empty) {
-      const noFavs = state.fav && !Favs.get().length && !state.q && !state.cat;
-      $("#emptyTitle").textContent = noFavs ? "Você ainda não tem favoritos" : "Nenhum jogo encontrado";
-      $("#emptyText").textContent = noFavs ? "Toque no coração de um jogo para salvá-lo aqui." : "Tente outro nome, escolha outra categoria ou limpe os filtros.";
+      const none = state.fav && !favStore.get().length && !state.q && !state.cat;
+      $("#emptyTitle").textContent = none ? "Você ainda não tem favoritos" : "Nenhum jogo encontrado";
+      $("#emptyText").textContent = none ? "Toque no coração de um jogo para salvá-lo aqui." : "Tente outro nome, escolha outra categoria ou limpe os filtros.";
     }
     document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.cat === state.cat));
     $("#favOnly").setAttribute("aria-pressed", state.fav);
@@ -137,20 +186,37 @@
     state.cat = CATEGORIES.some(c => c.name === params.get("cat")) ? params.get("cat") : "";
     state.sort = sorters[params.get("sort")] ? params.get("sort") : "az";
     state.fav = params.get("fav") === "1";
-    $("#chips").innerHTML = [{ name: "" , label: "Todas" }, ...CATEGORIES.map(c => ({ name: c.name, label: c.name }))]
+    $("#chips").innerHTML = [{ name: "", label: "Todas" }, ...CATEGORIES.map(c => ({ name: c.name, label: c.name }))]
       .map(c => `<button class="chip" type="button" data-cat="${c.name}" aria-pressed="false">${c.label}</button>`).join("");
     $("#chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { state.cat = c.dataset.cat; renderCatalog(); } });
     $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderCatalog(); });
     $("#favOnly").addEventListener("click", () => { state.fav = !state.fav; renderCatalog(); });
     $("#clear").addEventListener("click", () => { Object.assign(state, { q: "", cat: "", fav: false }); $("#q").value = ""; renderCatalog(); });
-    const form = $(".search");
-    form.addEventListener("submit", e => { e.preventDefault(); state.q = $("#q").value; renderCatalog(); });
-    $("#q").addEventListener("input", e => { state.q = e.target.value; renderCatalog(); });
     renderCatalog();
   }
 
+  /* ---------- editor de capa (salvo neste navegador) ---------- */
+  function fileToCover(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onerror = reject;
+      r.onload = () => {
+        const im = new Image();
+        im.onerror = reject;
+        im.onload = () => {
+          const s = Math.min(1, 900 / im.width), c = document.createElement("canvas");
+          c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", 0.82));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
   /* ---------- página do jogo ---------- */
-  function renderGame() {
+  function renderGame(msg = "", keepOpen = false) {
     const g = byId(params.get("id"));
     const view = $("#gameView");
     if (!g) {
@@ -170,20 +236,39 @@
       <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
         <span style="display:flex;gap:10px;align-items:center">${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
       <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>🔥 Popularidade ${g.popularity}</span><span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      <details class="cover-edit" ${keepOpen ? "open" : ""}><summary>Editar capa</summary>
+        <div class="ce-body">
+          <label>Endereço da imagem<div class="ce-row"><input type="url" id="coverUrl" placeholder="https://… ou img/${g.id}.jpg"><button class="btn small" id="coverApply" type="button">Aplicar</button></div></label>
+          <label>Ou envie um arquivo<input type="file" id="coverFile" accept="image/*"></label>
+          <div class="ce-row"><button class="btn ghost small" id="coverReset" type="button">Voltar à capa original</button><span class="ce-msg" id="coverMsg" role="status">${esc(msg)}</span></div>
+          <p class="ce-note">A capa editada aqui fica salva só neste navegador. Para todos verem, coloque o caminho no campo <code>cover</code> deste jogo em games.js.</p>
+        </div></details>
       <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
+
     const box = $("#player");
-    const exit = () => box.classList.remove("fs-fallback");
     $("#fs").addEventListener("click", () => {
       if (document.fullscreenElement) return document.exitFullscreen();
-      if (box.classList.contains("fs-fallback")) return exit();
+      if (box.classList.contains("fs-fallback")) return box.classList.remove("fs-fallback");
       const req = box.requestFullscreen || box.webkitRequestFullscreen;
-      req ? req.call(box).catch(() => box.classList.add("fs-fallback")) : box.classList.add("fs-fallback");
+      req ? Promise.resolve(req.call(box)).catch(() => box.classList.add("fs-fallback")) : box.classList.add("fs-fallback");
     });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") exit(); });
+    const done = ok => renderGame(ok ? "Capa atualizada." : "Não foi possível salvar. A imagem pode ser grande demais ou o navegador bloqueou o armazenamento.", true);
+    $("#coverApply").addEventListener("click", () => {
+      const v = $("#coverUrl").value.trim();
+      if (!v) return renderGame("Cole o endereço de uma imagem.", true);
+      done(Covers.set(g.id, v));
+    });
+    $("#coverFile").addEventListener("change", async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try { done(Covers.set(g.id, await fileToCover(f))); } catch { renderGame("Não consegui ler essa imagem.", true); }
+    });
+    $("#coverReset").addEventListener("click", () => { Covers.remove(g.id); renderGame("Capa original restaurada.", true); });
   }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = $("#player"); if (p) p.classList.remove("fs-fallback"); } });
 
   mountChrome();
-  if (page === "home") renderHome();
-  if (page === "games") initCatalog();
-  if (page === "game") renderGame();
+  if (page === "home") { initSearch(); renderHome(); }
+  if (page === "games") { initSearch(v => { state.q = v; renderCatalog(); }); initCatalog(); }
+  if (page === "game") { initSearch(); renderGame(); }
 })();

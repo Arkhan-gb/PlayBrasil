@@ -93,21 +93,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "cookie-clicker",
-    "name": "Cookie Clicker",
-    "category": "Simulação",
-    "popularity": 91,
-    "added": "2026-10-02",
-    "emoji": "🍪",
-    "colors": [
-      "#d9955a",
-      "#6b3a22"
-    ],
-    "desc": "Clique, compre melhorias e construa um império de biscoitos.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "retro-bowl",
     "name": "Retro Bowl",
     "category": "Simulação",

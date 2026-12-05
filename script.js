@@ -1,0 +1,189 @@
+/* PLAYHUB — lógica compartilhada por todas as páginas */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const page = document.body.dataset.page;
+  const params = new URLSearchParams(location.search);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+  const byId = id => GAMES.find(g => g.id === id);
+
+  const ICONS = {
+    pad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.1 6A3 3 0 0 0 7 16.5L8 15h8l1 1.5a3 3 0 0 0 5.3-2.3l-1.1-6A4 4 0 0 0 17.3 5z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>'
+  };
+
+  /* ---------- favoritos (localStorage, com fallback em memória) ---------- */
+  const Favs = {
+    key: "playhub:favorites", mem: [],
+    get() { try { const v = JSON.parse(localStorage.getItem(this.key)); if (Array.isArray(v)) return v; } catch {} return this.mem; },
+    has(id) { return this.get().includes(id); },
+    toggle(id) {
+      const list = this.get().slice(), i = list.indexOf(id);
+      i < 0 ? list.push(id) : list.splice(i, 1);
+      this.mem = list;
+      try { localStorage.setItem(this.key, JSON.stringify(list)); } catch {}
+      return i < 0;
+    }
+  };
+
+  /* ---------- capas: arte gerada quando não há imagem ou ela falha ---------- */
+  function art(g) {
+    const [a, b] = g.colors;
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='640' height='400' fill='url(#g)'/><circle cx='540' cy='70' r='190' fill='#fff' opacity='.09'/><circle cx='60' cy='400' r='200' fill='#000' opacity='.2'/><rect x='-40' y='300' width='720' height='24' fill='#fff' opacity='.06' transform='rotate(-8 320 300)'/><text x='320' y='215' font-size='150' text-anchor='middle' dominant-baseline='middle'>${g.emoji}</text></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  const cover = (g, cls = "", eager = false) =>
+    `<img class="${cls}" src="${esc(g.cover || art(g))}" alt="Capa de ${esc(g.name)}" ${eager ? "" : 'loading="lazy"'} data-art="${esc(g.id)}">`;
+  document.addEventListener("error", e => {
+    const el = e.target;
+    if (el.tagName === "IMG" && el.dataset.art && !el.dataset.failed) {
+      el.dataset.failed = "1"; el.src = art(byId(el.dataset.art));
+    }
+  }, true);
+
+  /* ---------- componentes ---------- */
+  const favBtn = id => `<button class="fav" type="button" data-fav="${id}" aria-pressed="${Favs.has(id)}" aria-label="Favoritar ${esc(byId(id).name)}">${ICONS.heart}</button>`;
+  function card(g, { date = false } = {}) {
+    return `<article class="card">
+      <a class="card-cover" href="game.html?id=${g.id}" tabindex="-1" aria-hidden="true">${cover(g)}<span class="pop">🔥 ${g.popularity}</span></a>
+      ${favBtn(g.id)}
+      <div class="card-body">
+        <a class="card-title" href="game.html?id=${g.id}">${esc(g.name)}</a>
+        <span class="cat">${esc(g.category)}</span>
+        <p>${esc(g.desc)}</p>
+        ${date ? `<span class="date">Adicionado em ${fmtDate(g.added)}</span>` : ""}
+      </div></article>`;
+  }
+
+  function mountChrome() {
+    const favView = page === "games" && params.get("fav") === "1";
+    const cur = (name) => (name === "Início" && page === "home") || (name === "Favoritos" && favView) ||
+      (name === "Jogos" && (page === "game" || (page === "games" && !favView))) ? ' aria-current="page"' : "";
+    const links = [["Início", "index.html"], ["Jogos", "games.html"], ["Categorias", "index.html#categorias"], ["Favoritos", "games.html?fav=1"]];
+    $("#site-header").innerHTML = `<header class="site-header"><div class="bar">
+      <a class="logo" href="index.html" aria-label="PLAYHUB — início">${ICONS.pad}<span>PLAYHUB</span></a>
+      <nav class="nav" aria-label="Principal">${links.map(([n, h]) => `<a href="${h}"${cur(n)}>${n}</a>`).join("")}</nav>
+      <form class="search" role="search" action="games.html">${ICONS.search}
+        <input type="search" name="q" id="q" placeholder="Buscar jogos" autocomplete="off" aria-label="Buscar jogos" value="${esc(params.get("q") || "")}">
+      </form></div></header>`;
+    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>PLAYHUB — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-fav]");
+    if (!b) return;
+    const on = Favs.toggle(b.dataset.fav);
+    document.querySelectorAll(`[data-fav="${b.dataset.fav}"]`).forEach(x => x.setAttribute("aria-pressed", on));
+    if (page === "games" && state.fav) renderCatalog();
+  });
+
+  /* ---------- início ---------- */
+  function renderHome() {
+    const f = GAMES.find(g => g.featured) || GAMES[0];
+    $("#hero").innerHTML = `${cover(f, "hero-art", true)}<div class="wrap"><div class="hero-copy">
+      <span class="badge">★ Em destaque · ${esc(f.category)}</span>
+      <h1>${esc(f.name)}</h1><p>${esc(f.desc)}</p>
+      <div class="actions"><a class="btn" href="game.html?id=${f.id}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div></div>`;
+    $("#popular").innerHTML = [...GAMES].sort((a, b) => b.popularity - a.popularity).slice(0, 8).map(g => card(g)).join("");
+    $("#cats").innerHTML = CATEGORIES.map(c => {
+      const n = GAMES.filter(g => g.category === c.name).length;
+      return `<a class="cat-tile" href="games.html?cat=${encodeURIComponent(c.name)}" style="--c1:${c.colors[0]};--c2:${c.colors[1]}">
+        <span class="ic" aria-hidden="true">${c.icon}</span><strong>${c.name}</strong><span>${n} ${n === 1 ? "jogo" : "jogos"}</span></a>`;
+    }).join("");
+    $("#recent").innerHTML = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4).map(g => card(g, { date: true })).join("");
+  }
+
+  /* ---------- catálogo ---------- */
+  const state = { q: "", cat: "", sort: "az", fav: false };
+  const sorters = {
+    az: (a, b) => a.name.localeCompare(b.name, "pt-BR"),
+    pop: (a, b) => b.popularity - a.popularity,
+    new: (a, b) => b.added.localeCompare(a.added)
+  };
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q);
+    if (state.cat) p.set("cat", state.cat);
+    if (state.sort !== "az") p.set("sort", state.sort);
+    if (state.fav) p.set("fav", "1");
+    const s = p.toString();
+    history.replaceState(null, "", s ? "?" + s : location.pathname);
+  }
+  function renderCatalog() {
+    const q = norm(state.q.trim());
+    const list = GAMES.filter(g =>
+      (!state.cat || g.category === state.cat) &&
+      (!state.fav || Favs.has(g.id)) &&
+      (!q || norm(g.name).includes(q) || norm(g.category).includes(q))
+    ).sort(sorters[state.sort]);
+    $("#grid").innerHTML = list.map(g => card(g)).join("");
+    $("#count").textContent = `${list.length} ${list.length === 1 ? "jogo encontrado" : "jogos encontrados"}`;
+    const empty = !list.length;
+    $("#empty").hidden = !empty;
+    if (empty) {
+      const noFavs = state.fav && !Favs.get().length && !state.q && !state.cat;
+      $("#emptyTitle").textContent = noFavs ? "Você ainda não tem favoritos" : "Nenhum jogo encontrado";
+      $("#emptyText").textContent = noFavs ? "Toque no coração de um jogo para salvá-lo aqui." : "Tente outro nome, escolha outra categoria ou limpe os filtros.";
+    }
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.cat === state.cat));
+    $("#favOnly").setAttribute("aria-pressed", state.fav);
+    $("#sort").value = state.sort;
+    syncUrl();
+  }
+  function initCatalog() {
+    state.q = params.get("q") || "";
+    state.cat = CATEGORIES.some(c => c.name === params.get("cat")) ? params.get("cat") : "";
+    state.sort = sorters[params.get("sort")] ? params.get("sort") : "az";
+    state.fav = params.get("fav") === "1";
+    $("#chips").innerHTML = [{ name: "" , label: "Todas" }, ...CATEGORIES.map(c => ({ name: c.name, label: c.name }))]
+      .map(c => `<button class="chip" type="button" data-cat="${c.name}" aria-pressed="false">${c.label}</button>`).join("");
+    $("#chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { state.cat = c.dataset.cat; renderCatalog(); } });
+    $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderCatalog(); });
+    $("#favOnly").addEventListener("click", () => { state.fav = !state.fav; renderCatalog(); });
+    $("#clear").addEventListener("click", () => { Object.assign(state, { q: "", cat: "", fav: false }); $("#q").value = ""; renderCatalog(); });
+    const form = $(".search");
+    form.addEventListener("submit", e => { e.preventDefault(); state.q = $("#q").value; renderCatalog(); });
+    $("#q").addEventListener("input", e => { state.q = e.target.value; renderCatalog(); });
+    renderCatalog();
+  }
+
+  /* ---------- página do jogo ---------- */
+  function renderGame() {
+    const g = byId(params.get("id"));
+    const view = $("#gameView");
+    if (!g) {
+      document.title = "Jogo não encontrado — PLAYHUB";
+      view.innerHTML = `<div class="empty"><div class="empty-icon">🕳️</div><h2>Jogo não encontrado</h2><p>O endereço pode estar incorreto ou o jogo foi removido do catálogo.</p><a class="btn" href="games.html">Ver todos os jogos</a></div>`;
+      return;
+    }
+    document.title = `${g.name} — PLAYHUB`;
+    const related = GAMES.filter(x => x.id !== g.id && x.category === g.category);
+    const more = related.concat(GAMES.filter(x => x.id !== g.id && x.category !== g.category).sort(sorters.pop)).slice(0, 4);
+    const player = g.url
+      ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe>`
+      : `<div class="placeholder">${cover(g, "", true)}<div><h2>Integração em breve</h2><p>${esc(g.name)} ainda não tem uma fonte de jogo configurada. Adicione a URL no campo <code>url</code> em games.js, respeitando as permissões de incorporação do jogo.</p></div></div>`;
+    view.innerHTML = `
+      <div class="game-head"><h1>${esc(g.name)}</h1>${favBtn(g.id)}</div>
+      <div class="player" id="player">${player}</div>
+      <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
+        <span style="display:flex;gap:10px;align-items:center">${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
+      <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>🔥 Popularidade ${g.popularity}</span><span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
+    const box = $("#player");
+    const exit = () => box.classList.remove("fs-fallback");
+    $("#fs").addEventListener("click", () => {
+      if (document.fullscreenElement) return document.exitFullscreen();
+      if (box.classList.contains("fs-fallback")) return exit();
+      const req = box.requestFullscreen || box.webkitRequestFullscreen;
+      req ? req.call(box).catch(() => box.classList.add("fs-fallback")) : box.classList.add("fs-fallback");
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") exit(); });
+  }
+
+  mountChrome();
+  if (page === "home") renderHome();
+  if (page === "games") initCatalog();
+  if (page === "game") renderGame();
+})();

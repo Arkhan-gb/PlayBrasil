@@ -63,21 +63,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "retro-bowl",
-    "name": "Retro Bowl",
-    "category": "Simulação",
-    "popularity": 85,
-    "added": "2026-11-22",
-    "emoji": "🏈",
-    "colors": [
-      "#4fb3ff",
-      "#1d3d9e"
-    ],
-    "desc": "Comande um time de futebol americano em estilo retrô: jogadas, contratações e temporadas.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "tetris",
     "name": "Tetris",
     "category": "Puzzle",

@@ -93,21 +93,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "moto-x3m",
-    "name": "Moto X3M",
-    "category": "Corrida",
-    "popularity": 89,
-    "added": "2026-09-25",
-    "emoji": "🏍️",
-    "colors": [
-      "#ffcf3f",
-      "#d2461e"
-    ],
-    "desc": "Manobras e saltos em pistas cheias de armadilhas, de olho no cronômetro.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "tetris",
     "name": "Tetris",
     "category": "Puzzle",

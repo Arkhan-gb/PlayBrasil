@@ -63,21 +63,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "fireboy-and-watergirl",
-    "name": "Fireboy and Watergirl",
-    "category": "Aventura",
-    "popularity": 88,
-    "added": "2026-09-18",
-    "emoji": "🔥",
-    "colors": [
-      "#ff6a3d",
-      "#1d7cf2"
-    ],
-    "desc": "Dupla cooperativa: cada personagem tem seus perigos e só juntos chegam à saída.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "worlds-hardest-game",
     "name": "World's Hardest Game",
     "category": "Ação",

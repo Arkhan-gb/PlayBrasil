@@ -15,21 +15,4 @@ const CATEGORIES = /*CATEGORIES*/[
   {"name":"Multiplayer","icon":"👥","colors":["#6f8cff","#8265ff"]}
 ]/*END*/;
 
-const GAMES = /*GAMES*/[
-  {
-    "id": "geometry-dash",
-    "name": "Geometry Dash",
-    "category": "Plataforma",
-    "popularity": 98,
-    "added": "2026-11-30",
-    "emoji": "🔷",
-    "colors": [
-      "#7b4dff",
-      "#1b2a8f"
-    ],
-    "featured": true,
-    "desc": "Pule, voe e desvie de espinhos em fases que seguem o ritmo da música.",
-    "cover": "",
-    "url": ""
-  }
-]/*END*/;
+const GAMES = /*GAMES*/[]/*END*/;

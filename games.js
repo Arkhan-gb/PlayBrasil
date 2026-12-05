@@ -31,20 +31,5 @@ const GAMES = /*GAMES*/[
     "desc": "Pule, voe e desvie de espinhos em fases que seguem o ritmo da música.",
     "cover": "",
     "url": ""
-  },
-  {
-    "id": "worlds-hardest-game",
-    "name": "World's Hardest Game",
-    "category": "Ação",
-    "popularity": 80,
-    "added": "2026-08-30",
-    "emoji": "🟥",
-    "colors": [
-      "#ff5d6c",
-      "#472b7a"
-    ],
-    "desc": "Leve o quadrado vermelho até a zona verde sem tocar nos círculos azuis.",
-    "cover": "",
-    "url": ""
   }
 ]/*END*/;

@@ -46,20 +46,5 @@ const GAMES = /*GAMES*/[
     "desc": "Leve o quadrado vermelho até a zona verde sem tocar nos círculos azuis.",
     "cover": "",
     "url": ""
-  },
-  {
-    "id": "tetris",
-    "name": "Tetris",
-    "category": "Puzzle",
-    "popularity": 93,
-    "added": "2026-12-02",
-    "emoji": "🟪",
-    "colors": [
-      "#9a6bff",
-      "#2e3fb8"
-    ],
-    "desc": "Encaixe as peças que caem, complete linhas e aguente o ritmo que acelera.",
-    "cover": "",
-    "url": ""
   }
 ]/*END*/;

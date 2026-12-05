@@ -33,21 +33,6 @@ const GAMES = /*GAMES*/[
     "url": ""
   },
   {
-    "id": "slope",
-    "name": "Slope",
-    "category": "Corrida",
-    "popularity": 94,
-    "added": "2026-11-12",
-    "emoji": "🟢",
-    "colors": [
-      "#16d6a0",
-      "#0b3d63"
-    ],
-    "desc": "Role uma bola em alta velocidade por uma rampa infinita cheia de obstáculos.",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "worlds-hardest-game",
     "name": "World's Hardest Game",
     "category": "Ação",

@@ -230,9 +230,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Controle a cobrinha, colete frutas e cresça cada vez mais sem bater nas paredes ou no próprio corpo. Um clássico simples e viciante que desafia seus reflexos!",
     "cover": "img/google-snake-game.jpg?v=1796579303772",
-    "url": "https://nite.games/embed/google-snake",
+    "url": "https://freeonlinegames.github.io/google-snake.html",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "minecraft",

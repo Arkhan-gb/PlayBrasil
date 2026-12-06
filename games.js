@@ -487,5 +487,21 @@ const GAMES = /*GAMES*/[
     "url": "https://cookieclickers.io/the-game/",
     "credit": "nite",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "worlds-hardest-game",
+    "name": "Worlds Hardest Game",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🛠️",
+    "colors": [
+      "#b6feb4",
+      "#fc0102"
+    ],
+    "desc": "Controle um pequeno quadrado por labirintos cheios de obstáculos, desvie dos perigos e alcance o final de cada fase. O desafio exige precisão, paciência e reflexos rápidos.",
+    "cover": "img/worlds-hardest-game.jpg?v=1796584288633",
+    "url": "https://iclouds.space/FLASH/swf.php?filename=the_worlds_hardest_game_ad.swf",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

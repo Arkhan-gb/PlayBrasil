@@ -28,7 +28,11 @@
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="games.js"></script>
-<script src="script.js"></script>
+<script>
+(function () {
+  function load(src, done) { var s = document.createElement("script"); s.src = src; s.onload = done; document.body.appendChild(s); }
+  load("games.js?v=" + Math.floor(Date.now() / 60000), function () { load("script.js"); });
+})();
+</script>
 </body>
 </html>

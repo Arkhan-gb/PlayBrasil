@@ -369,5 +369,22 @@ const GAMES = /*GAMES*/[
     "url": "https://tataedu23.github.io/g20/class-402/",
     "credit": "poki",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "fire-boy-and-water-girl",
+    "name": "Fire Boy and Water Girl",
+    "category": "Plataforma",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#f53b00",
+      "#33c2f4"
+    ],
+    "desc": "Controle dois personagens com habilidades diferentes, resolva puzzles e trabalhe em equipe para superar obstáculos, escapar de armadilhas e encontrar a saída de cada fase!",
+    "cover": "img/fire-boy-and-water-girl.jpg?v=1796580604347",
+    "url": "https://fireboy-and-watergirl.gitlab.io/file/",
+    "credit": "nite",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

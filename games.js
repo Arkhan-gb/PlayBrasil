@@ -420,5 +420,22 @@ const GAMES = /*GAMES*/[
     "url": "https://emupedia.net/emupedia-game-pvz/",
     "credit": "nite",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "happy-wheels",
+    "name": "Happy Wheels",
+    "category": "Estratégia",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "♟️",
+    "colors": [
+      "#65cafe",
+      "#f98385"
+    ],
+    "desc": "Supere pistas cheias de obstáculos, armadilhas e desafios malucos usando diferentes personagens e veículos em fases imprevisíveis!",
+    "cover": "img/happy-wheels.jpg?v=1796581448021",
+    "url": "https://happy-wheels-online.github.io/file/",
+    "credit": "nite",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

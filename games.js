@@ -94,9 +94,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Enfrente desafios intensos em um mundo inspirado nos desenhos animados clássicos, derrote chefes criativos e teste suas habilidades em uma aventura cheia de ação e diversão.",
     "cover": "img/cuphead.jpg?v=1796578092173",
-    "url": "https://nite.games/embed/cuphead",
+    "url": "https://gnhustgames.org/cuphead-source/",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "super-mario-bros",

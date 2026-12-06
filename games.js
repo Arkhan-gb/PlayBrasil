@@ -15,4 +15,20 @@ const CATEGORIES = /*CATEGORIES*/[
   {"name":"Multiplayer","icon":"👥","colors":["#6f8cff","#8265ff"]}
 ]/*END*/;
 
-const GAMES = /*GAMES*/[]/*END*/;
+const GAMES = /*GAMES*/[
+  {
+    "id": "gta-v",
+    "name": "gta V",
+    "category": "Aventura",
+    "popularity": 99,
+    "added": "2026-12-06",
+    "emoji": "🧭",
+    "colors": [
+      "#2dd4a7",
+      "#0e7c86"
+    ],
+    "desc": "Um jogo de mapa aberto, onde tudo é liberado",
+    "cover": "",
+    "url": ""
+  }
+]/*END*/;

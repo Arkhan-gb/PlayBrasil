@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gx3kHXdekYtJ9bH2+r/gLCIEsK7zS7nUjk8hDmTfF/o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style id="fb">html{display:none}</style>
 <title>Painel — Play Brasil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +51,7 @@ button:disabled{opacity:.55;cursor:wait}
       <label class="f">Repositório<input id="cRepo" placeholder="PlayBrasil" autocomplete="off"></label>
       <label class="f">Branch<input id="cBranch" value="main" autocomplete="off"></label>
       <label class="f">Token de acesso<input id="cToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+      <label class="check full"><input id="cRem" type="checkbox"> Lembrar neste aparelho (menos seguro; deixe desmarcado em aparelho compartilhado)</label>
     </div>
     <div class="row"><button class="btn" id="cSave" type="button">Conectar</button><button class="btn ghost" id="cOut" type="button">Desconectar</button><span class="status" id="cMsg" role="status"></span></div>
   </section>
@@ -92,11 +96,13 @@ button:disabled{opacity:.55;cursor:wait}
 </main>
 
 <script>
+  if (window.top !== window.self) throw new Error("Esta página não pode ser aberta dentro de outra."); else document.getElementById("fb").remove();
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const KEY = "playhub:admin";
-  let cfg = {}; try { cfg = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  let cfg = {}; try { cfg = JSON.parse(sessionStorage.getItem(KEY) || localStorage.getItem(KEY)) || {}; } catch {}
+  const forget = () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch {} };
   let data = { raw: "", sha: "", games: [], cats: [] }, editing = null, coverData = "";
 
   const say = (el, t, bad) => { $(el).textContent = t; $(el).style.color = bad ? "#ff8a8a" : "#6cb2ff"; };
@@ -104,9 +110,14 @@ button:disabled{opacity:.55;cursor:wait}
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "jogo";
   const b64enc = s => { let t = ""; new TextEncoder().encode(s).forEach(c => t += String.fromCharCode(c)); return btoa(t); };
   const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
-  const art = g => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 640'><rect width='480' height='640' fill='${g.colors[0]}'/><rect y='400' width='480' height='240' fill='${g.colors[1]}' opacity='.55'/><text x='40' y='560' font-family='Arial,sans-serif' font-size='120' font-weight='700' fill='#fff' fill-opacity='.9'>${esc((g.name || "?").replace(/[^A-Za-zÀ-ú0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?")}</text></svg>`);
+  const okHex = v => /^#[0-9a-f]{6}$/i.test(v) ? v : "#1f7ae0";
+  const art = g => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 640'><rect width='480' height='640' fill='${okHex(g.colors[0])}'/><rect y='400' width='480' height='240' fill='${okHex(g.colors[1])}' opacity='.55'/><text x='40' y='560' font-family='Arial,sans-serif' font-size='120' font-weight='700' fill='#fff' fill-opacity='.9'>${esc((g.name || "?").replace(/[^A-Za-zÀ-ú0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?")}</text></svg>`);
 
   /* ---------- API do GitHub ---------- */
+  document.addEventListener("error", e => {
+    const el = e.target;
+    if (el.tagName === "IMG" && el.dataset.id && !el.dataset.failed) { const g = data.games.find(x => x.id === el.dataset.id); if (g) { el.dataset.failed = "1"; el.src = art(g); } }
+  }, true);
   const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}` + (opt.method === "PUT" ? "" : `?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`), {
     ...opt, cache: "no-store",
     headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + cfg.token, ...(opt.method === "PUT" ? { "Content-Type": "application/json" } : {}) }
@@ -165,7 +176,7 @@ button:disabled{opacity:.55;cursor:wait}
     const list = q ? all.filter(g => g.name.toLowerCase().includes(q)) : all;
     $("#total").textContent = "(" + all.length + ")";
     $("#list").innerHTML = list.map(g => `<article class="card">
-      <span class="card-cover"><img src="${esc(g.cover || art(g))}" alt="" onerror="this.onerror=null;this.src='${art(g)}'"></span>
+      <span class="card-cover"><img src="${esc(/^(img\/|https:\/\/)/.test(g.cover || "") ? g.cover : art(g))}" alt="" data-id="${esc(g.id)}"></span>
       <div class="card-body"><strong class="card-title">${esc(g.name)}</strong><span class="cat">${esc(g.category)}${g.featured ? " (destaque)" : ""}</span><span class="date">${g.url ? "Com endereço do jogo" : "Sem endereço do jogo"}</span>
         <div class="acts"><button class="btn ghost small" data-edit="${esc(g.id)}" type="button">Editar</button><button class="btn ghost small" data-del="${esc(g.id)}" type="button">Excluir</button></div></div></article>`).join("") || `<p class="hint">Nenhum jogo encontrado.</p>`;
   }
@@ -173,10 +184,10 @@ button:disabled{opacity:.55;cursor:wait}
   const setColors = c => { $("#gC1").value = c[0]; $("#gC2").value = c[1]; };
   function parseEmbed() {
     const code = $("#gEmbed").value.trim(); if (!code) return say("#eHint", "");
-    if (/^https?:\/\//i.test(code)) { $("#gUrl").value = code; return say("#eHint", "Endereço lido ✓"); }
+    if (/^https:\/\//i.test(code)) { $("#gUrl").value = code; return say("#eHint", "Endereço lido ✓"); }
     const f = new DOMParser().parseFromString(code, "text/html").querySelector("iframe");
     const s = f && f.getAttribute("src");
-    if (!s || !/^https?:\/\//i.test(s)) return say("#eHint", "Não achei um endereço https:// nesse código. Cole o iframe completo.", true);
+    if (!s || !/^https:\/\//i.test(s)) return say("#eHint", "Não achei um endereço https:// nesse código. Cole o iframe completo.", true);
     $("#gUrl").value = s;
     embedAllow = (f.getAttribute("allow") || "").replace(/[^a-z0-9;\- ]/gi, "").trim();
     const t = (f.getAttribute("title") || "").trim();
@@ -197,7 +208,7 @@ button:disabled{opacity:.55;cursor:wait}
     $("#gName").value = g.name; $("#gCat").value = g.category; $("#gPop").value = g.popularity;
     $("#gDesc").value = g.desc; $("#gUrl").value = g.url || ""; $("#gFeat").checked = !!g.featured;
     $("#gCredit").value = g.credit || ""; $("#gDate").value = g.added || ""; $("#gRatio").value = g.ratio || "16/9";
-    $("#gCoverUrl").value = /^https?:/i.test(g.cover || "") ? g.cover : ""; embedAllow = g.allow || "";
+    $("#gCoverUrl").value = /^https:/i.test(g.cover || "") ? g.cover : ""; embedAllow = g.allow || "";
     setColors(g.colors || [$("#gC1").value, $("#gC2").value]);
     $("#gPrev").src = g.cover || art(g); $("#gPrev").hidden = false;
     $("#eTitle").textContent = "Editar: " + g.name; say("#sMsg", "");
@@ -217,9 +228,10 @@ button:disabled{opacity:.55;cursor:wait}
 
   async function connect() {
     cfg = { owner: $("#cOwner").value.trim(), repo: $("#cRepo").value.trim(), branch: $("#cBranch").value.trim() || "main", token: $("#cToken").value.trim() };
+    if (!/^[A-Za-z0-9-]{1,39}$/.test(cfg.owner) || !/^[\w.-]{1,100}$/.test(cfg.repo) || !/^[\w.\/-]{1,100}$/.test(cfg.branch) || !cfg.token) return say("#cMsg", "Confira usuário, repositório, branch e token.", true);
     if (!cfg.owner || !cfg.repo || !cfg.token) return say("#cMsg", "Preencha usuário, repositório e token.", true);
     busy(true); say("#cMsg", "Conectando…");
-    try { await load(); try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch {} say("#cMsg", "Conectado ✓"); show(); }
+    try { await load(); forget(); try { ($("#cRem").checked ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(cfg)); } catch {} say("#cMsg", "Conectado ✓"); show(); }
     catch (e) { say("#cMsg", e.message, true); }
     finally { busy(false); }
   }
@@ -241,8 +253,8 @@ button:disabled{opacity:.55;cursor:wait}
     if ($("#gEmbed").value.trim()) parseEmbed();
     const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), url = $("#gUrl").value.trim(), cu = $("#gCoverUrl").value.trim();
     if (!name || !desc) return say("#sMsg", "Preencha o nome e a descrição.", true);
-    if (url && !/^https?:\/\//i.test(url)) return say("#sMsg", "O endereço do jogo deve começar com https://", true);
-    if (cu && !/^(https?:\/\/|img\/)/i.test(cu)) return say("#sMsg", "O endereço da capa deve começar com https:// ou img/", true);
+    if (url && !/^https:\/\//i.test(url)) return say("#sMsg", "O endereço do jogo deve começar com https:// (http:// não é aceito)", true);
+    if (cu && !/^(https:\/\/|img\/[\w.\-\/]+$)/i.test(cu)) return say("#sMsg", "O endereço da capa deve começar com https:// ou img/", true);
     busy(true); say("#sMsg", "Publicando…");
     try {
       await load();
@@ -293,7 +305,7 @@ button:disabled{opacity:.55;cursor:wait}
   }
 
   $("#cSave").addEventListener("click", connect);
-  $("#cOut").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch {} $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#catPanel").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
+  $("#cOut").addEventListener("click", () => { forget(); $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#catPanel").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
   $("#gSave").addEventListener("click", save);
   $("#gCancel").addEventListener("click", () => { resetForm(); say("#sMsg", ""); });
   $("#gFile").addEventListener("change", async e => {
@@ -308,10 +320,10 @@ button:disabled{opacity:.55;cursor:wait}
 
   $("#gEmbed").addEventListener("input", parseEmbed);
   $("#gCat").addEventListener("change", () => { const c = data.cats.find(x => x.name === $("#gCat").value); if (c && !editing) setColors(c.colors); });
-  $("#gCoverUrl").addEventListener("input", e => { const v = e.target.value.trim(); if (/^(https?:\/\/|img\/)/i.test(v)) { $("#gPrev").src = v; $("#gPrev").hidden = false; } });
+  $("#gCoverUrl").addEventListener("input", e => { const v = e.target.value.trim(); if (/^(https:\/\/|img\/)/i.test(v)) { $("#gPrev").src = v; $("#gPrev").hidden = false; } });
   $("#lq").addEventListener("input", renderList);
   $("#nAdd").addEventListener("click", addCat);
-  $("#cOwner").value = cfg.owner || ""; $("#cRepo").value = cfg.repo || ""; $("#cBranch").value = cfg.branch || "main"; $("#cToken").value = cfg.token || "";
+  $("#cOwner").value = cfg.owner || ""; $("#cRepo").value = cfg.repo || ""; $("#cBranch").value = cfg.branch || "main"; $("#cToken").value = cfg.token || ""; $("#cRem").checked = !!localStorage.getItem(KEY);
   if (cfg.token && cfg.owner && cfg.repo) connect();
 })();
 </script>

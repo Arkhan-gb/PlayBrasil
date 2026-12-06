@@ -132,5 +132,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/deltarune",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "undertale",
+    "name": "Undertale",
+    "category": "Puzzle",
+    "popularity": 85,
+    "added": "2026-12-06",
+    "emoji": "🧩",
+    "colors": [
+      "#444041",
+      "#231f20"
+    ],
+    "desc": "Explore um mundo subterrâneo cheio de personagens memoráveis, mistérios e desafios. Faça escolhas que podem mudar sua jornada em uma aventura única repleta de humor e emoção.",
+    "cover": "img/undertale.jpg?v=1796578651679",
+    "url": "https://nite.games/embed/undertale",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

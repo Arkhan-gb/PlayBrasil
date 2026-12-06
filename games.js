@@ -535,5 +535,21 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.igdb.com%2Figdb%2Fimage%2Fupload%2Ft_cover_big%2Fco847v.jpg&f=1&nofb=1&ipt=4e9872f6c88fb7847badd65aa1ecf37e9b4dc0f71e7fb8d869d6ff64fb807191&ipo=images",
     "url": "https://ubg89.github.io/BreakingTheBank/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "bob-the-robber",
+    "name": "Bob the Robber",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🛠️",
+    "colors": [
+      "#66b830",
+      "#2f302b"
+    ],
+    "desc": "Invada locais, roube tesouros e evite guardas usando furtividade e estratégia.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.now.gg%2Fapps-content%2Fcom.nowgg.h5.pub483.app51110%2Fgame-tiles%2Fbob-the-robber.jpg&f=1&nofb=1&ipt=d16cad5a899f8833301b021a18e88f2bea03c8ba7d1eb5f6c019485ee954e84c&ipo=images",
+    "url": "https://23azostore.github.io/s7/bob-the-robber-4/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

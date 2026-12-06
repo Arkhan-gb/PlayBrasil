@@ -567,5 +567,21 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fsnookagames.github.io%2Fassets%2Fimages%2Fstickman_hook.jpg&f=1&nofb=1&ipt=e022eb3069b3401d36be8aa63dc9fea12553974e1a53bca38079e674635a3ae2&ipo=images",
     "url": "https://jasongamesdev.github.io/stickman-hook/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "friday-night-funkin",
+    "name": "Friday Night Funkin",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🧩",
+    "colors": [
+      "#00ffff",
+      "#ff001f"
+    ],
+    "desc": "Acerte as notas no ritmo da música e vença batalhas musicais em desafios de ritmo.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.poki-cdn.com%2Fcdn-cgi%2Fimage%2Fq%3D78%2Cscq%3D50%2Cwidth%3D1200%2Cheight%3D1200%2Cfit%3Dcover%2Cf%3Dpng%2F0cd0c8bc4dc15c069dba7ccfb6809f6d%2Ffriday-night-funkin.png&f=1&nofb=1&ipt=79df6b597a2687d9a578441a169c6b8e1152810b115ceae3d6ed9eca2c0b7a83&ipo=images",
+    "url": "https://fridaynight-funkin.github.io/f88/friday-night-funkin/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

@@ -180,9 +180,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Supere obstáculos, desvie de armadilhas e acompanhe o ritmo de músicas eletrizantes em fases desafiadoras que exigem precisão, reflexos e muita habilidade.",
     "cover": "img/geometry-dash.jpg?v=1796578921656",
-    "url": "https://nite.games/embed/geometry-dash",
+    "url": "https://gamingshitposting.github.io/ext-bin-1/geometrylite.io/game/geometry-dash-full-version/index.html",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "tomb-of-the-mask",

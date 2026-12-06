@@ -633,7 +633,7 @@ const GAMES = /*GAMES*/[
   },
   {
     "id": "cod-black-ops-zombie",
-    "name": "COD black ops zombie",
+    "name": "COD Ops Zombie",
     "category": "Estratégia",
     "popularity": 70,
     "added": "2026-12-06",
@@ -644,7 +644,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Sobreviva a ondas de zumbis, consiga armas e tente resistir o máximo possível.",
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.JorR4XrcqJS5RECyrhemywHaEo%3Fr%3D0%26pid%3DApi&f=1&ipt=8be9189f12b6967a4593EME9M9cSy9FvfHvcx2gMPkp1H5Dj4YaKufPRsAyon8Tf&ipo=images",
-    "url": "https://vel.gg/bsz/kino?mode=single&guns=classic"
+    "url": "https://zombies.concentric.live/"
   },
   {
     "id": "need-for-speed-most-wanted",

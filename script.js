@@ -29,7 +29,7 @@
       set(v) { mem = v; try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch { return false; } }
     };
   }
-  const favStore = store("playhub:favorites", []);
+  const favStore = store("playbrasil:favorites", []);
   const Favs = {
     has: id => favStore.get().includes(id),
     toggle(id) {
@@ -39,7 +39,7 @@
       return i < 0;
     }
   };
-  const coverStore = store("playhub:covers", {});
+  const coverStore = store("playbrasil:covers", {});
   const Covers = {
     get: id => coverStore.get()[id] || "",
     set(id, src) { const all = { ...coverStore.get(), [id]: src }; return coverStore.set(all); },
@@ -107,13 +107,13 @@
   function mountChrome() {
     const links = [["Início", "index.html", page === "home"], ["Jogos", "games.html", page === "games" || page === "game"]];
     $("#site-header").innerHTML = `<header class="site-header"><div class="bar">
-      <a class="logo" href="index.html" aria-label="PLAYHUB — início">${ICONS.pad}<span>PLAYHUB</span></a>
+      <a class="logo" href="index.html" aria-label="PLAYBRASIL — início">${ICONS.pad}<span>PLAYBRASIL</span></a>
       <nav class="nav" aria-label="Principal">${links.map(([n, h, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
       <form class="search" role="search" action="games.html" autocomplete="off">${ICONS.search}
         <input type="search" name="q" id="q" placeholder="Buscar jogos" aria-label="Buscar jogos" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" value="${esc(params.get("q") || "")}">
         <div class="suggest" id="suggest" role="listbox" hidden></div>
       </form></div></header>`;
-    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>PLAYHUB — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
+    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>PLAYBRASIL — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
   }
 
   /* ---------- busca com sugestões enquanto digita ---------- */
@@ -261,11 +261,11 @@
     const g = byId(params.get("id"));
     const view = $("#gameView");
     if (!g) {
-      document.title = "Jogo não encontrado — PLAYHUB";
+      document.title = "Jogo não encontrado — PLAYBRASIL";
       view.innerHTML = `<div class="empty"><div class="empty-icon">🕳️</div><h2>Jogo não encontrado</h2><p>O endereço pode estar incorreto ou o jogo foi removido do catálogo.</p><a class="btn" href="games.html">Ver todos os jogos</a></div>`;
       return;
     }
-    document.title = `${g.name} — PLAYHUB`;
+    document.title = `${g.name} — PLAYBRASIL`;
     const related = GAMES.filter(x => x.id !== g.id && x.category === g.category);
     const more = related.concat(GAMES.filter(x => x.id !== g.id && x.category !== g.category).sort(sorters.pop)).slice(0, 4);
     const player = g.url

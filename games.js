@@ -97,5 +97,23 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/cuphead",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "super-mario-bros",
+    "name": "Super Mario Bros.",
+    "category": "Plataforma",
+    "popularity": 85,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#c94a14",
+      "#5d93fd"
+    ],
+    "desc": "Aventure-se por mundos coloridos, enfrente inimigos, supere obstáculos e descubra segredos em uma jornada clássica cheia de diversão e desafios.",
+    "cover": "img/super-mario-bros.jpg?v=1796578330923",
+    "url": "https://nite.games/embed/super-mario",
+    "ratio": "4/3",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

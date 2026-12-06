@@ -335,5 +335,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/subway-surfers",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "flappy-bird",
+    "name": "Flappy Bird",
+    "category": "Plataforma",
+    "popularity": 82,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#4ec0cb",
+      "#60e375"
+    ],
+    "desc": "Controle um pequeno pássaro, desvie dos canos e tente alcançar a maior pontuação possível sem cair!",
+    "cover": "img/flappy-bird.jpg?v=1796580178482",
+    "url": "https://nite.games/embed/flappy-bird",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

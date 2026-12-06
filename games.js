@@ -52,7 +52,7 @@ const GAMES = /*GAMES*/[
   },
   {
     "id": "gta-5",
-    "name": "GTA 5=",
+    "name": "GTA 5",
     "category": "Mundo Aberto",
     "popularity": 90,
     "added": "2026-12-06",

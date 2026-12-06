@@ -183,5 +183,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/geometry-dash",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "tomb-of-the-mask",
+    "name": "Tomb of the Mask",
+    "category": "Ação",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "⚡",
+    "colors": [
+      "#f8f408",
+      "#d600fe"
+    ],
+    "desc": "Explore labirintos cheios de armadilhas, desvie de obstáculos e avance por corredores desafiadores em uma aventura arcade rápida que exige reflexos e precisão.",
+    "cover": "img/tomb-of-the-mask.jpg?v=1796579061865",
+    "url": "https://nite.games/embed/tomb-of-the-mask",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

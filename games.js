@@ -315,9 +315,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Corra pelo deserto, pule obstáculos e desvie de cactos e dinossauros voadores em um jogo simples que desafia seus reflexos!",
     "cover": "img/jogo-do-dinossauro.jpg?v=1796579994851",
-    "url": "https://nite.games/embed/dinosaur-game",
+    "url": "https://wayou.github.io/t-rex-runner/",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "subway-surfers",

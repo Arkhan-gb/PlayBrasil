@@ -21,7 +21,22 @@
     heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>'
   };
 
-  /* ---------- armazenamento local (favoritos e capas editadas) ---------- */
+  /* ---------- segurança: higieniza os dados de games.js ---------- */
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const okColors = c => Array.isArray(c) && HEX.test(c[0]) && HEX.test(c[1]) ? [c[0], c[1]] : ["#1f7ae0", "#14396b"];
+  const httpsOnly = u => { try { const x = new URL(String(u || "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
+  const okCover = u => /^img\/[\w.\-\/]+(\?v=\d+)?$/.test(String(u || "")) ? String(u) : httpsOnly(u);
+  CATEGORIES.forEach(c => { c.name = String(c.name); c.colors = okColors(c.colors); });
+  GAMES.forEach(g => {
+    g.id = String(g.id).replace(/[^a-z0-9-]/gi, ""); g.name = String(g.name); g.category = String(g.category); g.desc = String(g.desc || "");
+    g.colors = okColors(g.colors); g.url = httpsOnly(g.url); g.cover = okCover(g.cover);
+    g.popularity = Math.max(0, Math.min(100, Number(g.popularity) || 0));
+    g.added = /^\d{4}-\d{2}-\d{2}$/.test(g.added) ? g.added : "2000-01-01";
+    g.allow = String(g.allow || "").replace(/[^a-z0-9;\- ]/gi, "");
+    if (!/^\d+\/\d+$/.test(g.ratio || "")) delete g.ratio;
+  });
+
+  /* ---------- armazenamento local (favoritos) ---------- */
   function store(key, fallback) {
     let mem = fallback;
     return {
@@ -39,21 +54,15 @@
       return i < 0;
     }
   };
-  const coverStore = store("playhub:covers", {});
-  const Covers = {
-    get: id => coverStore.get()[id] || "",
-    set(id, src) { const all = { ...coverStore.get(), [id]: src }; return coverStore.set(all); },
-    remove(id) { const all = { ...coverStore.get() }; delete all[id]; coverStore.set(all); }
-  };
 
-  /* ---------- capas: personalizada > games.js > arte gerada ---------- */
+  /* ---------- capas: games.js > arte gerada ---------- */
   function art(g) {
     const [a, b] = g.colors;
     const ini = g.name.replace(/[^A-Za-zÀ-ú0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 640'><rect width='480' height='640' fill='${a}'/><rect y='400' width='480' height='240' fill='${b}' opacity='.55'/><text x='40' y='560' font-family='Arial,Helvetica,sans-serif' font-size='120' font-weight='700' fill='#fff' fill-opacity='.9'>${ini}</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
-  const coverSrc = g => Covers.get(g.id) || g.cover || art(g);
+  const coverSrc = g => g.cover || art(g);
   const cover = (g, cls = "", eager = false) =>
     `<img class="${cls}" src="${esc(coverSrc(g))}" alt="Capa de ${esc(g.name)}" ${eager ? "" : 'loading="lazy"'} data-art="${esc(g.id)}">`;
   document.addEventListener("error", e => {
@@ -98,12 +107,30 @@
   function allowOf(g) {
     return [...new Set(("fullscreen; autoplay; gamepad; clipboard-write; " + (g.allow || "")).split(";").map(x => x.trim()).filter(Boolean))].join("; ");
   }
+  function sandboxOf(g) {
+    let same = false;
+    try { same = new URL(g.url).origin === location.origin; } catch {}
+    return "allow-scripts allow-pointer-lock allow-popups allow-forms" + (same ? "" : " allow-same-origin");
+  }
   function openInBlank(g) {
     const w = window.open("about:blank", "_blank");
     if (!w) return false;
-    w.document.open();
-    w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(g.name)}</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}button{position:fixed;top:10px;right:10px;z-index:2;opacity:.25;border:0;border-radius:8px;padding:8px 12px;background:#8265ff;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}button:hover{opacity:1}</style></head><body><iframe src="${esc(g.url)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe><button id="f" type="button">Tela cheia</button><script>document.getElementById("f").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}}<\/script></body></html>`);
-    w.document.close();
+    const d = w.document;
+    d.open();
+    d.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play Brasil</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}button{position:fixed;top:10px;right:10px;z-index:2;opacity:.25;border:0;border-radius:6px;padding:8px 12px;background:#1f7ae0;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}button:hover{opacity:1}</style></head><body></body></html>');
+    d.close();
+    d.title = g.name;
+    const f = d.createElement("iframe");
+    f.src = g.url;
+    f.setAttribute("allow", allowOf(g));
+    f.setAttribute("allowfullscreen", "");
+    f.referrerPolicy = "no-referrer";
+    f.setAttribute("sandbox", sandboxOf(g));
+    const b = d.createElement("button");
+    b.type = "button"; b.textContent = "Tela cheia";
+    b.addEventListener("click", () => { const e = d.documentElement; if (d.fullscreenElement) d.exitFullscreen(); else if (e.requestFullscreen) e.requestFullscreen(); });
+    d.body.append(f, b);
+    try { w.opener = null; } catch {}
     return true;
   }
 
@@ -239,28 +266,8 @@
     loadAds();
   }
 
-  /* ---------- editor de capa (salvo neste navegador) ---------- */
-  function fileToCover(file) {
-    return new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onerror = reject;
-      r.onload = () => {
-        const im = new Image();
-        im.onerror = reject;
-        im.onload = () => {
-          const s = Math.min(1, 900 / im.width), c = document.createElement("canvas");
-          c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          resolve(c.toDataURL("image/jpeg", 0.82));
-        };
-        im.src = r.result;
-      };
-      r.readAsDataURL(file);
-    });
-  }
-
   /* ---------- página do jogo ---------- */
-  function renderGame(msg = "", keepOpen = false) {
+  function renderGame() {
     const g = byId(params.get("id"));
     const view = $("#gameView");
     if (!g) {
@@ -272,7 +279,7 @@
     const related = GAMES.filter(x => x.id !== g.id && x.category === g.category);
     const more = related.concat(GAMES.filter(x => x.id !== g.id && x.category !== g.category).sort(sorters.pop)).slice(0, 4);
     const player = g.url
-      ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe>`
+      ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="${sandboxOf(g)}"></iframe>`
       : `<div class="placeholder">${cover(g, "", true)}<div><h2>Integração em breve</h2><p>${esc(g.name)} ainda não tem uma fonte de jogo configurada. Adicione a URL no campo <code>url</code> em games.js, respeitando as permissões de incorporação do jogo.</p></div></div>`;
     view.innerHTML = `
       <div class="game-head"><h1>${esc(g.name)}</h1>${favBtn(g.id)}</div>
@@ -281,13 +288,6 @@
         <span style="display:flex;gap:10px;align-items:center"><button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
       <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
       ${adSlot("game")}
-      <details class="cover-edit" ${keepOpen ? "open" : ""}><summary>Editar capa</summary>
-        <div class="ce-body">
-          <label>Endereço da imagem<div class="ce-row"><input type="url" id="coverUrl" placeholder="https://… ou img/${g.id}.jpg"><button class="btn small" id="coverApply" type="button">Aplicar</button></div></label>
-          <label>Ou envie um arquivo<input type="file" id="coverFile" accept="image/*"></label>
-          <div class="ce-row"><button class="btn ghost small" id="coverReset" type="button">Voltar à capa original</button><span class="ce-msg" id="coverMsg" role="status">${esc(msg)}</span></div>
-          <p class="ce-note">A capa editada aqui fica salva só neste navegador. Para todos verem, coloque o caminho no campo <code>cover</code> deste jogo em games.js.</p>
-        </div></details>
       <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
 
     const box = $("#player");
@@ -298,18 +298,6 @@
       const req = box.requestFullscreen || box.webkitRequestFullscreen;
       req ? Promise.resolve(req.call(box)).catch(() => box.classList.add("fs-fallback")) : box.classList.add("fs-fallback");
     });
-    const done = ok => renderGame(ok ? "Capa atualizada." : "Não foi possível salvar. A imagem pode ser grande demais ou o navegador bloqueou o armazenamento.", true);
-    $("#coverApply").addEventListener("click", () => {
-      const v = $("#coverUrl").value.trim();
-      if (!v) return renderGame("Cole o endereço de uma imagem.", true);
-      done(Covers.set(g.id, v));
-    });
-    $("#coverFile").addEventListener("change", async e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      try { done(Covers.set(g.id, await fileToCover(f))); } catch { renderGame("Não consegui ler essa imagem.", true); }
-    });
-    $("#coverReset").addEventListener("click", () => { Covers.remove(g.id); renderGame("Capa original restaurada.", true); });
     loadAds();
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = $("#player"); if (p) p.classList.remove("fs-fallback"); } });

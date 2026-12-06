@@ -483,7 +483,7 @@ const GAMES = /*GAMES*/[
       "#99713d"
     ],
     "desc": "Clique em cookies para ganhar pontos, compre melhorias e desbloqueie novas formas de produzir cada vez mais cookies automaticamente.",
-    "cover": "img/cookie-clicker.jpg?v=1796584104872",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fbdjogos.com.br%2Fcapas%2F31005-cookie-clicker-capa-1.webp&f=1&nofb=1&ipt=d788ef320c1ac1e50a7076e26b6fd98d7d01PbWWqgKDBDorh525uecKaGZD21FGSoCeR&ipo=images",
     "url": "https://cookieclickers.io/the-game/",
     "credit": "nite",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

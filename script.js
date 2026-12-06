@@ -49,7 +49,8 @@
   /* ---------- capas: personalizada > games.js > arte gerada ---------- */
   function art(g) {
     const [a, b] = g.colors;
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='640' height='400' fill='url(#g)'/><circle cx='540' cy='70' r='190' fill='#fff' opacity='.09'/><circle cx='60' cy='400' r='200' fill='#000' opacity='.2'/><rect x='-40' y='300' width='720' height='24' fill='#fff' opacity='.06' transform='rotate(-8 320 300)'/><text x='320' y='215' font-size='150' text-anchor='middle' dominant-baseline='middle'>${g.emoji}</text></svg>`;
+    const ini = g.name.replace(/[^A-Za-zÀ-ú0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 640'><rect width='480' height='640' fill='${a}'/><rect y='400' width='480' height='240' fill='${b}' opacity='.55'/><text x='40' y='560' font-family='Arial,Helvetica,sans-serif' font-size='120' font-weight='700' fill='#fff' fill-opacity='.9'>${ini}</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   const coverSrc = g => Covers.get(g.id) || g.cover || art(g);
@@ -66,7 +67,7 @@
   const favBtn = id => `<button class="fav" type="button" data-fav="${id}" aria-pressed="${Favs.has(id)}" aria-label="Favoritar ${esc(byId(id).name)}">${ICONS.heart}</button>`;
   function card(g, { date = false } = {}) {
     return `<article class="card">
-      <a class="card-cover" href="game.html?id=${g.id}" tabindex="-1" aria-hidden="true">${cover(g)}<span class="pop">🔥 ${g.popularity}</span></a>
+      <a class="card-cover" href="game.html?id=${g.id}" tabindex="-1" aria-hidden="true">${cover(g)}</a>
       ${favBtn(g.id)}
       <div class="card-body">
         <a class="card-title" href="game.html?id=${g.id}">${esc(g.name)}</a>
@@ -134,7 +135,7 @@
         return { g, score: i === 0 ? 0 : i > 0 ? 1 : norm(g.category).includes(q) ? 2 : 9 };
       }).filter(x => x.score < 9).sort((a, b) => a.score - b.score || b.g.popularity - a.g.popularity).slice(0, 6);
       box.innerHTML = hits.length
-        ? hits.map(({ g }) => `<a class="sg-item" role="option" href="game.html?id=${g.id}"><img src="${esc(coverSrc(g))}" alt="" data-art="${g.id}"><span class="sg-text"><strong>${hl(g.name, q)}</strong><small>${esc(g.category)}</small></span><span class="sg-pop">🔥 ${g.popularity}</span></a>`).join("") +
+        ? hits.map(({ g }) => `<a class="sg-item" role="option" href="game.html?id=${g.id}"><img src="${esc(coverSrc(g))}" alt="" data-art="${g.id}"><span class="sg-text"><strong>${hl(g.name, q)}</strong><small>${esc(g.category)}</small></span><span class="sg-pop">${g.popularity}</span></a>`).join("") +
           `<a class="sg-all" href="games.html?q=${encodeURIComponent(raw)}">Ver todos os resultados</a>`
         : `<div class="sg-empty">Nenhum jogo encontrado para “${esc(raw)}”</div>`;
       box.hidden = false; active = -1;
@@ -166,7 +167,7 @@
   function renderHome() {
     const f = GAMES.find(g => g.featured) || GAMES[0];
     $("#hero").innerHTML = `${cover(f, "hero-art", true)}<div class="wrap"><div class="hero-copy">
-      <span class="badge">★ Em destaque · ${esc(f.category)}</span>
+      <span class="badge">Em destaque em ${esc(f.category)}</span>
       <h1>${esc(f.name)}</h1><p>${esc(f.desc)}</p>
       <div class="actions"><a class="btn" href="game.html?id=${f.id}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div></div>`;
     $("#popular").innerHTML = [...GAMES].sort((a, b) => b.popularity - a.popularity).slice(0, 8).map(g => card(g)).join("");
@@ -275,7 +276,7 @@
       <div class="player" id="player">${player}</div>
       <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
         <span style="display:flex;gap:10px;align-items:center">${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
-      <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>🔥 Popularidade ${g.popularity}</span><span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>Popularidade ${g.popularity}</span><span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
       ${adSlot("game")}
       <details class="cover-edit" ${keepOpen ? "open" : ""}><summary>Editar capa</summary>
         <div class="ce-body">

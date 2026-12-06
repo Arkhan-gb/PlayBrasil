@@ -12,7 +12,8 @@ const CATEGORIES = /*CATEGORIES*/[
   {"name":"Plataforma","icon":"🕹️","colors":["#4cc9ff","#2a5bd7"]},
   {"name":"Estratégia","icon":"♟️","colors":["#7bd88f","#2f8f5b"]},
   {"name":"Simulação","icon":"🛠️","colors":["#f5a3d0","#a1479c"]},
-  {"name":"Multiplayer","icon":"👥","colors":["#6f8cff","#8265ff"]}
+  {"name":"Multiplayer","icon":"👥","colors":["#6f8cff","#8265ff"]},
+  {"name":"Mundo Aberto","icon":"","colors":["#1d4700","#102700"]}
 ]/*END*/;
 
 const GAMES = /*GAMES*/[

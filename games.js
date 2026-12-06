@@ -149,5 +149,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/undertale",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "granny",
+    "name": "Granny",
+    "category": "Estratégia",
+    "popularity": 85,
+    "added": "2026-12-06",
+    "emoji": "♟️",
+    "colors": [
+      "#5b5f6d",
+      "#4f3f30"
+    ],
+    "desc": "Escape de uma casa assustadora enquanto resolve enigmas, encontra itens e evita uma presença perigosa que está sempre à sua procura. Trabalhe em silêncio e encontre uma saída antes",
+    "cover": "img/granny.jpg?v=1796578823183",
+    "url": "https://nite.games/embed/granny",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

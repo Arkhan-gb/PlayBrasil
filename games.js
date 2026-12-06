@@ -332,9 +332,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Corra pelos trilhos, desvie de obstáculos, colete moedas e fuja do inspetor em uma aventura cheia de velocidade e diversão!",
     "cover": "img/subway-surfers.jpg?v=1796580100452",
-    "url": "https://nite.games/embed/subway-surfers",
+    "url": "https://szhong.4399.com/4399swf//upload_swf/ftp36/liuxinyu/20210810/jjjj5/index.html",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "flappy-bird",

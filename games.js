@@ -166,5 +166,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/granny",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "geometry-dash",
+    "name": "Geometry Dash",
+    "category": "Estratégia",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "♟️",
+    "colors": [
+      "#012c5e",
+      "#044ea8"
+    ],
+    "desc": "Supere obstáculos, desvie de armadilhas e acompanhe o ritmo de músicas eletrizantes em fases desafiadoras que exigem precisão, reflexos e muita habilidade.",
+    "cover": "img/geometry-dash.jpg?v=1796578921656",
+    "url": "https://nite.games/embed/geometry-dash",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

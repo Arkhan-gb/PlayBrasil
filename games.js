@@ -214,8 +214,8 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Percorra labirintos, devore pontos, fuja dos fantasmas e colete itens especiais. Teste seus reflexos em um clássico arcade cheio de desafios!",
     "cover": "img/pac-man.jpg?v=1796579170779",
-    "url": "https://nite.games/embed/pacman",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "url": "https://smashkartsonlinegames.github.io/v88/pac-man/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "google-snake-game",

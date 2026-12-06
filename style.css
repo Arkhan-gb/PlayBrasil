@@ -1,4 +1,4 @@
-/* PLAYHUB — visual de loja de consoles */
+/* Play Brasil — visual de loja de consoles */
 :root{
   --bg:#14171c; --surface:#1c2027; --surface-2:#262b34; --line:#323843;
   --text:#f2f4f7; --muted:#9aa3b0; --accent:#1f7ae0; --accent-hi:#3b8fee;
@@ -112,7 +112,7 @@ h1{font-size:2rem;font-weight:700}
 .game-head .fav[aria-pressed="true"]{background:var(--accent)}
 .player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line)}
 .player iframe{width:100%;height:100%;border:0}
-.player.fs-fallback{position:fixed;inset:0;z-index:100;aspect-ratio:auto;border-radius:0}
+.player.fs-fallback{position:fixed;inset:0;z-index:100;aspect-ratio:auto!important;border-radius:0}
 .player:fullscreen{border-radius:0}
 .placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 .placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.4);scale:1.1}

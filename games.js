@@ -31,7 +31,8 @@ const GAMES = /*GAMES*/[
     "desc": "Explore uma cidade vibrante inspirada nos anos 80, complete missões, dirija por ruas movimentadas e viva aventuras em um mundo aberto cheio de possibilidades.",
     "cover": "img/gta-vice-city.jpg?v=1796566400708",
     "url": "https://ext.minijuegosgratis.com/gta-vicecity-webport/index.html?mp_assets=https%3A%2F%2Fs2.minijuegosgratis.com%2F&mp_embed=0&mp_game_id=258520&mp_game_uid=gta-vice-city&mp_game_url=https%3A%2F%2Fwww.miniplay.com%2Fgame%2Fgta-vice-city&mp_int=1&mp_locale=en_US&mp_player_type=IFRAME&mp_site_https_url=https%3A%2F%2Fwww.miniplay.com%2F&mp_site_name=miniplay.com&mp_site_url=https%3A%2F%2Fwww.miniplay.com%2F&mp_timezone=Asia%2FShanghai&mp_view_type=",
-    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; cross-origin-isolated"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; cross-origin-isolated",
+    "featured": true
   },
   {
     "id": "drift-hunters",
@@ -78,8 +79,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Rogue like de cartas, monte uma combinação e tente conseguir o máximo de fichar",
     "cover": "img/balatro.jpg?v=1796573725639",
-    "url": "https://telatro.tomcat.sh/game/",
-    "featured": true
+    "url": "https://telatro.tomcat.sh/game/"
   },
   {
     "id": "cuphead",

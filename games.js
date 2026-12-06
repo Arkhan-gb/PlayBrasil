@@ -33,5 +33,21 @@ const GAMES = /*GAMES*/[
     "url": "https://ext.minijuegosgratis.com/gta-vicecity-webport/index.html?mp_assets=https%3A%2F%2Fs2.minijuegosgratis.com%2F&mp_embed=0&mp_game_id=258520&mp_game_uid=gta-vice-city&mp_game_url=https%3A%2F%2Fwww.miniplay.com%2Fgame%2Fgta-vice-city&mp_int=1&mp_locale=en_US&mp_player_type=IFRAME&mp_site_https_url=https%3A%2F%2Fwww.miniplay.com%2F&mp_site_name=miniplay.com&mp_site_url=https%3A%2F%2Fwww.miniplay.com%2F&mp_timezone=Asia%2FShanghai&mp_view_type=",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; cross-origin-isolated",
     "featured": true
+  },
+  {
+    "id": "drift-hunters",
+    "name": "Drift Hunters",
+    "category": "Corrida",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "🏁",
+    "colors": [
+      "#ffffff",
+      "#5b5a61"
+    ],
+    "desc": "Acelere pelas ruas, domine curvas fechadas e mostre suas habilidades em derrapagens radicais. Personalize seu carro e torne-se o rei do drift!",
+    "cover": "img/drift-hunters.jpg?v=1796567436184",
+    "url": "https://1games.io/game/drift-hunters/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; display-capture"
   }
 ]/*END*/;

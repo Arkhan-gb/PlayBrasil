@@ -318,5 +318,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/dinosaur-game",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "subway-surfers",
+    "name": "Subway Surfers",
+    "category": "Plataforma",
+    "popularity": 89,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#3e94cf",
+      "#d4401c"
+    ],
+    "desc": "Corra pelos trilhos, desvie de obstáculos, colete moedas e fuja do inspetor em uma aventura cheia de velocidade e diversão!",
+    "cover": "img/subway-surfers.jpg?v=1796580100452",
+    "url": "https://nite.games/embed/subway-surfers",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

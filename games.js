@@ -197,9 +197,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore labirintos cheios de armadilhas, desvie de obstáculos e avance por corredores desafiadores em uma aventura arcade rápida que exige reflexos e precisão.",
     "cover": "img/tomb-of-the-mask.jpg?v=1796579061865",
-    "url": "https://nite.games/embed/tomb-of-the-mask",
+    "url": "https://cbgamesdev.github.io/chilibowlflash/totm/index.html",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "pac-man",

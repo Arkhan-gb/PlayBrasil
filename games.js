@@ -551,5 +551,21 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.now.gg%2Fapps-content%2Fcom.nowgg.h5.pub483.app51110%2Fgame-tiles%2Fbob-the-robber.jpg&f=1&nofb=1&ipt=d16cad5a899f8833301b021a18e88f2bea03c8ba7d1eb5f6c019485ee954e84c&ipo=images",
     "url": "https://23azostore.github.io/s7/bob-the-robber-4/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "stickman-hook",
+    "name": "Stickman Hook",
+    "category": "Plataforma",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#4cc9ff",
+      "#2a5bd7"
+    ],
+    "desc": "Balance-se com cordas, atravesse obstáculos e alcance o final de cada fase.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fsnookagames.github.io%2Fassets%2Fimages%2Fstickman_hook.jpg&f=1&nofb=1&ipt=e022eb3069b3401d36be8aa63dc9fea12553974e1a53bca38079e674635a3ae2&ipo=images",
+    "url": "https://jasongamesdev.github.io/stickman-hook/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

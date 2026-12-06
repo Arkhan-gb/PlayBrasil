@@ -437,5 +437,22 @@ const GAMES = /*GAMES*/[
     "url": "https://happy-wheels-online.github.io/file/",
     "credit": "nite",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "football-legends",
+    "name": "Football Legends",
+    "category": "Multiplayer",
+    "popularity": 65,
+    "added": "2026-12-06",
+    "emoji": "👥",
+    "colors": [
+      "#1056be",
+      "#b5de1e"
+    ],
+    "desc": "Entre em campo com grandes craques, faça dribles, marque gols e dispute partidas emocionantes em um jogo de futebol rápido e divertido!",
+    "cover": "img/football-legends.jpg?v=1796581782719",
+    "url": "https://footballlegends-online.github.io/file/",
+    "credit": "football-online",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

@@ -298,9 +298,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Entre em um mundo neon dos anos 80, enfrente desafios intensos e descubra uma história misteriosa em uma experiência frenética e cheia de ação!",
     "cover": "img/hotline-miami.jpg?v=1796579877335",
-    "url": "https://nite.games/embed/hotline-miami",
+    "url": "https://gnhustgames.org/class-72/hotline-miami/",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "jogo-do-dinossauro",

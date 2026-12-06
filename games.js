@@ -216,5 +216,22 @@ const GAMES = /*GAMES*/[
     "cover": "img/pac-man.jpg?v=1796579170779",
     "url": "https://nite.games/embed/pacman",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "google-snake-game",
+    "name": "Google Snake Game",
+    "category": "Puzzle",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "🧩",
+    "colors": [
+      "#5077fa",
+      "#a8d949"
+    ],
+    "desc": "Controle a cobrinha, colete frutas e cresça cada vez mais sem bater nas paredes ou no próprio corpo. Um clássico simples e viciante que desafia seus reflexos!",
+    "cover": "img/google-snake-game.jpg?v=1796579303772",
+    "url": "https://nite.games/embed/google-snake",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

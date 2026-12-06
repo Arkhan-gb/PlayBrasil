@@ -115,5 +115,22 @@ const GAMES = /*GAMES*/[
     "ratio": "4/3",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "deltarune",
+    "name": "Deltarune",
+    "category": "Puzzle",
+    "popularity": 80,
+    "added": "2026-12-06",
+    "emoji": "🧩",
+    "colors": [
+      "#08efff",
+      "#014fde"
+    ],
+    "desc": "Explore um mundo misterioso repleto de personagens únicos, batalhas por turnos, humor e escolhas. Embarque em uma aventura cheia de surpresas, segredos e descobertas.",
+    "cover": "img/deltarune.jpg?v=1796578530220",
+    "url": "https://nite.games/embed/deltarune",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

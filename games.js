@@ -352,5 +352,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/flappy-bird",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "crossy-road",
+    "name": "Crossy Road",
+    "category": "Plataforma",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#4cc9ff",
+      "#f5e3ed"
+    ],
+    "desc": "Atravesse ruas, rios e trilhos desviando de obstáculos e veículos. Vá o mais longe possível sem ser atingido!",
+    "cover": "img/crossy-road.jpg?v=1796580263816",
+    "url": "https://nite.games/embed/crossy-road",
+    "credit": "poki",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

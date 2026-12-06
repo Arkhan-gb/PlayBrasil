@@ -366,8 +366,8 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Atravesse ruas, rios e trilhos desviando de obstáculos e veículos. Vá o mais longe possível sem ser atingido!",
     "cover": "img/crossy-road.jpg?v=1796580263816",
-    "url": "https://nite.games/embed/crossy-road",
+    "url": "https://tataedu23.github.io/g20/class-402/",
     "credit": "poki",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

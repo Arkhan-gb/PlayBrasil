@@ -111,10 +111,10 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Aventure-se por mundos coloridos, enfrente inimigos, supere obstáculos e descubra segredos em uma jornada clássica cheia de diversão e desafios.",
     "cover": "img/super-mario-bros.jpg?v=1796578330923",
-    "url": "https://nite.games/embed/super-mario",
+    "url": "https://23azostore.github.io/s9/super-mario-bros/",
     "ratio": "4/3",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "deltarune",

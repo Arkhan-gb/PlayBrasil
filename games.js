@@ -629,7 +629,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore a cidade dos Simpsons, dirija veículos, complete missões e cause confusões pelo caminho.",
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages-wixmp-ed30a86b8c4ca887773594c2.wixmp.com%2Fi%2Fdd4647f0-ec5f-4005-9f53-c33b388d014a%2Fdjbxgad-cb14c39b-c735-4e3c-bf32-d67d63ba630b.png&f=1&nofb=1&ipt=10aad31d678272ca484d2986dd34f0a8105b6a5245d947e27e802618e0507eaf&ipo=images",
-    "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie"
+    "url": "https://simpsons.run/"
   },
   {
     "id": "cod-black-ops-zombie",

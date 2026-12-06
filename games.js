@@ -247,9 +247,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore, construa e sobreviva em um mundo de blocos onde sua criatividade não tem limites!",
     "cover": "img/minecraft.jpg?v=1796579443222",
-    "url": "https://nite.games/embed/minecraft",
+    "url": "https://gnhustgames.org/eaglercraft-source/",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "ultrakill",

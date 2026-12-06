@@ -630,5 +630,20 @@ const GAMES = /*GAMES*/[
     "desc": "Explore a cidade dos Simpsons, dirija veículos, complete missões e cause confusões pelo caminho.",
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages-wixmp-ed30a86b8c4ca887773594c2.wixmp.com%2Fi%2Fdd4647f0-ec5f-4005-9f53-c33b388d014a%2Fdjbxgad-cb14c39b-c735-4e3c-bf32-d67d63ba630b.png&f=1&nofb=1&ipt=10aad31d678272ca484d2986dd34f0a8105b6a5245d947e27e802618e0507eaf&ipo=images",
     "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie"
+  },
+  {
+    "id": "cod-black-ops-zombie",
+    "name": "COD black ops zombie",
+    "category": "Estratégia",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "♟️",
+    "colors": [
+      "#08080c",
+      "#976944"
+    ],
+    "desc": "Sobreviva a ondas de zumbis, consiga armas e tente resistir o máximo possível.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.JorR4XrcqJS5RECyrhemywHaEo%3Fr%3D0%26pid%3DApi&f=1&ipt=8be9189f12b6967a4593EME9M9cSy9FvfHvcx2gMPkp1H5Dj4YaKufPRsAyon8Tf&ipo=images",
+    "url": "https://vel.gg/bsz/kino?mode=single&guns=classic"
   }
 ]/*END*/;

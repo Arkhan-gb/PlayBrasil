@@ -200,5 +200,21 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/tomb-of-the-mask",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "pac-man",
+    "name": "Pac-Man",
+    "category": "Puzzle",
+    "popularity": 82,
+    "added": "2026-12-06",
+    "emoji": "🧩",
+    "colors": [
+      "#ffff01",
+      "#f58730"
+    ],
+    "desc": "Percorra labirintos, devore pontos, fuja dos fantasmas e colete itens especiais. Teste seus reflexos em um clássico arcade cheio de desafios!",
+    "cover": "img/pac-man.jpg?v=1796579170779",
+    "url": "https://nite.games/embed/pacman",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

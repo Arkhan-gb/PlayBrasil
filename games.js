@@ -233,5 +233,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/google-snake",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "category": "Aventura",
+    "popularity": 80,
+    "added": "2026-12-06",
+    "emoji": "🧭",
+    "colors": [
+      "#7ea033",
+      "#2e1d17"
+    ],
+    "desc": "Explore, construa e sobreviva em um mundo de blocos onde sua criatividade não tem limites!",
+    "cover": "img/minecraft.jpg?v=1796579443222",
+    "url": "https://nite.games/embed/minecraft",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

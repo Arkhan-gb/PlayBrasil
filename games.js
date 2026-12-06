@@ -264,9 +264,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Enfrente hordas de inimigos em combates frenéticos, combine armas e movimentos em alta velocidade e domine batalhas intensas em um mundo caótico!",
     "cover": "img/ultrakill.jpg?v=1796579571470",
-    "url": "https://nite.games/embed/ultrakill",
+    "url": "https://html5.gdata1.com/ULTRAKILL%20Prelude/?v=20250827221755",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "doom",

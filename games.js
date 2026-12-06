@@ -403,5 +403,22 @@ const GAMES = /*GAMES*/[
     "url": "https://skate.aaddpp.lol/",
     "credit": "nite",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "plants-vs-zombies",
+    "name": "Plants vs. Zombies",
+    "category": "Estratégia",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "♟️",
+    "colors": [
+      "#8c8a71",
+      "#89623f"
+    ],
+    "desc": "Defenda seu jardim contra hordas de zumbis usando plantas com habilidades únicas. Monte estratégias e proteja sua casa nessa divertida batalha!",
+    "cover": "img/plants-vs-zombies.jpg?v=1796581358888",
+    "url": "https://emupedia.net/emupedia-game-pvz/",
+    "credit": "nite",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

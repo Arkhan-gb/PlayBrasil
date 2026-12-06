@@ -583,5 +583,21 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.poki-cdn.com%2Fcdn-cgi%2Fimage%2Fq%3D78%2Cscq%3D50%2Cwidth%3D1200%2Cheight%3D1200%2Cfit%3Dcover%2Cf%3Dpng%2F0cd0c8bc4dc15c069dba7ccfb6809f6d%2Ffriday-night-funkin.png&f=1&nofb=1&ipt=79df6b597a2687d9a578441a169c6b8e1152810b115ceae3d6ed9eca2c0b7a83&ipo=images",
     "url": "https://fridaynight-funkin.github.io/f88/friday-night-funkin/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "moto-x3m",
+    "name": "Moto X3M",
+    "category": "Corrida",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🏁",
+    "colors": [
+      "#faba50",
+      "#f99344"
+    ],
+    "desc": "Pilote sua moto por pistas cheias de obstáculos, acrobacias e desafios.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.igdb.com%2Figdb%2Fimage%2Fupload%2Ft_cover_big_2x%2Fco6ec7.jpg&f=1&nofb=1&ipt=9417c0e2bde0084fdaec02aa1c9c06dfeb7fad42136f0ad36f07f57755dfc571&ipo=images",
+    "url": "https://unblockeds-games.com/games/moto-x3m/index.html",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

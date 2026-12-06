@@ -46,7 +46,7 @@ const GAMES = /*GAMES*/[
       "#5b5a61"
     ],
     "desc": "Acelere pelas ruas, domine curvas fechadas e mostre suas habilidades em derrapagens radicais. Personalize seu carro e torne-se o rei do drift!",
-    "cover": "img/drift-hunters.jpg?v=1796567436184",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fget.cobra-games.com%2Fdrift-hunters.png&f=1&nofb=1&ipt=09b66f744f0d07f86db068c246e3817e19c901PbWWqgKDBDorh525uecKaGZD21FGSoCeR&ipo=images",
     "url": "https://1games.io/game/drift-hunters/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; display-capture"
   },

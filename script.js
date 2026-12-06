@@ -201,31 +201,35 @@
   /* ---------- início ---------- */
   function renderHome() {
     const f = GAMES.find(g => g.featured) || GAMES[0];
-    $("#hero").innerHTML = `<div class="hero-bg">${cover(f, "hero-art", true)}</div>
-      <div class="wrap hero-grid"><div class="hero-copy">
+    $("#hero").innerHTML = `${cover(f, "hero-art", true)}
+      <div class="wrap"><div class="hero-copy">
         <h1 class="hero-site">Jogos online grátis no navegador</h1>
-        <span class="badge" id="hBadge">Em destaque em ${esc(f.category)}</span>
-        <h2 class="hero-title" id="hTitle">${esc(f.name)}</h2><p id="hDesc">${esc(f.desc)}</p>
-        <div class="actions"><a class="btn" id="hPlay" href="${gameUrl(f.id)}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div>
-        <div class="hero-poster-wrap">${cover(f, "hero-poster", true)}</div></div>`;
-    const setHero = g => {
-      $("#hBadge").textContent = (g.featured ? "Em destaque em " : "Popular em ") + g.category;
-      $("#hTitle").textContent = g.name; $("#hDesc").textContent = g.desc; $("#hPlay").href = gameUrl(g.id);
-      document.querySelectorAll("#hero img").forEach(im => { delete im.dataset.failed; im.dataset.art = g.id; im.alt = "Capa de " + g.name; im.src = coverSrc(g); });
-    };
-    $("#popular").innerHTML = [...GAMES].sort((a, b) => b.popularity - a.popularity).slice(0, 8).map(g => card(g)).join("");
-    let curHero = f.id;
-    ["mouseover", "focusin"].forEach(ev => $("#popular").addEventListener(ev, e => {
-      const c = e.target.closest(".card");
-      if (c && c.dataset.id !== curHero) { curHero = c.dataset.id; setHero(byId(curHero)); }
-    }));
-    $("#cats").innerHTML = CATEGORIES.map(c => {
+        <span class="badge">Em destaque em ${esc(f.category)}</span>
+        <h2 class="hero-title">${esc(f.name)}</h2><p>${esc(f.desc)}</p>
+        <div class="actions"><a class="btn" href="${gameUrl(f.id)}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div></div>`;
+
+    const row = (title, list, more, opt) => list.length ? `<section class="wrap section">
+      <div class="section-head"><h2>${esc(title)}</h2>${more ? `<a class="more" href="${more}">Ver todos</a>` : ""}</div>
+      <div class="shelf">${list.map(g => card(g, opt)).join("")}</div></section>` : "";
+    const byPop = [...GAMES].sort(sorters.pop), byNew = [...GAMES].sort(sorters.new);
+    const favs = favStore.get().map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+    const cats = `<section class="wrap section"><div class="section-head"><h2>Categorias</h2></div><div class="cats">${CATEGORIES.map(c => {
       const n = GAMES.filter(g => g.category === c.name).length;
       return `<a class="cat-tile" href="${catUrl(c.name)}" style="--c1:${c.colors[0]};--c2:${c.colors[1]}"><strong>${esc(c.name)}</strong><span>${n} ${n === 1 ? "jogo" : "jogos"}</span></a>`;
-    }).join("");
-    $("#recent").innerHTML = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4).map(g => card(g, { date: true })).join("");
+    }).join("")}</div></section>`;
+    const perCat = CATEGORIES.map(c => ({ c, list: GAMES.filter(g => g.category === c.name).sort(sorters.pop) }))
+      .filter(x => x.list.length >= 2).sort((a, b) => b.list.length - a.list.length).slice(0, 4)
+      .map(x => row("Jogos de " + x.c.name, x.list.slice(0, 10), catUrl(x.c.name))).join("");
+    const parts = [
+      row("Melhores avaliados", byPop.slice(0, 10), "games.html?sort=pop"),
+      row("Novidades", byNew.slice(0, 10), "games.html?sort=new", { date: true }),
+      row("Seus favoritos", favs.slice(0, 10), "games.html?fav=1"),
+      cats,
+      perCat
+    ];
     const ad = adSlot("home");
-    if (ad) $("#popular").closest("section").insertAdjacentHTML("afterend", `<div class="wrap">${ad}</div>`);
+    if (ad) parts.splice(1, 0, `<div class="wrap">${ad}</div>`);
+    $("#rows").innerHTML = parts.join("");
     loadAds();
   }
 

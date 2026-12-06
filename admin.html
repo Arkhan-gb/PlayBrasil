@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Painel — PLAYHUB</title>
+<title>Painel — Play Brasil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 body{padding-top:0}
@@ -19,14 +19,16 @@ body{padding-top:0}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .full{grid-column:1/-1}
 label.f{display:grid;gap:6px;font-size:.84rem;color:var(--muted)}
-.f input,.f select,.f textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--violet)}
+.f input,.f select,.f textarea{width:100%;padding:11px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#fff}
 .f textarea{min-height:84px;resize:vertical}
 .f input[type=checkbox]{width:auto}
 .check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .status{font-size:.88rem}
-.prev{width:180px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--surface-2);margin-top:8px}
+.prev{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--surface-2);margin-top:8px}
+.f input[type=color]{padding:2px;height:42px;cursor:pointer}
+.hint-s{font-size:.84rem}
 .acts{display:flex;gap:8px;margin-top:12px}
 button:disabled{opacity:.55;cursor:wait}
 </style>
@@ -34,7 +36,7 @@ button:disabled{opacity:.55;cursor:wait}
 <body>
 <main class="wrap">
   <div class="top">
-    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.1 6A3 3 0 0 0 7 16.5L8 15h8l1 1.5a3 3 0 0 0 5.3-2.3l-1.1-6A4 4 0 0 0 17.3 5z"/></svg><span>PLAYHUB<small>Painel</small></span></a>
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.1 6A3 3 0 0 0 7 16.5L8 15h8l1 1.5a3 3 0 0 0 5.3-2.3l-1.1-6A4 4 0 0 0 17.3 5z"/></svg><span>Play Brasil<small> Painel</small></span></a>
     <a class="btn ghost small" href="index.html">Ver o site</a>
   </div>
 
@@ -43,7 +45,7 @@ button:disabled{opacity:.55;cursor:wait}
     <p class="hint">Preencha uma vez. O token fica salvo só neste navegador. Não compartilhe o token com ninguém.</p>
     <div class="fields">
       <label class="f">Usuário do GitHub<input id="cOwner" placeholder="seu-usuario" autocomplete="off"></label>
-      <label class="f">Repositório<input id="cRepo" placeholder="playhub" autocomplete="off"></label>
+      <label class="f">Repositório<input id="cRepo" placeholder="PlayBrasil" autocomplete="off"></label>
       <label class="f">Branch<input id="cBranch" value="main" autocomplete="off"></label>
       <label class="f">Token de acesso<input id="cToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
     </div>
@@ -54,20 +56,37 @@ button:disabled{opacity:.55;cursor:wait}
     <h2 id="eTitle">Adicionar jogo</h2>
     <p class="hint">Preencha e clique em Publicar. A foto e os dados vão direto para o site.</p>
     <div class="fields">
+      <label class="f full">Código do jogo (iframe)<textarea id="gEmbed" placeholder="Cole aqui o código que começa com &lt;iframe …"></textarea><span class="status hint-s" id="eHint" role="status"></span></label>
+      <label class="f full">Ou só o endereço do jogo (começa com https://)<input id="gUrl" type="url" placeholder="https://…"></label>
       <label class="f">Nome<input id="gName" maxlength="60"></label>
       <label class="f">Categoria<select id="gCat"></select></label>
+      <label class="f">Criador ou crédito (opcional)<input id="gCredit" maxlength="60" placeholder="Nome do autor ou site"></label>
       <label class="f">Popularidade (0 a 100)<input id="gPop" type="number" min="0" max="100" value="70"></label>
-      <label class="f">Emoji da capa (opcional)<input id="gEmoji" maxlength="4" placeholder="🎮"></label>
+      <label class="f">Data de adição<input id="gDate" type="date"></label>
+      <label class="f">Formato da tela do jogo<select id="gRatio"><option value="16/9">Widescreen 16:9</option><option value="4/3">Clássico 4:3</option><option value="21/9">Ultrawide 21:9</option><option value="1/1">Quadrado 1:1</option></select></label>
       <label class="f full">Descrição curta<textarea id="gDesc" maxlength="180"></textarea></label>
-      <label class="f full">Endereço do jogo (opcional, começa com https://)<input id="gUrl" type="url" placeholder="https://…"></label>
-      <label class="f full">Foto de capa<input id="gFile" type="file" accept="image/*"><img class="prev" id="gPrev" alt="Prévia da capa" hidden></label>
+      <label class="f full">Foto de capa (vertical funciona melhor)<input id="gFile" type="file" accept="image/*"><img class="prev" id="gPrev" alt="Prévia da capa" hidden></label>
+      <label class="f full">Ou endereço da imagem da capa (https:// ou img/nome.jpg)<input id="gCoverUrl" placeholder="https://…"></label>
+      <label class="f">Cor da capa sem foto<input id="gC1" type="color" value="#1f7ae0"></label>
+      <label class="f">Cor de apoio<input id="gC2" type="color" value="#14396b"></label>
       <label class="check full"><input id="gFeat" type="checkbox"> Jogo em destaque na página inicial</label>
     </div>
     <div class="row"><button class="btn" id="gSave" type="button">Publicar</button><button class="btn ghost" id="gCancel" type="button">Limpar</button><span class="status" id="sMsg" role="status"></span></div>
   </section>
 
+  <section class="panel" id="catPanel" hidden>
+    <h2>Categorias</h2>
+    <p class="hint">Atuais: <span id="catList"></span></p>
+    <div class="fields">
+      <label class="f">Nova categoria<input id="nCat" maxlength="30"></label>
+      <label class="f">Cor<input id="nColor" type="color" value="#1f7ae0"></label>
+    </div>
+    <div class="row"><button class="btn ghost" id="nAdd" type="button">Adicionar categoria</button><span class="status" id="kMsg" role="status"></span></div>
+  </section>
+
   <section id="listWrap" hidden>
     <div class="section-head"><h2>Jogos cadastrados <span id="total" style="color:var(--muted);font-weight:400"></span></h2></div>
+    <label class="f" style="max-width:320px;margin-bottom:20px">Buscar na lista<input id="lq" type="search" placeholder="Nome do jogo"></label>
     <div class="grid" id="list"></div>
   </section>
 </main>
@@ -80,12 +99,12 @@ button:disabled{opacity:.55;cursor:wait}
   let cfg = {}; try { cfg = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   let data = { raw: "", sha: "", games: [], cats: [] }, editing = null, coverData = "";
 
-  const say = (el, t, bad) => { $(el).textContent = t; $(el).style.color = bad ? "#ff8a8a" : "#b9a8ff"; };
+  const say = (el, t, bad) => { $(el).textContent = t; $(el).style.color = bad ? "#ff8a8a" : "#6cb2ff"; };
   const busy = on => document.querySelectorAll("button").forEach(b => b.disabled = on);
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "jogo";
   const b64enc = s => { let t = ""; new TextEncoder().encode(s).forEach(c => t += String.fromCharCode(c)); return btoa(t); };
   const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
-  const art = g => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${g.colors[0]}'/><stop offset='1' stop-color='${g.colors[1]}'/></linearGradient></defs><rect width='640' height='400' fill='url(#g)'/><text x='320' y='215' font-size='150' text-anchor='middle' dominant-baseline='middle'>${g.emoji}</text></svg>`);
+  const art = g => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 640'><rect width='480' height='640' fill='${g.colors[0]}'/><rect y='400' width='480' height='240' fill='${g.colors[1]}' opacity='.55'/><text x='40' y='560' font-family='Arial,sans-serif' font-size='120' font-weight='700' fill='#fff' fill-opacity='.9'>${esc((g.name || "?").replace(/[^A-Za-zÀ-ú0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?")}</text></svg>`);
 
   /* ---------- API do GitHub ---------- */
   const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}` + (opt.method === "PUT" ? "" : `?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`), {
@@ -141,31 +160,58 @@ button:disabled{opacity:.55;cursor:wait}
 
   /* ---------- tela ---------- */
   function renderList() {
-    const list = [...data.games].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    $("#total").textContent = "(" + list.length + ")";
+    const q = ($("#lq").value || "").trim().toLowerCase();
+    const all = [...data.games].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    const list = q ? all.filter(g => g.name.toLowerCase().includes(q)) : all;
+    $("#total").textContent = "(" + all.length + ")";
     $("#list").innerHTML = list.map(g => `<article class="card">
-      <span class="card-cover"><img src="${esc(g.cover || art(g))}" alt="" onerror="this.onerror=null;this.src='${art(g)}'"><span class="pop">🔥 ${g.popularity}</span></span>
-      <div class="card-body"><strong class="card-title">${esc(g.name)}${g.featured ? " ★" : ""}</strong><span class="cat">${esc(g.category)}</span>
-        <div class="acts"><button class="btn ghost small" data-edit="${esc(g.id)}" type="button">Editar</button><button class="btn ghost small" data-del="${esc(g.id)}" type="button">Excluir</button></div></div></article>`).join("");
+      <span class="card-cover"><img src="${esc(g.cover || art(g))}" alt="" onerror="this.onerror=null;this.src='${art(g)}'"></span>
+      <div class="card-body"><strong class="card-title">${esc(g.name)}</strong><span class="cat">${esc(g.category)}${g.featured ? " (destaque)" : ""}</span><span class="date">${g.url ? "Com endereço do jogo" : "Sem endereço do jogo"}</span>
+        <div class="acts"><button class="btn ghost small" data-edit="${esc(g.id)}" type="button">Editar</button><button class="btn ghost small" data-del="${esc(g.id)}" type="button">Excluir</button></div></div></article>`).join("") || `<p class="hint">Nenhum jogo encontrado.</p>`;
+  }
+  let embedAllow = "";
+  const setColors = c => { $("#gC1").value = c[0]; $("#gC2").value = c[1]; };
+  function parseEmbed() {
+    const code = $("#gEmbed").value.trim(); if (!code) return say("#eHint", "");
+    if (/^https?:\/\//i.test(code)) { $("#gUrl").value = code; return say("#eHint", "Endereço lido ✓"); }
+    const f = new DOMParser().parseFromString(code, "text/html").querySelector("iframe");
+    const s = f && f.getAttribute("src");
+    if (!s || !/^https?:\/\//i.test(s)) return say("#eHint", "Não achei um endereço https:// nesse código. Cole o iframe completo.", true);
+    $("#gUrl").value = s;
+    embedAllow = (f.getAttribute("allow") || "").replace(/[^a-z0-9;\- ]/gi, "").trim();
+    const t = (f.getAttribute("title") || "").trim();
+    if (!$("#gName").value.trim() && t) $("#gName").value = t.slice(0, 60);
+    say("#eHint", "Endereço e permissões lidos do iframe ✓");
   }
   function resetForm() {
-    editing = null; coverData = "";
-    ["#gName", "#gDesc", "#gUrl", "#gEmoji"].forEach(s => $(s).value = "");
+    editing = null; coverData = ""; embedAllow = "";
+    ["#gName", "#gDesc", "#gUrl", "#gEmbed", "#gCredit", "#gCoverUrl"].forEach(s => $(s).value = "");
     $("#gPop").value = 70; $("#gFile").value = ""; $("#gFeat").checked = false; $("#gPrev").hidden = true;
-    $("#eTitle").textContent = "Adicionar jogo";
+    $("#gDate").value = new Date().toISOString().slice(0, 10); $("#gRatio").value = "16/9";
+    const c = data.cats.find(x => x.name === $("#gCat").value) || data.cats[0]; if (c) setColors(c.colors);
+    $("#eTitle").textContent = "Adicionar jogo"; say("#eHint", "");
   }
   function startEdit(id) {
     const g = data.games.find(x => x.id === id); if (!g) return;
     resetForm(); editing = g;
-    $("#gName").value = g.name; $("#gCat").value = g.category; $("#gPop").value = g.popularity; $("#gEmoji").value = g.emoji || "";
+    $("#gName").value = g.name; $("#gCat").value = g.category; $("#gPop").value = g.popularity;
     $("#gDesc").value = g.desc; $("#gUrl").value = g.url || ""; $("#gFeat").checked = !!g.featured;
+    $("#gCredit").value = g.credit || ""; $("#gDate").value = g.added || ""; $("#gRatio").value = g.ratio || "16/9";
+    $("#gCoverUrl").value = /^https?:/i.test(g.cover || "") ? g.cover : ""; embedAllow = g.allow || "";
+    setColors(g.colors || [$("#gC1").value, $("#gC2").value]);
     $("#gPrev").src = g.cover || art(g); $("#gPrev").hidden = false;
     $("#eTitle").textContent = "Editar: " + g.name; say("#sMsg", "");
     const el = $("#editor"); el.scrollIntoView && el.scrollIntoView({ behavior: "smooth" });
   }
-  function show() {
+  function refreshCats() {
+    const cur = $("#gCat").value;
     $("#gCat").innerHTML = data.cats.map(c => `<option>${esc(c.name)}</option>`).join("");
-    $("#editor").hidden = $("#listWrap").hidden = false;
+    if (data.cats.some(c => c.name === cur)) $("#gCat").value = cur;
+    $("#catList").textContent = data.cats.map(c => c.name).join(", ");
+  }
+  function show() {
+    refreshCats();
+    $("#editor").hidden = $("#catPanel").hidden = $("#listWrap").hidden = false;
     resetForm(); renderList();
   }
 
@@ -178,9 +224,11 @@ button:disabled{opacity:.55;cursor:wait}
     finally { busy(false); }
   }
   async function save() {
-    const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), url = $("#gUrl").value.trim();
+    if ($("#gEmbed").value.trim()) parseEmbed();
+    const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), url = $("#gUrl").value.trim(), cu = $("#gCoverUrl").value.trim();
     if (!name || !desc) return say("#sMsg", "Preencha o nome e a descrição.", true);
     if (url && !/^https?:\/\//i.test(url)) return say("#sMsg", "O endereço do jogo deve começar com https://", true);
+    if (cu && !/^(https?:\/\/|img\/)/i.test(cu)) return say("#sMsg", "O endereço da capa deve começar com https:// ou img/", true);
     busy(true); say("#sMsg", "Publicando…");
     try {
       await load();
@@ -188,8 +236,12 @@ button:disabled{opacity:.55;cursor:wait}
       if (!editing) { const base = id; let n = 2; while (data.games.some(g => g.id === id)) id = base + "-" + n++; }
       const cat = data.cats.find(c => c.name === $("#gCat").value) || data.cats[0], old = editing || {};
       const game = { id, name, category: cat.name, popularity: Math.max(0, Math.min(100, +$("#gPop").value || 50)),
-        added: old.added || new Date().toISOString().slice(0, 10), emoji: $("#gEmoji").value.trim() || old.emoji || cat.icon,
-        colors: old.category === cat.name && old.colors ? old.colors : cat.colors, desc, cover: old.cover || "", url };
+        added: $("#gDate").value || old.added || new Date().toISOString().slice(0, 10), emoji: old.emoji || cat.icon || "",
+        colors: [$("#gC1").value, $("#gC2").value], desc, cover: cu || old.cover || "", url };
+      const ratio = $("#gRatio").value, credit = $("#gCredit").value.trim();
+      if (ratio !== "16/9") game.ratio = ratio;
+      if (credit) game.credit = credit;
+      if (embedAllow) game.allow = embedAllow;
       if ($("#gFeat").checked) game.featured = true;
       if (coverData) { await upload(`img/${id}.jpg`, coverData, "Capa: " + name); game.cover = `img/${id}.jpg?v=${Date.now()}`; }
       await commit(g => {
@@ -198,6 +250,23 @@ button:disabled{opacity:.55;cursor:wait}
       }, (editing ? "Editar jogo: " : "Adicionar jogo: ") + name);
       resetForm(); renderList(); say("#sMsg", "Publicado ✓ O site atualiza em cerca de 1 minuto.");
     } catch (e) { say("#sMsg", e.message, true); }
+    finally { busy(false); }
+  }
+  async function addCat() {
+    const name = $("#nCat").value.trim(), c1 = $("#nColor").value;
+    if (!name) return say("#kMsg", "Digite o nome da categoria.", true);
+    busy(true); say("#kMsg", "Publicando…");
+    try {
+      await load();
+      if (data.cats.some(c => c.name.toLowerCase() === name.toLowerCase())) throw new Error("Essa categoria já existe.");
+      const n = parseInt(c1.slice(1), 16), d = "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * .55).toString(16).padStart(2, "0")).join("");
+      const cats = [...data.cats, { name, icon: "", colors: [c1, d] }];
+      const raw = data.raw.replace(/(\/\*CATEGORIES\*\/)[\s\S]*?(\/\*END\*\/)/, (m, a, b) => a + "[\n" + cats.map(c => "  " + JSON.stringify(c)).join(",\n") + "\n]" + b);
+      const r = await api("games.js", { method: "PUT", body: JSON.stringify({ message: "Adicionar categoria: " + name, content: b64enc(raw), sha: data.sha, branch: cfg.branch }) });
+      if (!r.ok) throw new Error(await errText(r));
+      await load(); refreshCats(); $("#gCat").value = name; $("#nCat").value = "";
+      say("#kMsg", "Categoria adicionada ✓ O site atualiza em cerca de 1 minuto.");
+    } catch (e) { say("#kMsg", e.message, true); }
     finally { busy(false); }
   }
   async function remove(id) {
@@ -210,7 +279,7 @@ button:disabled{opacity:.55;cursor:wait}
   }
 
   $("#cSave").addEventListener("click", connect);
-  $("#cOut").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch {} $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
+  $("#cOut").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch {} $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#catPanel").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
   $("#gSave").addEventListener("click", save);
   $("#gCancel").addEventListener("click", () => { resetForm(); say("#sMsg", ""); });
   $("#gFile").addEventListener("change", async e => {
@@ -223,6 +292,11 @@ button:disabled{opacity:.55;cursor:wait}
     if (ed) startEdit(ed.dataset.edit); else if (de) remove(de.dataset.del);
   });
 
+  $("#gEmbed").addEventListener("input", parseEmbed);
+  $("#gCat").addEventListener("change", () => { const c = data.cats.find(x => x.name === $("#gCat").value); if (c && !editing) setColors(c.colors); });
+  $("#gCoverUrl").addEventListener("input", e => { const v = e.target.value.trim(); if (/^(https?:\/\/|img\/)/i.test(v)) { $("#gPrev").src = v; $("#gPrev").hidden = false; } });
+  $("#lq").addEventListener("input", renderList);
+  $("#nAdd").addEventListener("click", addCat);
   $("#cOwner").value = cfg.owner || ""; $("#cRepo").value = cfg.repo || ""; $("#cBranch").value = cfg.branch || "main"; $("#cToken").value = cfg.token || "";
   if (cfg.token && cfg.owner && cfg.repo) connect();
 })();

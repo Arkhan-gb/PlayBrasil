@@ -301,5 +301,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/hotline-miami",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "jogo-do-dinossauro",
+    "name": "Jogo do Dinossauro",
+    "category": "Plataforma",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "🕹️",
+    "colors": [
+      "#ffffff",
+      "#000000"
+    ],
+    "desc": "Corra pelo deserto, pule obstáculos e desvie de cactos e dinossauros voadores em um jogo simples que desafia seus reflexos!",
+    "cover": "img/jogo-do-dinossauro.jpg?v=1796579994851",
+    "url": "https://nite.games/embed/dinosaur-game",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

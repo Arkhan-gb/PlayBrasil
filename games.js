@@ -503,5 +503,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/worlds-hardest-game.jpg?v=1796584288633",
     "url": "https://iclouds.space/FLASH/swf.php?filename=the_worlds_hardest_game_ad.swf",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "escaping-the-prison",
+    "name": "Escaping the Prison",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🛠️",
+    "colors": [
+      "#fa8334",
+      "#6f6f6f"
+    ],
+    "desc": "Escolha como escapar da prisão e descubra diferentes finais e situações engraçadas.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.igdb.com%2Figdb%2Fimage%2Fupload%2Ft_cover_big_2x%2Fco847x.jpg&f=1&nofb=1&ipt=5853c9059172b41bf3b05663386318724420a980355912584502f9068c43ff1a&ipo=images",
+    "url": "https://ubg89.github.io/EscapingThePrison/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

@@ -223,6 +223,20 @@ button:disabled{opacity:.55;cursor:wait}
     catch (e) { say("#cMsg", e.message, true); }
     finally { busy(false); }
   }
+  let watchId = 0;
+  async function watchLive(sel, done) {
+    const me = ++watchId, want = data.raw.trim(), t0 = Date.now();
+    while (Date.now() - t0 < 240000) {
+      await new Promise(r => setTimeout(r, 5000));
+      if (me !== watchId) return;
+      try {
+        const r = await fetch("games.js?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok && (await r.text()).trim() === want) return say(sel, done + " ✓ Já está no ar.");
+      } catch {}
+      say(sel, "Enviado ao GitHub. Aguardando o site atualizar… " + Math.round((Date.now() - t0) / 1000) + "s");
+    }
+    if (me === watchId) say(sel, "O GitHub ainda está atualizando. Espere mais um pouco e recarregue o site.", true);
+  }
   async function save() {
     if ($("#gEmbed").value.trim()) parseEmbed();
     const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), url = $("#gUrl").value.trim(), cu = $("#gCoverUrl").value.trim();
@@ -248,7 +262,7 @@ button:disabled{opacity:.55;cursor:wait}
         if (game.featured) g.forEach(x => { delete x.featured; });
         const i = g.findIndex(x => x.id === id); i < 0 ? g.push(game) : (g[i] = game); return g;
       }, (editing ? "Editar jogo: " : "Adicionar jogo: ") + name);
-      resetForm(); renderList(); say("#sMsg", "Publicado ✓ O site atualiza em cerca de 1 minuto.");
+      resetForm(); renderList(); say("#sMsg", "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive("#sMsg", "Publicado");
     } catch (e) { say("#sMsg", e.message, true); }
     finally { busy(false); }
   }
@@ -265,7 +279,7 @@ button:disabled{opacity:.55;cursor:wait}
       const r = await api("games.js", { method: "PUT", body: JSON.stringify({ message: "Adicionar categoria: " + name, content: b64enc(raw), sha: data.sha, branch: cfg.branch }) });
       if (!r.ok) throw new Error(await errText(r));
       await load(); refreshCats(); $("#gCat").value = name; $("#nCat").value = "";
-      say("#kMsg", "Categoria adicionada ✓ O site atualiza em cerca de 1 minuto.");
+      say("#kMsg", "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive("#kMsg", "Categoria adicionada");
     } catch (e) { say("#kMsg", e.message, true); }
     finally { busy(false); }
   }
@@ -273,7 +287,7 @@ button:disabled{opacity:.55;cursor:wait}
     const g = data.games.find(x => x.id === id);
     if (!g || !confirm(`Excluir “${g.name}”? Isso publica a remoção no site.`)) return;
     busy(true); say("#sMsg", "Publicando…");
-    try { await commit(list => list.filter(x => x.id !== id), "Excluir jogo: " + g.name); if (editing && editing.id === id) resetForm(); renderList(); say("#sMsg", "Excluído ✓ O site atualiza em cerca de 1 minuto."); }
+    try { await commit(list => list.filter(x => x.id !== id), "Excluir jogo: " + g.name); if (editing && editing.id === id) resetForm(); renderList(); say("#sMsg", "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive("#sMsg", "Excluído"); }
     catch (e) { say("#sMsg", e.message, true); }
     finally { busy(false); }
   }

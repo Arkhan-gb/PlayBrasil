@@ -386,5 +386,22 @@ const GAMES = /*GAMES*/[
     "url": "https://fireboy-and-watergirl.gitlab.io/file/",
     "credit": "nite",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "skate-3",
+    "name": "Skate 3",
+    "category": "Ação",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "⚡",
+    "colors": [
+      "#dae8e7",
+      "#ef6622"
+    ],
+    "desc": "Explore a cidade sobre seu skate, faça manobras radicais, complete desafios e domine as ruas com estilo e criatividade!",
+    "cover": "img/skate-3.jpg?v=1796581262760",
+    "url": "https://skate.aaddpp.lol/",
+    "credit": "nite",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

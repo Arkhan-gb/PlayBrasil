@@ -32,9 +32,14 @@
     g.colors = okColors(g.colors); g.url = httpsOnly(g.url); g.cover = okCover(g.cover);
     g.popularity = Math.max(0, Math.min(100, Number(g.popularity) || 0));
     g.added = /^\d{4}-\d{2}-\d{2}$/.test(g.added) ? g.added : "2000-01-01";
+    g.about = String(g.about || "").slice(0, 2000);
     g.allow = String(g.allow || "").replace(/[^a-z0-9;\- ]/gi, "");
     if (!/^\d+\/\d+$/.test(g.ratio || "")) delete g.ratio;
   });
+
+  const slug = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const gameUrl = id => `jogo/${id}/`;
+  const catUrl = n => `categoria/${slug(n)}/`;
 
   /* ---------- armazenamento local (favoritos) ---------- */
   function store(key, fallback) {
@@ -75,11 +80,11 @@
   /* ---------- componentes ---------- */
   const favBtn = id => `<button class="fav" type="button" data-fav="${id}" aria-pressed="${Favs.has(id)}" aria-label="Favoritar ${esc(byId(id).name)}">${ICONS.heart}</button>`;
   function card(g, { date = false } = {}) {
-    return `<article class="card">
-      <a class="card-cover" href="game.html?id=${g.id}" tabindex="-1" aria-hidden="true">${cover(g)}</a>
+    return `<article class="card" data-id="${g.id}">
+      <a class="card-cover" href="${gameUrl(g.id)}" tabindex="-1" aria-hidden="true">${cover(g)}</a>
       ${favBtn(g.id)}
       <div class="card-body">
-        <a class="card-title" href="game.html?id=${g.id}">${esc(g.name)}</a>
+        <a class="card-title" href="${gameUrl(g.id)}">${esc(g.name)}</a>
         <span class="cat">${esc(g.category)}</span>
         <p>${esc(g.desc)}</p>
         ${date ? `<span class="date">Adicionado em ${fmtDate(g.added)}</span>` : ""}
@@ -135,7 +140,7 @@
   }
 
   function mountChrome() {
-    const links = [["Início", "index.html", page === "home"], ["Jogos", "games.html", page === "games" || page === "game"]];
+    const links = [["Início", "index.html", page === "home"], ["Jogos", "games.html", page === "games" || page === "game" || page === "category"]];
     $("#site-header").innerHTML = `<header class="site-header"><div class="bar">
       <a class="logo" href="index.html" aria-label="Play Brasil — início">${ICONS.pad}<span>Play Brasil</span></a>
       <nav class="nav" aria-label="Principal">${links.map(([n, h, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
@@ -165,7 +170,7 @@
         return { g, score: i === 0 ? 0 : i > 0 ? 1 : norm(g.category).includes(q) ? 2 : 9 };
       }).filter(x => x.score < 9).sort((a, b) => a.score - b.score || b.g.popularity - a.g.popularity).slice(0, 6);
       box.innerHTML = hits.length
-        ? hits.map(({ g }) => `<a class="sg-item" role="option" href="game.html?id=${g.id}"><img src="${esc(coverSrc(g))}" alt="" data-art="${g.id}"><span class="sg-text"><strong>${hl(g.name, q)}</strong><small>${esc(g.category)}</small></span><span class="sg-pop">${g.popularity}</span></a>`).join("") +
+        ? hits.map(({ g }) => `<a class="sg-item" role="option" href="${gameUrl(g.id)}"><img src="${esc(coverSrc(g))}" alt="" data-art="${g.id}"><span class="sg-text"><strong>${hl(g.name, q)}</strong><small>${esc(g.category)}</small></span><span class="sg-pop">${g.popularity}</span></a>`).join("") +
           `<a class="sg-all" href="games.html?q=${encodeURIComponent(raw)}">Ver todos os resultados</a>`
         : `<div class="sg-empty">Nenhum jogo encontrado para “${esc(raw)}”</div>`;
       box.hidden = false; active = -1;
@@ -196,15 +201,27 @@
   /* ---------- início ---------- */
   function renderHome() {
     const f = GAMES.find(g => g.featured) || GAMES[0];
-    $("#hero").innerHTML = `${cover(f, "hero-art", true)}<div class="wrap"><div class="hero-copy">
-      <span class="badge">Em destaque em ${esc(f.category)}</span>
-      <h1>${esc(f.name)}</h1><p>${esc(f.desc)}</p>
-      <div class="actions"><a class="btn" href="game.html?id=${f.id}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div></div>`;
+    $("#hero").innerHTML = `<div class="hero-bg">${cover(f, "hero-art", true)}</div>
+      <div class="wrap hero-grid"><div class="hero-copy">
+        <h1 class="hero-site">Jogos online grátis no navegador</h1>
+        <span class="badge" id="hBadge">Em destaque em ${esc(f.category)}</span>
+        <h2 class="hero-title" id="hTitle">${esc(f.name)}</h2><p id="hDesc">${esc(f.desc)}</p>
+        <div class="actions"><a class="btn" id="hPlay" href="${gameUrl(f.id)}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div>
+        <div class="hero-poster-wrap">${cover(f, "hero-poster", true)}</div></div>`;
+    const setHero = g => {
+      $("#hBadge").textContent = (g.featured ? "Em destaque em " : "Popular em ") + g.category;
+      $("#hTitle").textContent = g.name; $("#hDesc").textContent = g.desc; $("#hPlay").href = gameUrl(g.id);
+      document.querySelectorAll("#hero img").forEach(im => { delete im.dataset.failed; im.dataset.art = g.id; im.alt = "Capa de " + g.name; im.src = coverSrc(g); });
+    };
     $("#popular").innerHTML = [...GAMES].sort((a, b) => b.popularity - a.popularity).slice(0, 8).map(g => card(g)).join("");
+    let curHero = f.id;
+    ["mouseover", "focusin"].forEach(ev => $("#popular").addEventListener(ev, e => {
+      const c = e.target.closest(".card");
+      if (c && c.dataset.id !== curHero) { curHero = c.dataset.id; setHero(byId(curHero)); }
+    }));
     $("#cats").innerHTML = CATEGORIES.map(c => {
       const n = GAMES.filter(g => g.category === c.name).length;
-      return `<a class="cat-tile" href="games.html?cat=${encodeURIComponent(c.name)}" style="--c1:${c.colors[0]};--c2:${c.colors[1]}">
-        <span class="ic" aria-hidden="true">${c.icon}</span><strong>${c.name}</strong><span>${n} ${n === 1 ? "jogo" : "jogos"}</span></a>`;
+      return `<a class="cat-tile" href="${catUrl(c.name)}" style="--c1:${c.colors[0]};--c2:${c.colors[1]}"><strong>${esc(c.name)}</strong><span>${n} ${n === 1 ? "jogo" : "jogos"}</span></a>`;
     }).join("");
     $("#recent").innerHTML = [...GAMES].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 4).map(g => card(g, { date: true })).join("");
     const ad = adSlot("home");
@@ -255,7 +272,7 @@
     state.sort = sorters[params.get("sort")] ? params.get("sort") : "az";
     state.fav = params.get("fav") === "1";
     $("#chips").innerHTML = [{ name: "", label: "Todas" }, ...CATEGORIES.map(c => ({ name: c.name, label: c.name }))]
-      .map(c => `<button class="chip" type="button" data-cat="${c.name}" aria-pressed="false">${c.label}</button>`).join("");
+      .map(c => `<button class="chip" type="button" data-cat="${esc(c.name)}" aria-pressed="false">${esc(c.label)}</button>`).join("");
     $("#chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { state.cat = c.dataset.cat; renderCatalog(); } });
     $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderCatalog(); });
     $("#favOnly").addEventListener("click", () => { state.fav = !state.fav; renderCatalog(); });
@@ -267,26 +284,35 @@
   }
 
   /* ---------- página do jogo ---------- */
+  const aboutHtml = g => g.about ? `<section class="about"><h2>Sobre ${esc(g.name)}</h2>${g.about.split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join("")}</section>` : "";
+  function renderCategoryPage() {
+    const c = CATEGORIES.find(x => slug(x.name) === document.body.dataset.cat);
+    if (!c) return;
+    $("#grid").innerHTML = GAMES.filter(g => g.category === c.name).sort(sorters.pop).map(g => card(g)).join("");
+    const st = $("#catStatic"); if (st) st.remove();
+  }
   function renderGame() {
-    const g = byId(params.get("id"));
+    const g = byId(document.body.dataset.id || params.get("id"));
     const view = $("#gameView");
     if (!g) {
       document.title = "Jogo não encontrado — Play Brasil";
       view.innerHTML = `<div class="empty"><div class="empty-icon">🕳️</div><h2>Jogo não encontrado</h2><p>O endereço pode estar incorreto ou o jogo foi removido do catálogo.</p><a class="btn" href="games.html">Ver todos os jogos</a></div>`;
       return;
     }
-    document.title = `${g.name} — Play Brasil`;
+    document.title = `Jogar ${g.name} online grátis | Play Brasil`;
     const related = GAMES.filter(x => x.id !== g.id && x.category === g.category);
     const more = related.concat(GAMES.filter(x => x.id !== g.id && x.category !== g.category).sort(sorters.pop)).slice(0, 4);
     const player = g.url
       ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="${sandboxOf(g)}"></iframe>`
       : `<div class="placeholder">${cover(g, "", true)}<div><h2>Integração em breve</h2><p>${esc(g.name)} ainda não tem uma fonte de jogo configurada. Adicione a URL no campo <code>url</code> em games.js, respeitando as permissões de incorporação do jogo.</p></div></div>`;
     view.innerHTML = `
+      <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="${catUrl(g.category)}">${esc(g.category)}</a><span aria-hidden="true">/</span><span>${esc(g.name)}</span></nav>
       <div class="game-head"><h1>${esc(g.name)}</h1>${favBtn(g.id)}</div>
       <div class="player" id="player"${/^\d+\/\d+$/.test(g.ratio || "") ? ` style="aspect-ratio:${g.ratio}"` : ""}>${player}</div>
       <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
         <span style="display:flex;gap:10px;align-items:center"><button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
-      <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      <div class="info"><div class="meta"><a href="${catUrl(g.category)}">${esc(g.category)}</a><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      ${aboutHtml(g)}
       ${adSlot("game")}
       <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
 
@@ -302,8 +328,24 @@
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = $("#player"); if (p) p.classList.remove("fs-fallback"); } });
 
+  document.addEventListener("keydown", e => {
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], cur = document.activeElement;
+    if (!k || !cur || !cur.classList || !cur.classList.contains("card-title")) return;
+    const r0 = cur.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+    let best = null, bd = Infinity;
+    document.querySelectorAll(".card-title").forEach(a => {
+      if (a === cur) return;
+      const r = a.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      const along = k[0] ? dx * k[0] : dy * k[1], across = k[0] ? Math.abs(dy) : Math.abs(dx);
+      if (along < 10) return;
+      const d = along + across * 3; if (d < bd) { bd = d; best = a; }
+    });
+    if (best) { e.preventDefault(); best.focus(); best.scrollIntoView({ block: "nearest", inline: "center" }); }
+  });
+
   mountChrome();
   if (page === "home") { initSearch(); renderHome(); }
   if (page === "games") { initSearch(v => { state.q = v; renderCatalog(); }); initCatalog(); }
   if (page === "game") { initSearch(); renderGame(); }
+  if (page === "category") { initSearch(); renderCategoryPage(); }
 })();

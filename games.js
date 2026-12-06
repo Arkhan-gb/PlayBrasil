@@ -615,5 +615,20 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwallpaperaccess.com%2Ffull%2F4534206.jpg&f=1&nofb=1&ipt=328e1efcf5db318d176b0c56f9fc9b0472ab0587b0146ad8c63edc5ebba484ed&ipo=images",
     "url": "https://run3.io/popgame/fnaf/fnaf1/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "simpsons-hit-and-run",
+    "name": "Simpsons hit and run",
+    "category": "Mundo Aberto",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "",
+    "colors": [
+      "#feb602",
+      "#62acdf"
+    ],
+    "desc": "Explore a cidade dos Simpsons, dirija veículos, complete missões e cause confusões pelo caminho.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages-wixmp-ed30a86b8c4ca887773594c2.wixmp.com%2Fi%2Fdd4647f0-ec5f-4005-9f53-c33b388d014a%2Fdjbxgad-cb14c39b-c735-4e3c-bf32-d67d63ba630b.png&f=1&nofb=1&ipt=10aad31d678272ca484d2986dd34f0a8105b6a5245d947e27e802618e0507eaf&ipo=images",
+    "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie"
   }
 ]/*END*/;

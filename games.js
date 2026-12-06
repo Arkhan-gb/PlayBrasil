@@ -250,5 +250,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/minecraft",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "ultrakill",
+    "name": "UltraKill",
+    "category": "Ação",
+    "popularity": 80,
+    "added": "2026-12-06",
+    "emoji": "⚡",
+    "colors": [
+      "#bf0401",
+      "#3d3a71"
+    ],
+    "desc": "Enfrente hordas de inimigos em combates frenéticos, combine armas e movimentos em alta velocidade e domine batalhas intensas em um mundo caótico!",
+    "cover": "img/ultrakill.jpg?v=1796579571470",
+    "url": "https://nite.games/embed/ultrakill",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

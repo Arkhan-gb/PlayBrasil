@@ -267,5 +267,22 @@ const GAMES = /*GAMES*/[
     "url": "https://nite.games/embed/ultrakill",
     "credit": "nite",
     "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+  },
+  {
+    "id": "doom",
+    "name": "Doom",
+    "category": "Ação",
+    "popularity": 75,
+    "added": "2026-12-06",
+    "emoji": "⚡",
+    "colors": [
+      "#f1cc4e",
+      "#e4212e"
+    ],
+    "desc": "Enfrente criaturas demoníacas, explore instalações infestadas e sobreviva a combates intensos em uma experiência de ação acelerada!",
+    "cover": "img/doom.jpg?v=1796579764334",
+    "url": "https://nite.games/embed/doom",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

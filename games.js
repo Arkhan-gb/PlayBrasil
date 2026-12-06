@@ -163,9 +163,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Escape de uma casa assustadora enquanto resolve enigmas, encontra itens e evita uma presença perigosa que está sempre à sua procura. Trabalhe em silêncio e encontre uma saída antes",
     "cover": "img/granny.jpg?v=1796578823183",
-    "url": "https://nite.games/embed/granny",
+    "url": "https://db.duckmath.org/html/granny/index.html",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "geometry-dash",

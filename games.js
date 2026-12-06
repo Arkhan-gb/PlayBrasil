@@ -470,5 +470,22 @@ const GAMES = /*GAMES*/[
     "cover": "img/basketball-stars.jpg?v=1796581861258",
     "url": "https://htmlxm.github.io/h/basketball-stars/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "cookie-clicker",
+    "name": "Cookie Clicker",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🛠️",
+    "colors": [
+      "#38779b",
+      "#99713d"
+    ],
+    "desc": "Clique em cookies para ganhar pontos, compre melhorias e desbloqueie novas formas de produzir cada vez mais cookies automaticamente.",
+    "cover": "img/cookie-clicker.jpg?v=1796584104872",
+    "url": "https://cookieclickers.io/the-game/",
+    "credit": "nite",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

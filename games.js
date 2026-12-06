@@ -454,5 +454,21 @@ const GAMES = /*GAMES*/[
     "url": "https://footballlegends-online.github.io/file/",
     "credit": "football-online",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "basketball-stars",
+    "name": "Basketball Stars",
+    "category": "Multiplayer",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "👥",
+    "colors": [
+      "#0f0a1f",
+      "#d69454"
+    ],
+    "desc": "Entre em quadra, drible seus adversários, faça enterradas incríveis e marque cestas para vencer partidas eletrizantes de basquete!",
+    "cover": "img/basketball-stars.jpg?v=1796581861258",
+    "url": "https://htmlxm.github.io/h/basketball-stars/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

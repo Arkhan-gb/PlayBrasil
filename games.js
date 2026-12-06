@@ -129,9 +129,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore um mundo misterioso repleto de personagens únicos, batalhas por turnos, humor e escolhas. Embarque em uma aventura cheia de surpresas, segredos e descobertas.",
     "cover": "img/deltarune.jpg?v=1796578530220",
-    "url": "https://nite.games/embed/deltarune",
+    "url": "https://mollomm1.github.io/test/",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "undertale",

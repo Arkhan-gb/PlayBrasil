@@ -80,5 +80,22 @@ const GAMES = /*GAMES*/[
     "cover": "img/balatro.jpg?v=1796573725639",
     "url": "https://telatro.tomcat.sh/game/",
     "featured": true
+  },
+  {
+    "id": "cuphead",
+    "name": "Cuphead",
+    "category": "Ação",
+    "popularity": 85,
+    "added": "2026-12-06",
+    "emoji": "⚡",
+    "colors": [
+      "#ffd119",
+      "#ffffff"
+    ],
+    "desc": "Enfrente desafios intensos em um mundo inspirado nos desenhos animados clássicos, derrote chefes criativos e teste suas habilidades em uma aventura cheia de ação e diversão.",
+    "cover": "img/cuphead.jpg?v=1796578092173",
+    "url": "https://nite.games/embed/cuphead",
+    "credit": "nite",
+    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
   }
 ]/*END*/;

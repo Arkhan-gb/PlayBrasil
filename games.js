@@ -49,5 +49,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/drift-hunters.jpg?v=1796567436184",
     "url": "https://1games.io/game/drift-hunters/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; display-capture"
+  },
+  {
+    "id": "gta-5",
+    "name": "GTA 5=",
+    "category": "Mundo Aberto",
+    "popularity": 90,
+    "added": "2026-12-06",
+    "emoji": "",
+    "colors": [
+      "#107e1b",
+      "#acc09a"
+    ],
+    "desc": "Explore uma cidade enorme e cheia de possibilidades, realize missões, dirija diversos veículos e viva aventuras em um mundo aberto repleto de ação e liberdade.",
+    "cover": "img/gta-5.jpg?v=1796567658836",
+    "url": "https://playgta5.com/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; cross-origin-isolated"
   }
 ]/*END*/;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gx3kHXdekYtJ9bH2+r/gLCIEsK7zS7nUjk8hDmTfF/o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vgBMAFejI1G9ZQKA656k+o2phDg7VfDIvKZMF0PCqCs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <style id="fb">html{display:none}</style>
@@ -69,6 +69,7 @@ button:disabled{opacity:.55;cursor:wait}
       <label class="f">Data de adição<input id="gDate" type="date"></label>
       <label class="f">Formato da tela do jogo<select id="gRatio"><option value="16/9">Widescreen 16:9</option><option value="4/3">Clássico 4:3</option><option value="21/9">Ultrawide 21:9</option><option value="1/1">Quadrado 1:1</option></select></label>
       <label class="f full">Descrição curta<textarea id="gDesc" maxlength="180"></textarea></label>
+      <label class="f full">Sobre o jogo e como jogar (texto único ajuda no Google, até 2000 caracteres)<textarea id="gAbout" maxlength="2000" rows="5" placeholder="Explique o objetivo, os controles e dicas. Separe parágrafos com uma linha em branco."></textarea></label>
       <label class="f full">Foto de capa (vertical funciona melhor)<input id="gFile" type="file" accept="image/*"><img class="prev" id="gPrev" alt="Prévia da capa" hidden></label>
       <label class="f full">Ou endereço da imagem da capa (https:// ou img/nome.jpg)<input id="gCoverUrl" placeholder="https://…"></label>
       <label class="f">Cor da capa sem foto<input id="gC1" type="color" value="#1f7ae0"></label>
@@ -76,6 +77,14 @@ button:disabled{opacity:.55;cursor:wait}
       <label class="check full"><input id="gFeat" type="checkbox"> Jogo em destaque na página inicial</label>
     </div>
     <div class="row"><button class="btn" id="gSave" type="button">Publicar</button><button class="btn ghost" id="gCancel" type="button">Limpar</button><span class="status" id="sMsg" role="status"></span></div>
+  </section>
+
+  <section class="panel" id="seoPanel" hidden>
+    <h2>Google (SEO)</h2>
+    <p class="hint">O painel cria sozinho uma página para cada jogo e categoria, mais o sitemap. Isso acontece a cada publicação; use o botão se mudar o endereço do site.</p>
+    <div class="fields"><label class="f full">Endereço público do site (sem barra no final)<input id="seoSite" type="url" placeholder="https://seudominio.com.br"></label></div>
+    <div class="row"><button class="btn ghost" id="seoBuild" type="button">Gerar páginas do Google</button><span class="status" id="seoMsg" role="status"></span></div>
+    <p class="hint" style="margin-top:12px">Envie ao Google Search Console o endereço: <strong id="seoMap"></strong></p>
   </section>
 
   <section class="panel" id="catPanel" hidden>
@@ -196,7 +205,7 @@ button:disabled{opacity:.55;cursor:wait}
   }
   function resetForm() {
     editing = null; coverData = ""; embedAllow = "";
-    ["#gName", "#gDesc", "#gUrl", "#gEmbed", "#gCredit", "#gCoverUrl"].forEach(s => $(s).value = "");
+    ["#gName", "#gDesc", "#gAbout", "#gUrl", "#gEmbed", "#gCredit", "#gCoverUrl"].forEach(s => $(s).value = "");
     $("#gPop").value = 70; $("#gFile").value = ""; $("#gFeat").checked = false; $("#gPrev").hidden = true;
     $("#gDate").value = new Date().toISOString().slice(0, 10); $("#gRatio").value = "16/9";
     const c = data.cats.find(x => x.name === $("#gCat").value) || data.cats[0]; if (c) setColors(c.colors);
@@ -206,7 +215,7 @@ button:disabled{opacity:.55;cursor:wait}
     const g = data.games.find(x => x.id === id); if (!g) return;
     resetForm(); editing = g;
     $("#gName").value = g.name; $("#gCat").value = g.category; $("#gPop").value = g.popularity;
-    $("#gDesc").value = g.desc; $("#gUrl").value = g.url || ""; $("#gFeat").checked = !!g.featured;
+    $("#gDesc").value = g.desc; $("#gAbout").value = g.about || ""; $("#gUrl").value = g.url || ""; $("#gFeat").checked = !!g.featured;
     $("#gCredit").value = g.credit || ""; $("#gDate").value = g.added || ""; $("#gRatio").value = g.ratio || "16/9";
     $("#gCoverUrl").value = /^https:/i.test(g.cover || "") ? g.cover : ""; embedAllow = g.allow || "";
     setColors(g.colors || [$("#gC1").value, $("#gC2").value]);
@@ -222,7 +231,8 @@ button:disabled{opacity:.55;cursor:wait}
   }
   function show() {
     refreshCats();
-    $("#editor").hidden = $("#catPanel").hidden = $("#listWrap").hidden = false;
+    $("#editor").hidden = $("#catPanel").hidden = $("#seoPanel").hidden = $("#listWrap").hidden = false;
+    $("#seoSite").value = siteUrl(); $("#seoMap").textContent = siteUrl() + "/sitemap.xml";
     resetForm(); renderList();
   }
 
@@ -235,15 +245,132 @@ button:disabled{opacity:.55;cursor:wait}
     catch (e) { say("#cMsg", e.message, true); }
     finally { busy(false); }
   }
+
+  /* ---------- páginas para o Google ---------- */
+  const siteUrl = () => (cfg.site || (cfg.repo.toLowerCase() === cfg.owner.toLowerCase() + ".github.io" ? `https://${cfg.owner.toLowerCase()}.github.io` : `https://${cfg.owner.toLowerCase()}.github.io/${cfg.repo}`)).replace(/\/+$/, "");
+  const trunc = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
+  const ldTag = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "<\/script>";
+  const gitSha = async t => { if (!(window.crypto && crypto.subtle)) return ""; const b = new TextEncoder().encode(t), p = new TextEncoder().encode("blob " + b.length + "\0"), all = new Uint8Array(p.length + b.length); all.set(p); all.set(b, p.length); return [...new Uint8Array(await crypto.subtle.digest("SHA-1", all))].map(x => x.toString(16).padStart(2, "0")).join(""); };
+  const shell = ({ title, desc, url, image, ld, attrs, main }) => `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${esc(url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Play Brasil">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14171c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+${ld.map(ldTag).join("\n")}
+</head>
+<body ${attrs}>
+<div id="site-header"></div>
+${main}
+<div id="site-footer"></div>
+<script>
+(function () {
+  function load(src, done) { var s = document.createElement("script"); s.src = src; s.onload = done; document.body.appendChild(s); }
+  load("games.js?v=" + Math.floor(Date.now() / 60000), function () { load("script.js"); });
+})();
+<\/script>
+</body>
+</html>
+`;
+  const absImg = (site, p) => !p ? site + "/og-default.png" : /^https:/.test(p) ? p : site + "/" + p.replace(/^\//, "");
+  function gamePage(g, site) {
+    const url = `${site}/jogo/${g.id}/`, cu = `${site}/categoria/${slug(g.category)}/`;
+    const text = g.about || g.desc, desc = trunc((g.about ? g.about : g.desc + " Jogue online grátis no Play Brasil.").replace(/\s+/g, " "), 155);
+    const title = `Jogar ${trunc(g.name, 36)} online grátis | Play Brasil`, image = absImg(site, g.cover);
+    const ld = [{ "@context": "https://schema.org", "@type": "VideoGame", name: g.name, description: trunc(text.replace(/\s+/g, " "), 300), url, image, genre: g.category, inLanguage: "pt-BR", gamePlatform: "Navegador web", applicationCategory: "Game", datePublished: g.added, offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", availability: "https://schema.org/InStock" } },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", site + "/"], [g.category, cu], [g.name, url]].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] })) }];
+    const about = g.about ? `<section class="about"><h2>Sobre ${esc(g.name)}</h2>${g.about.split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join("")}</section>` : "";
+    const main = `<main class="wrap section"><div id="gameView">
+  <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="categoria/${slug(g.category)}/">${esc(g.category)}</a><span aria-hidden="true">/</span><span>${esc(g.name)}</span></nav>
+  <div class="game-head"><h1>${esc(g.name)}</h1></div>
+  <div class="info"><div class="meta"><a href="categoria/${slug(g.category)}/">${esc(g.category)}</a><span>Popularidade ${+g.popularity || 0}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}</div><p>${esc(g.desc)}</p></div>
+  ${about}
+</div></main>`;
+    return shell({ title, desc, url, image, ld, attrs: `data-page="game" data-id="${esc(g.id)}"`, main });
+  }
+  function catPage(c, list, site) {
+    const url = `${site}/categoria/${slug(c.name)}/`, n = list.length;
+    const title = `Jogos de ${trunc(c.name, 30)} online grátis | Play Brasil`, desc = trunc(`Jogue online grátis os melhores jogos de ${c.name} no navegador, sem baixar nada. Veja ${n} ${n === 1 ? "jogo" : "jogos"} no Play Brasil.`, 155);
+    const ld = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: `Jogos de ${c.name}`, url, inLanguage: "pt-BR", mainEntity: { "@type": "ItemList", itemListElement: list.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${site}/jogo/${g.id}/`, name: g.name })) } },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", site + "/"], [`Jogos de ${c.name}`, url]].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] })) }];
+    const main = `<main class="wrap section">
+  <div class="page-title"><h1>Jogos de ${esc(c.name)}</h1><p>${esc(desc)}</p></div>
+  <div class="grid" id="grid"></div>
+  <ul class="static-list" id="catStatic">${list.map(g => `<li><a href="jogo/${esc(g.id)}/">${esc(g.name)}</a></li>`).join("")}</ul>
+</main>`;
+    return shell({ title, desc, url, image: site + "/og-default.png", ld, attrs: `data-page="category" data-cat="${slug(c.name)}"`, main });
+  }
+  function sitemap(site, games, cats) {
+    const last = games.map(g => g.added).sort().pop() || new Date().toISOString().slice(0, 10);
+    const u = (loc, d) => `  <url><loc>${esc(loc)}</loc><lastmod>${d}</lastmod></url>`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + [u(site + "/", last), u(site + "/games.html", last),
+      ...cats.filter(c => games.some(g => g.category === c.name)).map(c => u(`${site}/categoria/${slug(c.name)}/`, last)), ...games.map(g => u(`${site}/jogo/${g.id}/`, g.added))].join("\n") + "\n</urlset>\n";
+  }
+  const gh = async (p, opt = {}) => {
+    const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${p}`, { ...opt, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + cfg.token, ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
+    if (!r.ok) throw new Error(await errText(r));
+    return r.json();
+  };
+  async function buildSeo() {
+    await load();
+    const site = siteUrl(), path = new URL(site).pathname.replace(/\/$/, ""), files = {};
+    files["sitemap.xml"] = sitemap(site, data.games, data.cats);
+    files["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: ${path}/admin.html\n\nSitemap: ${site}/sitemap.xml\n`;
+    data.games.forEach(g => { files[`jogo/${g.id}/index.html`] = gamePage(g, site); });
+    data.cats.forEach(c => { const l = data.games.filter(g => g.category === c.name).sort((a, b) => b.popularity - a.popularity); if (l.length) files[`categoria/${slug(c.name)}/index.html`] = catPage(c, l, site); });
+    const base = (await gh(`git/ref/heads/${cfg.branch}`)).object.sha, bc = await gh(`git/commits/${base}`), tree = await gh(`git/trees/${bc.tree.sha}?recursive=1`);
+    const have = new Map(tree.tree.map(t => [t.path, t.sha])), entries = [];
+    for (const [p, content] of Object.entries(files)) if (have.get(p) !== await gitSha(content)) entries.push({ path: p, mode: "100644", type: "blob", content });
+    tree.tree.forEach(t => { if (t.type === "blob" && /^(jogo|categoria)\//.test(t.path) && !(t.path in files)) entries.push({ path: t.path, mode: "100644", type: "blob", sha: null }); });
+    if (!entries.length) return 0;
+    const nt = await gh("git/trees", { method: "POST", body: JSON.stringify({ base_tree: bc.tree.sha, tree: entries }) });
+    const nc = await gh("git/commits", { method: "POST", body: JSON.stringify({ message: "Atualizar páginas para o Google", tree: nt.sha, parents: [base] }) });
+    await gh(`git/refs/heads/${cfg.branch}`, { method: "PATCH", body: JSON.stringify({ sha: nc.sha }) });
+    return entries.length;
+  }
+  async function afterPublish(sel, done, probe) {
+    say(sel, "Gerando páginas do Google…");
+    try { await buildSeo(); } catch (e) { return say(sel, "Publicado, mas as páginas do Google não foram atualizadas: " + e.message + " Use o botão “Gerar páginas do Google”.", true); }
+    say(sel, "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive(sel, done, probe);
+  }
+  const saveCfg = () => { forget(); try { ($("#cRem").checked ? localStorage : sessionStorage).setItem(KEY, JSON.stringify(cfg)); } catch {} };
+  $("#seoBuild").addEventListener("click", async () => {
+    const v = $("#seoSite").value.trim().replace(/\/+$/, "");
+    if (v && !/^https:\/\/[^\s\/]+(\/[^\s]*)?$/.test(v)) return say("#seoMsg", "O endereço deve começar com https://", true);
+    cfg.site = v; saveCfg(); $("#seoMap").textContent = siteUrl() + "/sitemap.xml";
+    busy(true); say("#seoMsg", "Gerando…");
+    try { const n = await buildSeo(); say("#seoMsg", n ? `Pronto ✓ ${n} arquivo(s) enviados. O site atualiza em cerca de 1 minuto.` : "Tudo já estava atualizado ✓"); }
+    catch (e) { say("#seoMsg", e.message, true); }
+    finally { busy(false); }
+  });
+
   let watchId = 0;
-  async function watchLive(sel, done) {
+  async function watchLive(sel, done, probe) {
     const me = ++watchId, want = data.raw.trim(), t0 = Date.now();
     while (Date.now() - t0 < 240000) {
       await new Promise(r => setTimeout(r, 5000));
       if (me !== watchId) return;
       try {
         const r = await fetch("games.js?t=" + Date.now(), { cache: "no-store" });
-        if (r.ok && (await r.text()).trim() === want) return say(sel, done + " ✓ Já está no ar.");
+        if (r.ok && (await r.text()).trim() === want) { let up = true; if (probe) { const p = await fetch("jogo/" + probe + "/index.html?t=" + Date.now(), { cache: "no-store" }); up = p.ok; } if (up) return say(sel, done + " ✓ Já está no ar."); }
       } catch {}
       say(sel, "Enviado ao GitHub. Aguardando o site atualizar… " + Math.round((Date.now() - t0) / 1000) + "s");
     }
@@ -267,6 +394,7 @@ button:disabled{opacity:.55;cursor:wait}
       const ratio = $("#gRatio").value, credit = $("#gCredit").value.trim();
       if (ratio !== "16/9") game.ratio = ratio;
       if (credit) game.credit = credit;
+      const about = $("#gAbout").value.trim(); if (about) game.about = about;
       if (embedAllow) game.allow = embedAllow;
       if ($("#gFeat").checked) game.featured = true;
       if (coverData) { await upload(`img/${id}.jpg`, coverData, "Capa: " + name); game.cover = `img/${id}.jpg?v=${Date.now()}`; }
@@ -274,7 +402,7 @@ button:disabled{opacity:.55;cursor:wait}
         if (game.featured) g.forEach(x => { delete x.featured; });
         const i = g.findIndex(x => x.id === id); i < 0 ? g.push(game) : (g[i] = game); return g;
       }, (editing ? "Editar jogo: " : "Adicionar jogo: ") + name);
-      resetForm(); renderList(); say("#sMsg", "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive("#sMsg", "Publicado");
+      resetForm(); renderList(); await afterPublish("#sMsg", "Publicado", id);
     } catch (e) { say("#sMsg", e.message, true); }
     finally { busy(false); }
   }
@@ -291,7 +419,7 @@ button:disabled{opacity:.55;cursor:wait}
       const r = await api("games.js", { method: "PUT", body: JSON.stringify({ message: "Adicionar categoria: " + name, content: b64enc(raw), sha: data.sha, branch: cfg.branch }) });
       if (!r.ok) throw new Error(await errText(r));
       await load(); refreshCats(); $("#gCat").value = name; $("#nCat").value = "";
-      say("#kMsg", "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive("#kMsg", "Categoria adicionada");
+      await afterPublish("#kMsg", "Categoria adicionada");
     } catch (e) { say("#kMsg", e.message, true); }
     finally { busy(false); }
   }
@@ -299,13 +427,13 @@ button:disabled{opacity:.55;cursor:wait}
     const g = data.games.find(x => x.id === id);
     if (!g || !confirm(`Excluir “${g.name}”? Isso publica a remoção no site.`)) return;
     busy(true); say("#sMsg", "Publicando…");
-    try { await commit(list => list.filter(x => x.id !== id), "Excluir jogo: " + g.name); if (editing && editing.id === id) resetForm(); renderList(); say("#sMsg", "Enviado ao GitHub. Aguardando o site atualizar…"); watchLive("#sMsg", "Excluído"); }
+    try { await commit(list => list.filter(x => x.id !== id), "Excluir jogo: " + g.name); if (editing && editing.id === id) resetForm(); renderList(); await afterPublish("#sMsg", "Excluído"); }
     catch (e) { say("#sMsg", e.message, true); }
     finally { busy(false); }
   }
 
   $("#cSave").addEventListener("click", connect);
-  $("#cOut").addEventListener("click", () => { forget(); $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#catPanel").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
+  $("#cOut").addEventListener("click", () => { forget(); $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#catPanel").hidden = $("#seoPanel").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
   $("#gSave").addEventListener("click", save);
   $("#gCancel").addEventListener("click", () => { resetForm(); say("#sMsg", ""); });
   $("#gFile").addEventListener("change", async e => {

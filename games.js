@@ -349,9 +349,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Controle um pequeno pássaro, desvie dos canos e tente alcançar a maior pontuação possível sem cair!",
     "cover": "img/flappy-bird.jpg?v=1796580178482",
-    "url": "https://nite.games/embed/flappy-bird",
+    "url": "https://flappybird.gg/game",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "crossy-road",

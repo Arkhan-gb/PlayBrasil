@@ -1,4 +1,4 @@
-/* PLAYBRASIL — lógica compartilhada por todas as páginas */
+/* Play Brasil — lógica compartilhada por todas as páginas */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const page = document.body.dataset.page;
@@ -29,7 +29,7 @@
       set(v) { mem = v; try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch { return false; } }
     };
   }
-  const favStore = store("playbrasil:favorites", []);
+  const favStore = store("playhub:favorites", []);
   const Favs = {
     has: id => favStore.get().includes(id),
     toggle(id) {
@@ -39,7 +39,7 @@
       return i < 0;
     }
   };
-  const coverStore = store("playbrasil:covers", {});
+  const coverStore = store("playhub:covers", {});
   const Covers = {
     get: id => coverStore.get()[id] || "",
     set(id, src) { const all = { ...coverStore.get(), [id]: src }; return coverStore.set(all); },
@@ -95,11 +95,14 @@
   }
 
   /* ---------- tela cheia em about:blank ---------- */
+  function allowOf(g) {
+    return [...new Set(("fullscreen; autoplay; gamepad; clipboard-write; " + (g.allow || "")).split(";").map(x => x.trim()).filter(Boolean))].join("; ");
+  }
   function openInBlank(g) {
     const w = window.open("about:blank", "_blank");
     if (!w) return false;
     w.document.open();
-    w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(g.name)}</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}button{position:fixed;top:10px;right:10px;z-index:2;opacity:.25;border:0;border-radius:8px;padding:8px 12px;background:#8265ff;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}button:hover{opacity:1}</style></head><body><iframe src="${esc(g.url)}" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe><button id="f" type="button">Tela cheia</button><script>document.getElementById("f").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}}<\/script></body></html>`);
+    w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(g.name)}</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}button{position:fixed;top:10px;right:10px;z-index:2;opacity:.25;border:0;border-radius:8px;padding:8px 12px;background:#8265ff;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}button:hover{opacity:1}</style></head><body><iframe src="${esc(g.url)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe><button id="f" type="button">Tela cheia</button><script>document.getElementById("f").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}}<\/script></body></html>`);
     w.document.close();
     return true;
   }
@@ -107,13 +110,13 @@
   function mountChrome() {
     const links = [["Início", "index.html", page === "home"], ["Jogos", "games.html", page === "games" || page === "game"]];
     $("#site-header").innerHTML = `<header class="site-header"><div class="bar">
-      <a class="logo" href="index.html" aria-label="PLAYBRASIL — início">${ICONS.pad}<span>PLAYBRASIL</span></a>
+      <a class="logo" href="index.html" aria-label="Play Brasil — início">${ICONS.pad}<span>Play Brasil</span></a>
       <nav class="nav" aria-label="Principal">${links.map(([n, h, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
       <form class="search" role="search" action="games.html" autocomplete="off">${ICONS.search}
         <input type="search" name="q" id="q" placeholder="Buscar jogos" aria-label="Buscar jogos" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" value="${esc(params.get("q") || "")}">
         <div class="suggest" id="suggest" role="listbox" hidden></div>
       </form></div></header>`;
-    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>PLAYBRASIL — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
+    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>Play Brasil — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
   }
 
   /* ---------- busca com sugestões enquanto digita ---------- */
@@ -261,22 +264,22 @@
     const g = byId(params.get("id"));
     const view = $("#gameView");
     if (!g) {
-      document.title = "Jogo não encontrado — PLAYBRASIL";
+      document.title = "Jogo não encontrado — Play Brasil";
       view.innerHTML = `<div class="empty"><div class="empty-icon">🕳️</div><h2>Jogo não encontrado</h2><p>O endereço pode estar incorreto ou o jogo foi removido do catálogo.</p><a class="btn" href="games.html">Ver todos os jogos</a></div>`;
       return;
     }
-    document.title = `${g.name} — PLAYBRASIL`;
+    document.title = `${g.name} — Play Brasil`;
     const related = GAMES.filter(x => x.id !== g.id && x.category === g.category);
     const more = related.concat(GAMES.filter(x => x.id !== g.id && x.category !== g.category).sort(sorters.pop)).slice(0, 4);
     const player = g.url
-      ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe>`
+      ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe>`
       : `<div class="placeholder">${cover(g, "", true)}<div><h2>Integração em breve</h2><p>${esc(g.name)} ainda não tem uma fonte de jogo configurada. Adicione a URL no campo <code>url</code> em games.js, respeitando as permissões de incorporação do jogo.</p></div></div>`;
     view.innerHTML = `
       <div class="game-head"><h1>${esc(g.name)}</h1>${favBtn(g.id)}</div>
-      <div class="player" id="player">${player}</div>
+      <div class="player" id="player"${/^\d+\/\d+$/.test(g.ratio || "") ? ` style="aspect-ratio:${g.ratio}"` : ""}>${player}</div>
       <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
         <span style="display:flex;gap:10px;align-items:center">${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
-      <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>Popularidade ${g.popularity}</span><span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
+      <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
       ${adSlot("game")}
       <details class="cover-edit" ${keepOpen ? "open" : ""}><summary>Editar capa</summary>
         <div class="ce-body">

@@ -519,5 +519,21 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.igdb.com%2Figdb%2Fimage%2Fupload%2Ft_cover_big_2x%2Fco847x.jpg&f=1&nofb=1&ipt=5853c9059172b41bf3b05663386318724420a980355912584502f9068c43ff1a&ipo=images",
     "url": "https://ubg89.github.io/EscapingThePrison/",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "breaking-the-bank",
+    "name": "Breaking the Bank",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "🛠️",
+    "colors": [
+      "#c1bdbc",
+      "#fccc84"
+    ],
+    "desc": "Encontre uma maneira de invadir um banco, com escolhas engraçadas e vários finais possíveis.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.igdb.com%2Figdb%2Fimage%2Fupload%2Ft_cover_big%2Fco847v.jpg&f=1&nofb=1&ipt=4e9872f6c88fb7847badd65aa1ecf37e9b4dc0f71e7fb8d869d6ff64fb807191&ipo=images",
+    "url": "https://ubg89.github.io/BreakingTheBank/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

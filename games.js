@@ -18,21 +18,6 @@ const CATEGORIES = /*CATEGORIES*/[
 
 const GAMES = /*GAMES*/[
   {
-    "id": "gta-v",
-    "name": "gta V",
-    "category": "Aventura",
-    "popularity": 99,
-    "added": "2026-12-06",
-    "emoji": "🧭",
-    "colors": [
-      "#2dd4a7",
-      "#0e7c86"
-    ],
-    "desc": "Um jogo de mapa aberto, onde tudo é liberado",
-    "cover": "",
-    "url": ""
-  },
-  {
     "id": "gta-vice-city",
     "name": "GTA Vice City",
     "category": "Mundo Aberto",

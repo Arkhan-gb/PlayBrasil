@@ -146,9 +146,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore um mundo subterrâneo cheio de personagens memoráveis, mistérios e desafios. Faça escolhas que podem mudar sua jornada em uma aventura única repleta de humor e emoção.",
     "cover": "img/undertale.jpg?v=1796578651679",
-    "url": "https://nite.games/embed/undertale",
+    "url": "https://jcw87.github.io/c2-sans-fight/",
     "credit": "nite",
-    "allow": "fullscreen; autoplay; gamepad; pointer-lock"
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   },
   {
     "id": "granny",

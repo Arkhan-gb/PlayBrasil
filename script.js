@@ -278,7 +278,7 @@
       <div class="game-head"><h1>${esc(g.name)}</h1>${favBtn(g.id)}</div>
       <div class="player" id="player"${/^\d+\/\d+$/.test(g.ratio || "") ? ` style="aspect-ratio:${g.ratio}"` : ""}>${player}</div>
       <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
-        <span style="display:flex;gap:10px;align-items:center">${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
+        <span style="display:flex;gap:10px;align-items:center">${g.url ? `<button class="btn ghost small" id="blank" type="button">Abrir em outra guia</button>` : ""}<button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
       <div class="info"><div class="meta"><span>${esc(g.category)}</span><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
       ${adSlot("game")}
       <details class="cover-edit" ${keepOpen ? "open" : ""}><summary>Editar capa</summary>
@@ -291,8 +291,9 @@
       <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
 
     const box = $("#player");
+    const blankBtn = $("#blank");
+    if (blankBtn) blankBtn.addEventListener("click", () => { if (!openInBlank(g)) window.open(g.url, "_blank", "noopener"); });
     $("#fs").addEventListener("click", () => {
-      if (g.url && openInBlank(g)) return;
       if (document.fullscreenElement) return document.exitFullscreen();
       if (box.classList.contains("fs-fallback")) return box.classList.remove("fs-fallback");
       const req = box.requestFullscreen || box.webkitRequestFullscreen;

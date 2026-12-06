@@ -599,5 +599,21 @@ const GAMES = /*GAMES*/[
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.igdb.com%2Figdb%2Fimage%2Fupload%2Ft_cover_big_2x%2Fco6ec7.jpg&f=1&nofb=1&ipt=9417c0e2bde0084fdaec02aa1c9c06dfeb7fad42136f0ad36f07f57755dfc571&ipo=images",
     "url": "https://unblockeds-games.com/games/moto-x3m/index.html",
     "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "five-nights-at-freddy-s",
+    "name": "Five Nights at Freddy's",
+    "category": "Estratégia",
+    "popularity": 70,
+    "added": "2026-12-06",
+    "emoji": "♟️",
+    "colors": [
+      "#5c2c0f",
+      "#d88a44"
+    ],
+    "desc": "Sobreviva a noites assustadoras em uma pizzaria, monitorando câmeras e evitando os animatrônicos.",
+    "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwallpaperaccess.com%2Ffull%2F4534206.jpg&f=1&nofb=1&ipt=328e1efcf5db318d176b0c56f9fc9b0472ab0587b0146ad8c63edc5ebba484ed&ipo=images",
+    "url": "https://run3.io/popgame/fnaf/fnaf1/",
+    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

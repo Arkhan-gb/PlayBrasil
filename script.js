@@ -1,4 +1,4 @@
-/* PLAYHUB — lógica compartilhada por todas as páginas */
+/* PLAYBRASIL — lógica compartilhada por todas as páginas */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const page = document.body.dataset.page;

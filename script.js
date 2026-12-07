@@ -199,6 +199,39 @@
   });
 
   /* ---------- início ---------- */
+  /* barra de rolagem visível abaixo de cada fileira */
+  function mountSliders() {
+    document.querySelectorAll(".shelf, .cats").forEach(el => {
+      const track = document.createElement("div");
+      track.className = "slider"; track.innerHTML = '<div class="thumb"></div>';
+      el.after(track);
+      const thumb = track.firstChild;
+      const sync = () => {
+        const max = el.scrollWidth - el.clientWidth;
+        track.hidden = max <= 2;
+        if (max <= 2) return;
+        const w = Math.max(56, track.clientWidth * el.clientWidth / el.scrollWidth);
+        thumb.style.width = w + "px";
+        thumb.style.transform = `translateX(${(track.clientWidth - w) * el.scrollLeft / max}px)`;
+      };
+      el.addEventListener("scroll", sync, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(el); else window.addEventListener("resize", sync);
+      sync();
+      let drag = null;
+      thumb.addEventListener("pointerdown", e => { drag = { x: e.clientX, left: el.scrollLeft }; thumb.setPointerCapture(e.pointerId); });
+      thumb.addEventListener("pointermove", e => {
+        if (!drag) return;
+        const max = el.scrollWidth - el.clientWidth, free = track.clientWidth - thumb.offsetWidth;
+        if (free > 0) el.scrollLeft = drag.left + (e.clientX - drag.x) * max / free;
+      });
+      thumb.addEventListener("pointerup", () => { drag = null; });
+      track.addEventListener("pointerdown", e => {
+        if (e.target === thumb) return;
+        const r = track.getBoundingClientRect();
+        el.scrollTo({ left: (e.clientX - r.left) / r.width * (el.scrollWidth - el.clientWidth), behavior: "smooth" });
+      });
+    });
+  }
   function renderHome() {
     const f = GAMES.find(g => g.featured) || GAMES[0];
     $("#hero").innerHTML = `${cover(f, "hero-art", true)}
@@ -230,6 +263,7 @@
     const ad = adSlot("home");
     if (ad) parts.splice(1, 0, `<div class="wrap">${ad}</div>`);
     $("#rows").innerHTML = parts.join("");
+    mountSliders();
     loadAds();
   }
 

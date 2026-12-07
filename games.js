@@ -947,5 +947,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/tank-stars.jpg?v=1796680751352",
     "url": "https://games.arcadrome.com/tank-duel/2/index.html",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; microphone"
+  },
+  {
+    "id": "duck-life",
+    "name": "Duck Life",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🛠️",
+    "colors": [
+      "#f5a3d0",
+      "#a1479c"
+    ],
+    "desc": "Treine seu pato em diferentes habilidades, participe de corridas e competições e evolua para se tornar um campeão.",
+    "cover": "img/duck-life.jpg?v=1796680962873",
+    "url": "https://gswitch3.github.io/g/duck-life/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

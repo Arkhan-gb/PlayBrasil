@@ -62,7 +62,7 @@ h1{font-size:2rem;font-weight:700}
 .page-title p{color:var(--muted)}
 
 /* vitrines e grade */
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:188px;gap:18px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:188px;gap:18px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:none}
 .shelf .card{scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:26px 18px}
 
@@ -85,7 +85,7 @@ h1{font-size:2rem;font-weight:700}
 .date{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 
 /* categorias */
-.cats{display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:14px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:14px;overflow-x:auto;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:none}
 .cat-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:116px;padding:16px 18px 20px;border-radius:var(--r);background:var(--c2);overflow:hidden}
 .cat-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c1)}
 .cat-tile:hover,.cat-tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -153,6 +153,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .ad-label{display:block;margin-bottom:6px;font-size:.75rem;color:var(--muted)}
 
 /* extras */
+.shelf::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+.slider{position:relative;height:8px;margin-top:6px;border-radius:4px;background:var(--surface-2);touch-action:none;cursor:pointer}
+.slider[hidden]{display:none}
+.thumb{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:#6b7482;cursor:grab;touch-action:none}
+.thumb:hover,.thumb:active{background:#aab2bf}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;color:var(--muted);font-size:.9rem}
 .crumbs a:hover{color:var(--text);text-decoration:underline}

@@ -899,5 +899,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/bounce-masters.jpg?v=1796680287562",
     "url": "https://games.cdn.famobi.com/html5games/b/bouncemasters/v030/?fg_domain=play.famobi.com&fg_aid=A-J2ATG&fg_uid=c7c98861-36f5-432e-873a-6060954c1f1d&fg_pid=de4cd357-0788-4e6d-9132-47cff107380a&fg_beat=636&original_ref=",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "solar-smash",
+    "name": "Solar smash",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "Destrua planetas e estrelas usando diferentes armas e fenômenos espaciais em um simulador de destruição cósmica.",
+    "cover": "img/solar-smash.jpg?v=1796680447899",
+    "url": "https://solarsmashonline.com/play/solar-smash/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

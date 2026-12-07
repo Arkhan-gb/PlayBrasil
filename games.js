@@ -30,7 +30,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore uma cidade vibrante inspirada nos anos 80, complete missões, dirija por ruas movimentadas e viva aventuras em um mundo aberto cheio de possibilidades.",
     "cover": "img/gta-vice-city.jpg?v=1796566400708",
-    "url": "https://n-javi2ppa4edb2sad4liwrmls7uprdfklkx6wora-0lu-script.googleusercontent.com/userCodeAppPanel",
+    "url": "https://ext.minijuegosgratis.com/gta-vicecity-webport/index.html?mp_assets=https%3A%2F%2Fs2.minijuegosgratis.com%2F&mp_embed=0&mp_game_id=258520&mp_game_uid=gta-vice-city&mp_game_url=https%3A%2F%2Fwww.miniplay.com%2Fgame%2Fgta-vice-city&mp_int=1&mp_locale=en_US&mp_player_type=IFRAME&mp_site_https_url=https%3A%2F%2Fwww.miniplay.com%2F&mp_site_name=miniplay.com&mp_site_url=https%3A%2F%2Fwww.miniplay.com%2F&mp_timezone=Asia%2FShanghai&mp_view_type=",
     "allow": "accelerometer ; autoplay ; camera ; clipboard-read ; clipboard-write ; encrypted-media ; fullscreen ; geolocation ; gyroscope ; local-network-access ; magnetometer ; microphone ; midi ; payment ; picture-in-picture ; screen-wake-lock ; sync-xhr ; usb ; web-share",
     "featured": true
   },

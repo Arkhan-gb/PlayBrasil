@@ -704,6 +704,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "drive",
     "cover": "",
-    "url": "https://watchdocumentaries.com/wp-content/uploads/games/drive-mad/"
+    "url": "https://play.fancade.com/5F084A0BCE06B710?max_w=999999&max_h=9999999&istart=1",
+    "allow": "autoplay; fullscreen; microphone; gamepad; pointer-lock; accelerometer; gyroscope"
   }
 ]/*END*/;

@@ -692,5 +692,20 @@ const GAMES = /*GAMES*/[
     "url": "https://5dd25432-015f-11ea-ad56-9cb6d0d995f7.gdn.poki.com/3f291cf7-d4a3-4d5a-bedb-cdfd0f22f867/index.html?country=BR&ccpaApplies=0&url_referrer=https%3A%2F%2Fpoki.com%2F&tag=pg-0b6a43b733be7831ee6ddd7de251fd9d6e3dcaf0&site_id=71&iso_lang=pt-br&poki_url=https%3A%2F%2Fpoki.com%2Fbr%2Fg%2Fmurder&hoist=yes&nonPersonalized=n&cloudsavegames=n&familyFriendly=n&device=desktop&categories=3%2C6%2C9%2C37%2C929%2C1143%2C1154%2C1193&experiment=control-969a0f4b&domain=poki.com&game_id=5dd25432-015f-11ea-ad56-9cb6d0d995f7&game_version_id=3f291cf7-d4a3-4d5a-bedb-cdfd0f22f867&inspector=0&csp=1",
     "credit": "poki",
     "allow": "autoplay; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; microphone ; screen-wake-lock"
+  },
+  {
+    "id": "pou",
+    "name": "pou",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "pou",
+    "cover": "",
+    "url": "https://perpetuum.cdn.msnfun.com/9n93153t16j5/v12/index.html?msstart_sdk_init=eyJwYXJlbnRPcmlnaW4iOiJodHRwczovL3d3dy5tc24uY29tIiwiY2xpZW50SWQiOiIzMzBBRkQ1MENBM0E2RDQ2MjA2OEU1NzhDQkM4NkNBQyIsImxvY2FsZSI6InB0LWJyIiwiZW50cnlQb2ludElkIjoiIiwic3dpdGNoR2FtZVBheWxvYWQiOnsic3dpdGNoZWRUbyI6IjluOTMxNTN0MTZqNSIsInZhbHVlIjp7fX19"
   }
 ]/*END*/;

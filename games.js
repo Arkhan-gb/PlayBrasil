@@ -678,7 +678,7 @@ const GAMES = /*GAMES*/[
   },
   {
     "id": "drive",
-    "name": "drive",
+    "name": "Drive Mad",
     "category": "Ação",
     "popularity": 70,
     "added": "2026-12-07",
@@ -687,8 +687,8 @@ const GAMES = /*GAMES*/[
       "#ff6a5c",
       "#b3265a"
     ],
-    "desc": "drive",
-    "cover": "",
+    "desc": "Controle um carro instável por pistas cheias de obstáculos, tentando chegar ao final sem capotar.",
+    "cover": "img/drive.jpg?v=1796678161418",
     "url": "https://play.fancade.com/5F084A0BCE06B710?max_w=999999&max_h=9999999&istart=1",
     "allow": "autoplay; fullscreen; microphone; gamepad; pointer-lock; accelerometer; gyroscope"
   }

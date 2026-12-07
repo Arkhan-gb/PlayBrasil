@@ -819,5 +819,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/level-devil.jpg?v=1796679476148",
     "url": "https://ext.minijuegosgratis.com/level-devil/game.html",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "penguen-diner",
+    "name": "Penguen Diner",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "Atenda clientes em uma lanchonete, prepare pedidos rapidamente e ganhe gorjetas para melhorar seu restaurante.",
+    "cover": "img/penguen-diner.jpg?v=1796679590440",
+    "url": "https://html5.gamedistribution.com/dd1081PbWWqgKDBDorh525uecKaGZD21FGSoCeR/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

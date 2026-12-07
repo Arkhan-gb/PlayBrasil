@@ -867,5 +867,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/bad-ice-cream.jpg?v=1796679911971",
     "url": "https://iclouds.space/HTML5GAMES/bad-ice-cream/1/index.html",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "dan-the-man",
+    "name": "Dan the Man",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Enfrente inimigos, execute combos e atravesse fases cheias de ação em uma aventura de luta e plataforma.",
+    "cover": "img/dan-the-man.jpg?v=1796680176121",
+    "url": "https://html5.gamedistribution.com/3d11dfed72a04e00ae9a43ab3fd49bd6/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

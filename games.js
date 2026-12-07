@@ -739,5 +739,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/hollow-knight.jpg?v=1796678746245",
     "url": "https://browsergames.ported2browser.app/games/hollow-knight/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "murder",
+    "name": "Murder",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Tente assassinar o rei sem ser descoberto e, depois de assumir o trono, fique atento aos próximos assassinos.",
+    "cover": "img/murder.jpg?v=1796678978320",
+    "url": "https://htmlxm.github.io/h5/murder/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

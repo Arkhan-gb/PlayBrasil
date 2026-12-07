@@ -659,5 +659,20 @@ const GAMES = /*GAMES*/[
     "desc": "Participe de corridas ilegais, fuja da polícia e dispute o topo da lista dos pilotos mais procurados.",
     "cover": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.redd.it%2Fjcd0799d5vd21.jpg&f=1&nofb=1&ipt=79e33db5a15ef3e51813891dd2e324066fb4729b54a5405ea68ea799712fc7c3&ipo=images",
     "url": "https://web.nfsmwo.com/"
+  },
+  {
+    "id": "quake",
+    "name": "Quake",
+    "category": "Mundo Aberto",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "",
+    "colors": [
+      "#1d4700",
+      "#102700"
+    ],
+    "desc": "Explore cenários em 3D, enfrente criaturas e descubra segredos enquanto avança por fases cheias de ação.",
+    "cover": "img/quake.jpg?v=1796676747489",
+    "url": "https://www.netquake.io/quake"
   }
 ]/*END*/;

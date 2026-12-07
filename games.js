@@ -915,5 +915,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/solar-smash.jpg?v=1796680447899",
     "url": "https://solarsmashonline.com/play/solar-smash/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "temple-run-2",
+    "name": "Temple Run 2",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "Corra por templos e ruínas, desvie de obstáculos, colete moedas e fuja de uma criatura que está perseguindo você.",
+    "cover": "img/temple-run-2.jpg?v=1796680576256",
+    "url": "https://htmlxm.github.io/h8/temple-run-2/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

@@ -787,5 +787,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/short-life.jpg?v=1796679239839",
     "url": "https://html5.gamedistribution.com/030eb2f7b22246b3bbffd69b918e2a11/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "stardew-valley",
+    "name": "Stardew Valley",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🛠️",
+    "colors": [
+      "#f5a3d0",
+      "#a1479c"
+    ],
+    "desc": "Construa sua fazenda, plante, pesque, explore cavernas e faça amizades em uma vida tranquila no campo.",
+    "cover": "img/stardew-valley.jpg?v=1796679380089",
+    "url": "https://ext.minijuegosgratis.com/stardew/index.html?key=y8&ratio_tolerant=true&value=default,%20https://store.steampowered.com/app/413150/Stardew_Valley/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

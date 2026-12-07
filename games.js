@@ -691,5 +691,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/drive.jpg?v=1796678161418",
     "url": "https://play.fancade.com/5F084A0BCE06B710?max_w=999999&max_h=9999999&istart=1",
     "allow": "autoplay; fullscreen; microphone; gamepad; pointer-lock; accelerometer; gyroscope"
+  },
+  {
+    "id": "fnaf-2",
+    "name": "Fnaf 2",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Sobreviva à segunda noite na pizzaria, usando câmeras, máscara e outros recursos para evitar os animatrônicos.",
+    "cover": "img/fnaf-2.jpg?v=1796678414080",
+    "url": "https://en.gameslol.net/data/fnaf/fnaf2.html",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

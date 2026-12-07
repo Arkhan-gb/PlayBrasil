@@ -677,21 +677,6 @@ const GAMES = /*GAMES*/[
     "url": "https://www.netquake.io/quake"
   },
   {
-    "id": "pou",
-    "name": "pou",
-    "category": "Ação",
-    "popularity": 70,
-    "added": "2026-12-07",
-    "emoji": "⚡",
-    "colors": [
-      "#ff6a5c",
-      "#b3265a"
-    ],
-    "desc": "pou",
-    "cover": "",
-    "url": "https://perpetuum.cdn.msnfun.com/9n93153t16j5/v12/index.html?msstart_sdk_init=eyJwYXJlbnRPcmlnaW4iOiJodHRwczovL3d3dy5tc24uY29tIiwiY2xpZW50SWQiOiIzMzBBRkQ1MENBM0E2RDQ2MjA2OEU1NzhDQkM4NkNBQyIsImxvY2FsZSI6InB0LWJyIiwiZW50cnlQb2ludElkIjoiIiwic3dpdGNoR2FtZVBheWxvYWQiOnsic3dpdGNoZWRUbyI6IjluOTMxNTN0MTZqNSIsInZhbHVlIjp7fX19"
-  },
-  {
     "id": "drive",
     "name": "drive",
     "category": "Ação",

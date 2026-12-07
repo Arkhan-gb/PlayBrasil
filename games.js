@@ -755,5 +755,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/murder.jpg?v=1796678978320",
     "url": "https://htmlxm.github.io/h5/murder/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "bartender-the-right-mix",
+    "name": "Bartender the Right mix",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🛠️",
+    "colors": [
+      "#f5a3d0",
+      "#a1479c"
+    ],
+    "desc": "Prepare drinks misturando ingredientes, descubra combinações e tente satisfazer os pedidos dos clientes.",
+    "cover": "img/bartender-the-right-mix.jpg?v=1796679067421",
+    "url": "https://storage.y8.com/y8-studio/html5/akeemywka/bartender_make_right_mix_v6/?ratio_tolerant=true",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

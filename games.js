@@ -803,5 +803,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/stardew-valley.jpg?v=1796679380089",
     "url": "https://ext.minijuegosgratis.com/stardew/index.html?key=y8&ratio_tolerant=true&value=default,%20https://store.steampowered.com/app/413150/Stardew_Valley/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "level-devil",
+    "name": "Level Devil",
+    "category": "Plataforma",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🕹️",
+    "colors": [
+      "#4cc9ff",
+      "#2a5bd7"
+    ],
+    "desc": "Supere fases de plataforma extremamente difíceis, desviando de armadilhas e obstáculos com precisão e reflexos rápidos.",
+    "cover": "img/level-devil.jpg?v=1796679476148",
+    "url": "https://ext.minijuegosgratis.com/level-devil/game.html",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

@@ -434,9 +434,8 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Supere pistas cheias de obstáculos, armadilhas e desafios malucos usando diferentes personagens e veículos em fases imprevisíveis!",
     "cover": "img/happy-wheels.jpg?v=1796581448021",
-    "url": "https://happy-wheels-online.github.io/file/",
-    "credit": "nite",
-    "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    "url": "https://1682454558-atari-embeds.googleusercontent.com/embeds/d9ee473f756ca21cfc44f2d76befc07d/inner-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.pt_BR.DwzKOgr-J1g.O%2Fd%3D1%2Frs%3DAHpOoo9z4rWPbKzVetcLdxo0mDiQHAcP9Q%2Fm%3D__features__",
+    "credit": "nite"
   },
   {
     "id": "football-legends",

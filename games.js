@@ -723,5 +723,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/power-pamplona.jpg?v=1796678518466",
     "url": "https://www.getgames.io/games/ruffle/?swf=power-pamplona/2/game.swf&name=Power%20Pamplona",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "hollow-knight",
+    "name": "Hollow Knight",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Explore um reino subterrâneo misterioso, enfrente criaturas e descubra segredos em uma aventura de exploração e combate.",
+    "cover": "img/hollow-knight.jpg?v=1796678746245",
+    "url": "https://browsergames.ported2browser.app/games/hollow-knight/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

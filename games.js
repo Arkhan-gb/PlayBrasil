@@ -434,9 +434,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Supere pistas cheias de obstáculos, armadilhas e desafios malucos usando diferentes personagens e veículos em fases imprevisíveis!",
     "cover": "img/happy-wheels.jpg?v=1796581448021",
-    "url": "https://ce8d431b-a6ef-4673-bd1b-6f08fec8e3fb.gdn.poki.com/037a7c6d-a1f4-44bf-a084-95d4f1d46105/index.html?country=BR&ccpaApplies=0&url_referrer=https%3A%2F%2Fpoki.com%2F&tag=pg-0b6a43b733be7831ee6ddd7de251fd9d6e3dcaf0&site_id=71&iso_lang=pt-br&poki_url=https%3A%2F%2Fpoki.com%2Fbr%2Fg%2Fhappy-wheels&hoist=yes&nonPersonalized=n&cloudsavegames=n&familyFriendly=n&device=desktop&categories=1%2C3%2C6%2C48%2C929%2C1154%2C1171%2C1193&experiment=control-969a0f4b&domain=poki.com&game_id=ce8d431b-a6ef-4673-bd1b-6f08fec8e3fb&game_version_id=037a7c6d-a1f4-44bf-a084-95d4f1d46105&inspector=0&csp=1",
+    "url": "https://happy-wheels.unblockedgameswtf.workers.dev/",
     "credit": "nite",
-    "allow": "autoplay; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; microphone ; screen-wake-lock"
+    "allow": "autoplay; fullscreen; microphone; gamepad; pointer-lock; accelerometer; gyroscope"
   },
   {
     "id": "football-legends",

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /PlayBrasil/admin.html
+Disallow: /view/playbrasil/admin.html
 
-Sitemap: https://arkhan-gb.github.io/PlayBrasil/sitemap.xml
+Sitemap: https://site.google/view/playbrasil/sitemap.xml

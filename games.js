@@ -851,5 +851,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/we-become-what-we-behold.jpg?v=1796679760959",
     "url": "https://htmlxm.github.io/h3/we-become-what-we-behold/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "bad-ice-cream",
+    "name": "Bad Ice Cream",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🛠️",
+    "colors": [
+      "#f5a3d0",
+      "#a1479c"
+    ],
+    "desc": "Congele inimigos, abra caminhos e colete frutas em fases cheias de desafios e quebra-cabeças.",
+    "cover": "img/bad-ice-cream.jpg?v=1796679911971",
+    "url": "https://iclouds.space/HTML5GAMES/bad-ice-cream/1/index.html",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vgBMAFejI1G9ZQKA656k+o2phDg7VfDIvKZMF0PCqCs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ANhlo3X2zbFHonmHEG1WdLbqqglEcXn6wSnUBPJjNVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <style id="fb">html{display:none}</style>
@@ -13,97 +13,163 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-body{padding-top:0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.top small{color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:28px}
-.panel h2{font-size:1.15rem;margin-bottom:6px}
-.hint{color:var(--muted);font-size:.84rem;margin-bottom:16px}
+body{background:var(--bg)}
+.adm-top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.adm-bar{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:0 24px;height:60px}
+.brand{font-weight:700;font-size:1.25rem}.brand small{color:var(--muted);font-weight:500;margin-left:8px;font-size:.95rem}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#e5534b}.pill.on i{background:#3fb950}
+.adm{max-width:1180px;margin:0 auto;padding:28px 24px 72px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:24px}
+.panel h2{font-size:1.2rem;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat b{display:block;font-size:1.9rem;line-height:1.1;font-weight:700}.stat span{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 18px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tab:hover{color:var(--text)}.tab[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .full{grid-column:1/-1}
-label.f{display:grid;gap:6px;font-size:.84rem;color:var(--muted)}
+label.f{display:grid;gap:6px;font-size:.85rem;color:var(--muted)}
 .f input,.f select,.f textarea{width:100%;padding:11px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:#fff}
 .f textarea{min-height:84px;resize:vertical}
-.f input[type=checkbox]{width:auto}
-.check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.status{font-size:.88rem}
-.prev{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--surface-2);margin-top:8px}
-.f input[type=color]{padding:2px;height:42px;cursor:pointer}
-.hint-s{font-size:.84rem}
-.acts{display:flex;gap:8px;margin-top:12px}
+.f input[type=checkbox]{width:auto}.f input[type=color]{padding:2px;height:42px;cursor:pointer}
+.check{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--text)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.status{font-size:.9rem}.hint-s{font-size:.85rem}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.sec h3{font-size:1rem;margin-bottom:14px}
+.preview{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.preview h3{font-size:.85rem;color:var(--muted);font-weight:500;margin-bottom:12px}
+.preview img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--surface-2)}
+.preview strong{display:block;margin-top:10px}.preview span{color:var(--muted);font-size:.88rem}
+.savebar{position:sticky;bottom:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;background:var(--bg);border-top:1px solid var(--line)}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) 200px 180px;gap:12px;margin-bottom:16px}
+.lrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow img{width:48px;height:64px;object-fit:cover;border-radius:4px;background:var(--surface-2)}
+.lmain{display:flex;flex-direction:column;min-width:0}.lmain strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lmain span{color:var(--muted);font-size:.85rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tag{padding:2px 8px;border-radius:4px;font-size:.78rem;font-weight:600;background:var(--surface-2);color:var(--muted)}
+.tag.ok{background:rgba(63,185,80,.16);color:#6fd682}.tag.warn{background:rgba(229,160,48,.16);color:#e9b45a}.tag.acc{background:rgba(31,122,224,.22);color:#6cb2ff}
+.acts{display:flex;gap:8px}
+details.how{margin-bottom:16px;color:var(--muted);font-size:.9rem}details.how summary{cursor:pointer;color:var(--accent-hi)}
+details.how ol{margin:10px 0 0 20px;display:grid;gap:4px}
 button:disabled{opacity:.55;cursor:wait}
+@media (max-width:860px){.editor-grid{grid-template-columns:1fr}.preview{position:static;order:-1;max-width:220px}.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}.lrow{grid-template-columns:48px minmax(0,1fr)}.tags,.acts{grid-column:2;justify-content:flex-start}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="top">
-    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.1 6A3 3 0 0 0 7 16.5L8 15h8l1 1.5a3 3 0 0 0 5.3-2.3l-1.1-6A4 4 0 0 0 17.3 5z"/></svg><span>Play Brasil<small> Painel</small></span></a>
-    <a class="btn ghost small" href="index.html">Ver o site</a>
-  </div>
+<header class="adm-top"><div class="adm-bar">
+  <a class="brand" href="index.html">Play Brasil<small>Painel</small></a>
+  <span class="pill" id="pill"><i></i><span id="pillTxt">Desconectado</span></span>
+  <a class="btn ghost small" href="index.html">Ver o site</a>
+  <button class="btn ghost small" id="cOut" type="button" hidden>Desconectar</button>
+</div></header>
+<main class="adm">
 
-  <section class="panel">
-    <h2>Conexão com o GitHub</h2>
-    <p class="hint">Preencha uma vez. O token fica salvo só neste navegador. Não compartilhe o token com ninguém.</p>
+  <section class="panel" id="connPanel">
+    <h2>Conectar ao GitHub</h2>
+    <p class="hint">Preencha uma vez. O token vale só para esta sessão, a menos que você marque “Lembrar”. Não compartilhe o token com ninguém.</p>
+    <details class="how"><summary>Como criar o token</summary><ol>
+      <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+      <li>Validade curta (30 dias) e, em Repository access, só o repositório do site.</li>
+      <li>Em Repository permissions, deixe Contents como Read and write.</li></ol></details>
     <div class="fields">
       <label class="f">Usuário do GitHub<input id="cOwner" placeholder="seu-usuario" autocomplete="off"></label>
       <label class="f">Repositório<input id="cRepo" placeholder="PlayBrasil" autocomplete="off"></label>
-      <label class="f">Branch<input id="cBranch" value="main" autocomplete="off"></label>
+      <label class="f">Branch<input id="cBranch" placeholder="main" autocomplete="off"></label>
       <label class="f">Token de acesso<input id="cToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
       <label class="check full"><input id="cRem" type="checkbox"> Lembrar neste aparelho (menos seguro; deixe desmarcado em aparelho compartilhado)</label>
     </div>
-    <div class="row"><button class="btn" id="cSave" type="button">Conectar</button><button class="btn ghost" id="cOut" type="button">Desconectar</button><span class="status" id="cMsg" role="status"></span></div>
+    <div class="row"><button class="btn" id="cSave" type="button">Conectar</button><span class="status" id="cMsg" role="status"></span></div>
   </section>
 
-  <section class="panel" id="editor" hidden>
-    <h2 id="eTitle">Adicionar jogo</h2>
-    <p class="hint">Preencha e clique em Publicar. A foto e os dados vão direto para o site.</p>
-    <div class="fields">
-      <label class="f full">Código do jogo (iframe)<textarea id="gEmbed" placeholder="Cole aqui o código que começa com &lt;iframe …"></textarea><span class="status hint-s" id="eHint" role="status"></span></label>
-      <label class="f full">Ou só o endereço do jogo (começa com https://)<input id="gUrl" type="url" placeholder="https://…"></label>
-      <label class="f">Nome<input id="gName" maxlength="60"></label>
-      <label class="f">Categoria<select id="gCat"></select></label>
-      <label class="f">Criador ou crédito (opcional)<input id="gCredit" maxlength="60" placeholder="Nome do autor ou site"></label>
-      <label class="f">Popularidade (0 a 100)<input id="gPop" type="number" min="0" max="100" value="70"></label>
-      <label class="f">Data de adição<input id="gDate" type="date"></label>
-      <label class="f">Formato da tela do jogo<select id="gRatio"><option value="16/9">Widescreen 16:9</option><option value="4/3">Clássico 4:3</option><option value="21/9">Ultrawide 21:9</option><option value="1/1">Quadrado 1:1</option></select></label>
-      <label class="f full">Descrição curta<textarea id="gDesc" maxlength="180"></textarea></label>
-      <label class="f full">Sobre o jogo e como jogar (texto único ajuda no Google, até 2000 caracteres)<textarea id="gAbout" maxlength="2000" rows="5" placeholder="Explique o objetivo, os controles e dicas. Separe parágrafos com uma linha em branco."></textarea></label>
-      <label class="f full">Foto de capa (vertical funciona melhor)<input id="gFile" type="file" accept="image/*"><img class="prev" id="gPrev" alt="Prévia da capa" hidden></label>
-      <label class="f full">Ou endereço da imagem da capa (https:// ou img/nome.jpg)<input id="gCoverUrl" placeholder="https://…"></label>
-      <label class="f">Cor da capa sem foto<input id="gC1" type="color" value="#1f7ae0"></label>
-      <label class="f">Cor de apoio<input id="gC2" type="color" value="#14396b"></label>
-      <label class="check full"><input id="gFeat" type="checkbox"> Jogo em destaque na página inicial</label>
+  <div id="app" hidden>
+    <div class="stats">
+      <div class="stat"><b id="stGames">0</b><span>Jogos</span></div>
+      <div class="stat"><b id="stUrl">0</b><span>Com jogo configurado</span></div>
+      <div class="stat"><b id="stFeat">0</b><span>Em destaque</span></div>
+      <div class="stat"><b id="stCats">0</b><span>Categorias</span></div>
     </div>
-    <div class="row"><button class="btn" id="gSave" type="button">Publicar</button><button class="btn ghost" id="gCancel" type="button">Limpar</button><span class="status" id="sMsg" role="status"></span></div>
-  </section>
+    <nav class="tabs" aria-label="Seções do painel">
+      <button class="tab" data-tab="jogos" type="button">Jogos</button>
+      <button class="tab" data-tab="add" type="button">Adicionar ou editar</button>
+      <button class="tab" data-tab="cats" type="button">Categorias</button>
+      <button class="tab" data-tab="seo" type="button">Google</button>
+    </nav>
 
-  <section class="panel" id="seoPanel" hidden>
-    <h2>Google (SEO)</h2>
-    <p class="hint">O painel cria sozinho uma página para cada jogo e categoria, mais o sitemap. Isso acontece a cada publicação; use o botão se mudar o endereço do site.</p>
-    <div class="fields"><label class="f full">Endereço público do site (sem barra no final)<input id="seoSite" type="url" placeholder="https://seudominio.com.br"></label></div>
-    <div class="row"><button class="btn ghost" id="seoBuild" type="button">Gerar páginas do Google</button><span class="status" id="seoMsg" role="status"></span></div>
-    <p class="hint" style="margin-top:12px">Envie ao Google Search Console o endereço: <strong id="seoMap"></strong></p>
-  </section>
+    <section class="tabpanel" id="tab-jogos">
+      <div class="panel">
+        <h2>Jogos cadastrados <small class="hint" id="total"></small></h2>
+        <div class="filters">
+          <label class="f">Buscar<input id="lq" type="search" placeholder="Nome do jogo"></label>
+          <label class="f">Categoria<select id="lcat"></select></label>
+          <label class="f">Ordenar<select id="lsort"><option value="az">A a Z</option><option value="pop">Mais populares</option><option value="new">Mais recentes</option></select></label>
+        </div>
+        <div id="list"></div>
+        <p class="status" id="lMsg" role="status"></p>
+      </div>
+    </section>
 
-  <section class="panel" id="catPanel" hidden>
-    <h2>Categorias</h2>
-    <p class="hint">Atuais: <span id="catList"></span></p>
-    <div class="fields">
-      <label class="f">Nova categoria<input id="nCat" maxlength="30"></label>
-      <label class="f">Cor<input id="nColor" type="color" value="#1f7ae0"></label>
-    </div>
-    <div class="row"><button class="btn ghost" id="nAdd" type="button">Adicionar categoria</button><span class="status" id="kMsg" role="status"></span></div>
-  </section>
+    <section class="tabpanel" id="tab-add" hidden>
+      <h2 id="eTitle" style="margin-bottom:6px">Adicionar jogo</h2>
+      <p class="hint">Preencha e clique em Publicar. Os dados e a capa vão direto para o site.</p>
+      <div class="editor-grid">
+        <div>
+          <div class="sec"><h3>Jogo</h3><div class="fields">
+            <label class="f full">Código do jogo (iframe)<textarea id="gEmbed" placeholder="Cole aqui o código que começa com &lt;iframe …"></textarea><span class="status hint-s" id="eHint" role="status"></span></label>
+            <label class="f full">Ou só o endereço do jogo (começa com https://)<input id="gUrl" type="url" placeholder="https://…"></label>
+            <label class="f">Nome<input id="gName" maxlength="60"></label>
+            <label class="f">Categoria<select id="gCat"></select></label>
+            <label class="f">Criador ou crédito (opcional)<input id="gCredit" maxlength="60" placeholder="Nome do autor ou site"></label>
+            <label class="f">Formato da tela do jogo<select id="gRatio"><option value="16/9">Widescreen 16:9</option><option value="4/3">Clássico 4:3</option><option value="21/9">Ultrawide 21:9</option><option value="1/1">Quadrado 1:1</option></select></label>
+          </div></div>
+          <div class="sec"><h3>Textos</h3><div class="fields">
+            <label class="f full">Descrição curta<textarea id="gDesc" maxlength="180"></textarea></label>
+            <label class="f full">Sobre o jogo e como jogar (texto único ajuda no Google, até 2000 caracteres)<textarea id="gAbout" maxlength="2000" rows="5" placeholder="Explique o objetivo, os controles e dicas. Separe parágrafos com uma linha em branco."></textarea></label>
+          </div></div>
+          <div class="sec"><h3>Capa e aparência</h3><div class="fields">
+            <label class="f full">Foto de capa (vertical funciona melhor)<input id="gFile" type="file" accept="image/*"></label>
+            <label class="f full">Ou endereço da imagem da capa (https:// ou img/nome.jpg)<input id="gCoverUrl" placeholder="https://…"></label>
+            <label class="f">Cor da capa sem foto<input id="gC1" type="color" value="#1f7ae0"></label>
+            <label class="f">Cor de apoio<input id="gC2" type="color" value="#14396b"></label>
+          </div></div>
+          <div class="sec"><h3>Posição no site</h3><div class="fields">
+            <label class="f">Popularidade (0 a 100)<input id="gPop" type="number" min="0" max="100" value="70"></label>
+            <label class="f">Data de adição<input id="gDate" type="date"></label>
+            <label class="check full"><input id="gFeat" type="checkbox"> Jogo em destaque na página inicial</label>
+          </div></div>
+        </div>
+        <aside class="preview" aria-label="Prévia"><h3>Prévia no catálogo</h3><img id="pvImg" alt=""><strong id="pvName"></strong><span id="pvCat"></span></aside>
+      </div>
+      <div class="savebar"><button class="btn" id="gSave" type="button">Publicar</button><button class="btn ghost" id="gCancel" type="button">Limpar</button><span class="status" id="sMsg" role="status"></span></div>
+    </section>
 
-  <section id="listWrap" hidden>
-    <div class="section-head"><h2>Jogos cadastrados <span id="total" style="color:var(--muted);font-weight:400"></span></h2></div>
-    <label class="f" style="max-width:320px;margin-bottom:20px">Buscar na lista<input id="lq" type="search" placeholder="Nome do jogo"></label>
-    <div class="grid" id="list"></div>
-  </section>
+    <section class="tabpanel" id="tab-cats" hidden>
+      <div class="panel">
+        <h2>Categorias</h2>
+        <p class="hint">Atuais: <span id="catList"></span></p>
+        <div class="fields"><label class="f">Nova categoria<input id="nCat" maxlength="30"></label><label class="f">Cor<input id="nColor" type="color" value="#1f7ae0"></label></div>
+        <div class="row"><button class="btn" id="nAdd" type="button">Adicionar categoria</button><span class="status" id="kMsg" role="status"></span></div>
+      </div>
+    </section>
+
+    <section class="tabpanel" id="tab-seo" hidden>
+      <div class="panel">
+        <h2>Google (SEO)</h2>
+        <p class="hint">O painel cria sozinho uma página para cada jogo e categoria, mais o sitemap, a cada publicação. Use o botão se mudar o endereço do site.</p>
+        <div class="fields"><label class="f full">Endereço público do site (sem barra no final)<input id="seoSite" type="url" placeholder="https://seudominio.com.br"></label></div>
+        <div class="row"><button class="btn" id="seoBuild" type="button">Gerar páginas do Google</button><span class="status" id="seoMsg" role="status"></span></div>
+        <p class="hint" style="margin-top:16px">Envie ao Google Search Console o endereço: <strong id="seoMap"></strong></p>
+      </div>
+    </section>
+  </div>
 </main>
-
 <script>
   if (window.top !== window.self) throw new Error("Esta página não pode ser aberta dentro de outra."); else document.getElementById("fb").remove();
 (() => {
@@ -180,17 +246,20 @@ button:disabled{opacity:.55;cursor:wait}
 
   /* ---------- tela ---------- */
   function renderList() {
-    const q = ($("#lq").value || "").trim().toLowerCase();
-    const all = [...data.games].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    const list = q ? all.filter(g => g.name.toLowerCase().includes(q)) : all;
-    $("#total").textContent = "(" + all.length + ")";
-    $("#list").innerHTML = list.map(g => `<article class="card">
-      <span class="card-cover"><img src="${esc(/^(img\/|https:\/\/)/.test(g.cover || "") ? g.cover : art(g))}" alt="" data-id="${esc(g.id)}"></span>
-      <div class="card-body"><strong class="card-title">${esc(g.name)}</strong><span class="cat">${esc(g.category)}${g.featured ? " (destaque)" : ""}</span><span class="date">${g.url ? "Com endereço do jogo" : "Sem endereço do jogo"}</span>
-        <div class="acts"><button class="btn ghost small" data-edit="${esc(g.id)}" type="button">Editar</button><button class="btn ghost small" data-del="${esc(g.id)}" type="button">Excluir</button></div></div></article>`).join("") || `<p class="hint">Nenhum jogo encontrado.</p>`;
+    const q = ($("#lq").value || "").trim().toLowerCase(), cat = $("#lcat").value, so = $("#lsort").value;
+    const cmp = { az: (a, b) => a.name.localeCompare(b.name, "pt-BR"), pop: (a, b) => b.popularity - a.popularity, new: (a, b) => String(b.added).localeCompare(String(a.added)) }[so];
+    const list = [...data.games].filter(g => (!q || g.name.toLowerCase().includes(q)) && (!cat || g.category === cat)).sort(cmp);
+    $("#total").textContent = list.length + " de " + data.games.length;
+    $("#stGames").textContent = data.games.length; $("#stCats").textContent = data.cats.length;
+    $("#stUrl").textContent = data.games.filter(g => g.url).length; $("#stFeat").textContent = data.games.filter(g => g.featured).length;
+    $("#list").innerHTML = list.map(g => `<div class="lrow">
+      <img src="${esc(/^(img\/|https:\/\/)/.test(g.cover || "") ? g.cover : art(g))}" alt="" data-id="${esc(g.id)}">
+      <div class="lmain"><strong>${esc(g.name)}</strong><span>${esc(g.category)}</span><span>Popularidade ${+g.popularity || 0}</span></div>
+      <div class="tags">${g.featured ? '<span class="tag acc">Destaque</span>' : ""}<span class="tag ${g.url ? "ok" : "warn"}">${g.url ? "Com jogo" : "Sem endereço"}</span>${g.about ? "" : '<span class="tag warn">Sem texto para o Google</span>'}</div>
+      <div class="acts"><a class="btn ghost small" href="jogo/${esc(g.id)}/" target="_blank" rel="noopener">Ver</a><button class="btn ghost small" data-edit="${esc(g.id)}" type="button">Editar</button><button class="btn ghost small" data-del="${esc(g.id)}" type="button">Excluir</button></div></div>`).join("") || `<p class="hint">Nenhum jogo encontrado.</p>`;
   }
   let embedAllow = "";
-  const setColors = c => { $("#gC1").value = c[0]; $("#gC2").value = c[1]; };
+  const setColors = c => { $("#gC1").value = c[0]; $("#gC2").value = c[1]; updatePreview(); };
   function parseEmbed() {
     const code = $("#gEmbed").value.trim(); if (!code) return say("#eHint", "");
     if (/^https:\/\//i.test(code)) { $("#gUrl").value = code; return say("#eHint", "Endereço lido ✓"); }
@@ -206,10 +275,10 @@ button:disabled{opacity:.55;cursor:wait}
   function resetForm() {
     editing = null; coverData = ""; embedAllow = "";
     ["#gName", "#gDesc", "#gAbout", "#gUrl", "#gEmbed", "#gCredit", "#gCoverUrl"].forEach(s => $(s).value = "");
-    $("#gPop").value = 70; $("#gFile").value = ""; $("#gFeat").checked = false; $("#gPrev").hidden = true;
+    $("#gPop").value = 70; $("#gFile").value = ""; $("#gFeat").checked = false;
     $("#gDate").value = new Date().toISOString().slice(0, 10); $("#gRatio").value = "16/9";
     const c = data.cats.find(x => x.name === $("#gCat").value) || data.cats[0]; if (c) setColors(c.colors);
-    $("#eTitle").textContent = "Adicionar jogo"; say("#eHint", "");
+    $("#eTitle").textContent = "Adicionar jogo"; say("#eHint", ""); updatePreview();
   }
   function startEdit(id) {
     const g = data.games.find(x => x.id === id); if (!g) return;
@@ -219,21 +288,26 @@ button:disabled{opacity:.55;cursor:wait}
     $("#gCredit").value = g.credit || ""; $("#gDate").value = g.added || ""; $("#gRatio").value = g.ratio || "16/9";
     $("#gCoverUrl").value = /^https:/i.test(g.cover || "") ? g.cover : ""; embedAllow = g.allow || "";
     setColors(g.colors || [$("#gC1").value, $("#gC2").value]);
-    $("#gPrev").src = g.cover || art(g); $("#gPrev").hidden = false;
     $("#eTitle").textContent = "Editar: " + g.name; say("#sMsg", "");
-    const el = $("#editor"); el.scrollIntoView && el.scrollIntoView({ behavior: "smooth" });
+    setTab("add"); window.scrollTo({ top: 0, behavior: "smooth" }); updatePreview();
   }
   function refreshCats() {
     const cur = $("#gCat").value;
     $("#gCat").innerHTML = data.cats.map(c => `<option>${esc(c.name)}</option>`).join("");
     if (data.cats.some(c => c.name === cur)) $("#gCat").value = cur;
     $("#catList").textContent = data.cats.map(c => c.name).join(", ");
+    const lc = $("#lcat").value; $("#lcat").innerHTML = '<option value="">Todas as categorias</option>' + data.cats.map(c => `<option>${esc(c.name)}</option>`).join(""); if (data.cats.some(c => c.name === lc)) $("#lcat").value = lc;
+  }
+  function setTab(n) {
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === n)));
+    document.querySelectorAll(".tabpanel").forEach(p => { p.hidden = p.id !== "tab-" + n; });
   }
   function show() {
     refreshCats();
-    $("#editor").hidden = $("#catPanel").hidden = $("#seoPanel").hidden = $("#listWrap").hidden = false;
+    $("#connPanel").hidden = true; $("#app").hidden = false; $("#cOut").hidden = false;
+    $("#pill").classList.add("on"); $("#pillTxt").textContent = cfg.owner + "/" + cfg.repo;
     $("#seoSite").value = siteUrl(); $("#seoMap").textContent = siteUrl() + "/sitemap.xml";
-    resetForm(); renderList();
+    setTab("jogos"); resetForm(); renderList();
   }
 
   async function connect() {
@@ -362,6 +436,15 @@ ${main}
     finally { busy(false); }
   });
 
+  function updatePreview() {
+    const name = $("#gName").value.trim() || "Nome do jogo", cu = $("#gCoverUrl").value.trim(), old = editing && editing.cover, ok = v => /^(https:\/\/|img\/)/.test(v || "");
+    $("#pvImg").src = coverData || (ok(cu) ? cu : ok(old) ? old : art({ name, colors: [$("#gC1").value, $("#gC2").value] }));
+    $("#pvName").textContent = name; $("#pvCat").textContent = $("#gCat").value;
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
+  ["gName", "gCat", "gC1", "gC2", "gCoverUrl"].forEach(id => $("#" + id).addEventListener(id === "gCat" ? "change" : "input", updatePreview));
+  ["lcat", "lsort"].forEach(id => $("#" + id).addEventListener("change", renderList));
+
   let watchId = 0;
   async function watchLive(sel, done, probe) {
     const me = ++watchId, want = data.raw.trim(), t0 = Date.now();
@@ -426,19 +509,19 @@ ${main}
   async function remove(id) {
     const g = data.games.find(x => x.id === id);
     if (!g || !confirm(`Excluir “${g.name}”? Isso publica a remoção no site.`)) return;
-    busy(true); say("#sMsg", "Publicando…");
-    try { await commit(list => list.filter(x => x.id !== id), "Excluir jogo: " + g.name); if (editing && editing.id === id) resetForm(); renderList(); await afterPublish("#sMsg", "Excluído"); }
-    catch (e) { say("#sMsg", e.message, true); }
+    busy(true); say("#lMsg", "Publicando…");
+    try { await commit(list => list.filter(x => x.id !== id), "Excluir jogo: " + g.name); if (editing && editing.id === id) resetForm(); renderList(); await afterPublish("#lMsg", "Excluído"); }
+    catch (e) { say("#lMsg", e.message, true); }
     finally { busy(false); }
   }
 
   $("#cSave").addEventListener("click", connect);
-  $("#cOut").addEventListener("click", () => { forget(); $("#cToken").value = ""; cfg = {}; $("#editor").hidden = $("#catPanel").hidden = $("#seoPanel").hidden = $("#listWrap").hidden = true; say("#cMsg", "Desconectado."); });
+  $("#cOut").addEventListener("click", () => { forget(); $("#cToken").value = ""; cfg = {}; $("#app").hidden = true; $("#connPanel").hidden = false; $("#cOut").hidden = true; $("#pill").classList.remove("on"); $("#pillTxt").textContent = "Desconectado"; say("#cMsg", "Desconectado."); });
   $("#gSave").addEventListener("click", save);
   $("#gCancel").addEventListener("click", () => { resetForm(); say("#sMsg", ""); });
   $("#gFile").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { coverData = await resize(f); $("#gPrev").src = coverData; $("#gPrev").hidden = false; }
+    try { coverData = await resize(f); updatePreview(); }
     catch { say("#sMsg", "Não consegui ler essa imagem.", true); }
   });
   $("#list").addEventListener("click", e => {
@@ -448,7 +531,7 @@ ${main}
 
   $("#gEmbed").addEventListener("input", parseEmbed);
   $("#gCat").addEventListener("change", () => { const c = data.cats.find(x => x.name === $("#gCat").value); if (c && !editing) setColors(c.colors); });
-  $("#gCoverUrl").addEventListener("input", e => { const v = e.target.value.trim(); if (/^(https:\/\/|img\/)/i.test(v)) { $("#gPrev").src = v; $("#gPrev").hidden = false; } });
+  $("#gCoverUrl").addEventListener("input", e => { const v = e.target.value.trim(); if (/^(https:\/\/|img\/)/i.test(v)) updatePreview(); });
   $("#lq").addEventListener("input", renderList);
   $("#nAdd").addEventListener("click", addCat);
   $("#cOwner").value = cfg.owner || ""; $("#cRepo").value = cfg.repo || ""; $("#cBranch").value = cfg.branch || "main"; $("#cToken").value = cfg.token || ""; $("#cRem").checked = !!localStorage.getItem(KEY);
@@ -456,4 +539,4 @@ ${main}
 })();
 </script>
 </body>
-  </html>
+</html>

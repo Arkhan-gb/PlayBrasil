@@ -30,7 +30,8 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Explore uma cidade vibrante inspirada nos anos 80, complete missões, dirija por ruas movimentadas e viva aventuras em um mundo aberto cheio de possibilidades.",
     "cover": "img/gta-vice-city.jpg?v=1796566400708",
-    "url": "https://script.google.com/macros/s/AKfycbw60Tp6nuqThxAuU8ZN1JIuPtjHoW2Uqq3fQy0CvrycN0O2AQwhRT5EDv73hh2FhXEF/exec",
+    "url": "https://n-javi2ppa4edb2sad4liwrmls7uprdfklkx6wora-0lu-script.googleusercontent.com/userCodeAppPanel",
+    "allow": "accelerometer ; autoplay ; camera ; clipboard-read ; clipboard-write ; encrypted-media ; fullscreen ; geolocation ; gyroscope ; local-network-access ; magnetometer ; microphone ; midi ; payment ; picture-in-picture ; screen-wake-lock ; sync-xhr ; usb ; web-share",
     "featured": true
   },
   {

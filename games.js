@@ -931,5 +931,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/temple-run-2.jpg?v=1796680576256",
     "url": "https://htmlxm.github.io/h8/temple-run-2/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "tank-stars",
+    "name": "Tank Stars",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Controle tanques em batalhas por turnos, ajuste a mira e use diferentes armas para derrotar seus adversários.",
+    "cover": "img/tank-stars.jpg?v=1796680751352",
+    "url": "https://games.arcadrome.com/tank-duel/2/index.html",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; microphone"
   }
 ]/*END*/;

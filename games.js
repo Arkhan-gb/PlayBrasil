@@ -434,7 +434,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Supere pistas cheias de obstáculos, armadilhas e desafios malucos usando diferentes personagens e veículos em fases imprevisíveis!",
     "cover": "img/happy-wheels.jpg?v=1796581448021",
-    "url": "https://www.gstatic.com/atari/embeds/435351def478e5244cf3d88b05058796/intermediate-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.pt_BR.DwzKOgr-J1g.O%2Fd%3D1%2Frs%3DAHpOoo9z4rWPbKzVetcLdxo0mDiQHAcP9Q%2Fm%3D__features__&r=222434280",
+    "url": "https://1265301359-atari-embeds.googleusercontent.com/embeds/d9ee473f756ca21cfc44f2d76befc07d/inner-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.pt_BR.DwzKOgr-J1g.O%2Fd%3D1%2Frs%3DAHpOoo9z4rWPbKzVetcLdxo0mDiQHAcP9Q%2Fm%3D__features__",
     "credit": "nite"
   },
   {

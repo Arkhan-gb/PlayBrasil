@@ -707,5 +707,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/fnaf-2.jpg?v=1796678414080",
     "url": "https://en.gameslol.net/data/fnaf/fnaf2.html",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "power-pamplona",
+    "name": "Power Pamplona",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Controle um personagem em uma aventura cheia de ação, explore cenários e enfrente desafios usando habilidades especiais.",
+    "cover": "img/power-pamplona.jpg?v=1796678518466",
+    "url": "https://www.getgames.io/games/ruffle/?swf=power-pamplona/2/game.swf&name=Power%20Pamplona",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

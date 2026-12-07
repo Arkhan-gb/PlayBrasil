@@ -883,5 +883,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/dan-the-man.jpg?v=1796680176121",
     "url": "https://html5.gamedistribution.com/3d11dfed72a04e00ae9a43ab3fd49bd6/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "bounce-masters",
+    "name": "Bounce Masters",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "Arremesse um pinguim o mais longe possível, usando impulsos e melhorias para alcançar distâncias cada vez maiores.",
+    "cover": "img/bounce-masters.jpg?v=1796680287562",
+    "url": "https://games.cdn.famobi.com/html5games/b/bouncemasters/v030/?fg_domain=play.famobi.com&fg_aid=A-J2ATG&fg_uid=c7c98861-36f5-432e-873a-6060954c1f1d&fg_pid=de4cd357-0788-4e6d-9132-47cff107380a&fg_beat=636&original_ref=",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

@@ -434,8 +434,9 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "Supere pistas cheias de obstáculos, armadilhas e desafios malucos usando diferentes personagens e veículos em fases imprevisíveis!",
     "cover": "img/happy-wheels.jpg?v=1796581448021",
-    "url": "https://1265301359-atari-embeds.googleusercontent.com/embeds/d9ee473f756ca21cfc44f2d76befc07d/inner-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.pt_BR.DwzKOgr-J1g.O%2Fd%3D1%2Frs%3DAHpOoo9z4rWPbKzVetcLdxo0mDiQHAcP9Q%2Fm%3D__features__",
-    "credit": "nite"
+    "url": "https://ce8d431b-a6ef-4673-bd1b-6f08fec8e3fb.gdn.poki.com/037a7c6d-a1f4-44bf-a084-95d4f1d46105/index.html?country=BR&ccpaApplies=0&url_referrer=https%3A%2F%2Fpoki.com%2F&tag=pg-0b6a43b733be7831ee6ddd7de251fd9d6e3dcaf0&site_id=71&iso_lang=pt-br&poki_url=https%3A%2F%2Fpoki.com%2Fbr%2Fg%2Fhappy-wheels&hoist=yes&nonPersonalized=n&cloudsavegames=n&familyFriendly=n&device=desktop&categories=1%2C3%2C6%2C48%2C929%2C1154%2C1171%2C1193&experiment=control-969a0f4b&domain=poki.com&game_id=ce8d431b-a6ef-4673-bd1b-6f08fec8e3fb&game_version_id=037a7c6d-a1f4-44bf-a084-95d4f1d46105&inspector=0&csp=1",
+    "credit": "nite",
+    "allow": "autoplay; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope; microphone ; screen-wake-lock"
   },
   {
     "id": "football-legends",

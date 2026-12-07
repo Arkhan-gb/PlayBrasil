@@ -771,5 +771,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/bartender-the-right-mix.jpg?v=1796679067421",
     "url": "https://storage.y8.com/y8-studio/html5/akeemywka/bartender_make_right_mix_v6/?ratio_tolerant=true",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "short-life",
+    "name": "Short Life",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "Atravesse fases cheias de armadilhas e obstáculos, tentando chegar ao final sem sofrer acidentes.",
+    "cover": "img/short-life.jpg?v=1796679239839",
+    "url": "https://html5.gamedistribution.com/030eb2f7b22246b3bbffd69b918e2a11/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

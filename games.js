@@ -835,5 +835,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/penguen-diner.jpg?v=1796679590440",
     "url": "https://html5.gamedistribution.com/dd1081PbWWqgKDBDorh525uecKaGZD21FGSoCeR/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "we-become-what-we-behold",
+    "name": "We Become What We Behold",
+    "category": "Simulação",
+    "popularity": 70,
+    "added": "2026-12-07",
+    "emoji": "🛠️",
+    "colors": [
+      "#f5a3d0",
+      "#a1479c"
+    ],
+    "desc": "Fotografe situações do cotidiano e influencie a opinião pública, mostrando como a mídia pode moldar a sociedade.",
+    "cover": "img/we-become-what-we-behold.jpg?v=1796679760959",
+    "url": "https://htmlxm.github.io/h3/we-become-what-we-behold/",
+    "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

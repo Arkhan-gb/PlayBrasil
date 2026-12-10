@@ -1043,5 +1043,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/capybara-go.jpg?v=1796932476534",
     "url": "https://html5.gamedistribution.com/63e8c2d0709e452f842f261a7c9f43f9/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "wolfenstein",
+    "name": "Wolfenstein",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/wolfenstein.jpg?v=1796932708671",
+    "url": "https://dosdeck.com/game/wolfenstein-3d",
+    "allow": "fullscreen; autoplay; gamepad; clipboard-write; accelerometer; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

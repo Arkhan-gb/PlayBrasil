@@ -1219,5 +1219,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/shadow-fight-2.jpg?v=1796933330361",
     "url": "https://shadowfight2.com/play/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "ragdoll-hit",
+    "name": "Ragdoll Hit",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/ragdoll-hit.jpg?v=1796933371479",
+    "url": "https://freetoplayz.github.io/ragdoll-hit/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

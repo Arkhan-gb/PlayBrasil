@@ -1251,5 +1251,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/rowdy-wrestling.jpg?v=1796933419832",
     "url": "https://games.playtropolis.com/rowdy-wrestling/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "thumb-fighter",
+    "name": "Thumb Fighter",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/thumb-fighter.jpg?v=1796933464056",
+    "url": "https://77pen.github.io/p3/thumb-fighter/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

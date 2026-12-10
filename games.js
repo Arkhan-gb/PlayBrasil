@@ -1203,5 +1203,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/vector.jpg?v=1796933251212",
     "url": "https://vector.game/game/index.html?lang=tr#DOWNTOWN_STORY_01",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "shadow-fight-2",
+    "name": "Shadow Fight 2",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/shadow-fight-2.jpg?v=1796933330361",
+    "url": "https://shadowfight2.com/play/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

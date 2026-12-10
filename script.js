@@ -28,7 +28,8 @@
   const okCover = u => /^img\/[\w.\-\/]+(\?v=\d+)?$/.test(String(u || "")) ? String(u) : httpsOnly(u);
   CATEGORIES.forEach(c => { c.name = String(c.name); c.colors = okColors(c.colors); });
   GAMES.forEach(g => {
-    g.id = String(g.id).replace(/[^a-z0-9-]/gi, ""); g.name = String(g.name); g.category = String(g.category); g.desc = String(g.desc || "");
+    g.id = String(g.id).replace(/[^a-z0-9-]/gi, ""); g.name = String(g.name); g.category = String(g.category); g.desc = String(g.desc || "").trim() || `Jogue ${g.name} online grátis no navegador.`;
+    g.coverCredit = String(g.coverCredit || "").slice(0, 200);
     g.colors = okColors(g.colors); g.url = httpsOnly(g.url); g.cover = okCover(g.cover);
     g.popularity = Math.max(0, Math.min(100, Number(g.popularity) || 0));
     g.added = /^\d{4}-\d{2}-\d{2}$/.test(g.added) ? g.added : "2000-01-01";
@@ -365,6 +366,7 @@
         <span class="bar-btns"><span class="share-msg" id="shareMsg" role="status"></span><button class="btn ghost small" id="share" type="button">Compartilhar</button><button class="btn ghost small" id="rand" type="button">Jogo aleatório</button><button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
       <div class="info"><div class="meta"><a href="${catUrl(g.category)}">${esc(g.category)}</a><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
       ${aboutHtml(g)}
+      ${g.coverCredit ? `<p class="credit">Imagem da capa: ${esc(g.coverCredit)}</p>` : ""}
       ${adSlot("game")}
       <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
 

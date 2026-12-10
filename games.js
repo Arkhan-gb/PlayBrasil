@@ -1187,5 +1187,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/bowmasters.jpg?v=1796933183784",
     "url": "https://www.madkidgames.com/full/bowmasters-archery-shooting",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "vector",
+    "name": "Vector",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/vector.jpg?v=1796933251212",
+    "url": "https://vector.game/game/index.html?lang=tr#DOWNTOWN_STORY_01",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

@@ -963,5 +963,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/duck-life.jpg?v=1796680962873",
     "url": "https://gswitch3.github.io/g/duck-life/",
     "allow": "autoplay; fullscreen; camera; focus-without-user-activation ; monetization; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; web-share; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "five-nights-at-freddy-s-3",
+    "name": "Five Nights at Freddy's 3",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/five-nights-at-freddy-s-3.jpg?v=1796932209146",
+    "url": "https://en.gameslol.net/data/fnaf/fnaf3.html",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

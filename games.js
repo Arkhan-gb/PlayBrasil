@@ -1139,5 +1139,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/talking-tom-gold-run.jpg?v=1796933013350",
     "url": "https://arcadrome.com/embed/talking-tom-gold-run",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "brotato",
+    "name": "Brotato",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/brotato.jpg?v=1796933081042",
+    "url": "https://pizzaedition.io/brotato.embed",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

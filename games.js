@@ -1107,5 +1107,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/adem-ve-havva.jpg?v=1796932923091",
     "url": "https://html5.gamedistribution.com/14be1af7c626473893e1f79a40ad85c6/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "trollface-quest-video-games",
+    "name": "Trollface Quest: Video Games",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/trollface-quest-video-games.jpg?v=1796932960947",
+    "url": "https://html5.gamedistribution.com/911d7c59270d4437b7312019ed84539b/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

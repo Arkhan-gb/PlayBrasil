@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ft9OAF8MYvRM+84zwFQosO81T6BsH9hk9GhGn708i8Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a/hfyQTnZJyzGO/e0NUEtkfuRaaSU+oUfkGZ4Lbq5xc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://commons.wikimedia.org https://upload.wikimedia.org https://api.openverse.org; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <style id="fb">html{display:none}</style>
@@ -61,6 +61,14 @@ details.how{margin-bottom:16px;color:var(--muted);font-size:.9rem}details.how su
 details.how ol{margin:10px 0 0 20px;display:grid;gap:4px}
 button:disabled{opacity:.55;cursor:wait}
 @media (max-width:860px){.editor-grid{grid-template-columns:1fr}.preview{position:static;order:-1;max-width:220px}.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}.lrow{grid-template-columns:48px minmax(0,1fr)}.tags,.acts{grid-column:2;justify-content:flex-start}}
+.finder .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.finder .row2 input{flex:1;min-width:180px}
+.imres{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px}
+.imres:empty{display:none}
+.imtile{position:relative;padding:0;border:2px solid transparent;border-radius:var(--r);background:var(--surface-2);overflow:hidden;cursor:pointer;aspect-ratio:3/4}
+.imtile img{display:block;width:100%;height:100%;object-fit:cover}
+.imtile span{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;background:rgba(20,23,28,.88);font-size:.7rem;color:#cfd5de;text-align:left}
+.imtile:hover,.imtile:focus-visible{border-color:#fff}.imtile.on{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -130,10 +138,18 @@ button:disabled{opacity:.55;cursor:wait}
             <label class="f">Formato da tela do jogo<select id="gRatio"><option value="16/9">Widescreen 16:9</option><option value="4/3">Clássico 4:3</option><option value="21/9">Ultrawide 21:9</option><option value="1/1">Quadrado 1:1</option></select></label>
           </div></div>
           <div class="sec"><h3>Textos</h3><div class="fields">
-            <label class="f full">Descrição curta<textarea id="gDesc" maxlength="180"></textarea></label>
+            <label class="f full">Descrição curta (opcional)<textarea id="gDesc" maxlength="180"></textarea></label>
             <label class="f full">Sobre o jogo e como jogar (texto único ajuda no Google, até 2000 caracteres)<textarea id="gAbout" maxlength="2000" rows="5" placeholder="Explique o objetivo, os controles e dicas. Separe parágrafos com uma linha em branco."></textarea></label>
           </div></div>
           <div class="sec"><h3>Capa e aparência</h3><div class="fields">
+            <div class="full finder">
+              <label class="f">Buscar capa na internet
+                <span class="row2"><input id="imQ" placeholder="Nome do jogo"><button class="btn ghost small" id="imGo" type="button">Buscar imagens livres</button><a class="btn ghost small" id="imGoogle" href="https://www.google.com/imghp" target="_blank" rel="noopener noreferrer">Abrir no Google Imagens</a></span>
+              </label>
+              <p class="hint" style="margin:8px 0 0">Para usar uma imagem do Google: botão direito na imagem, <strong>Copiar imagem</strong>, volte aqui e aperte <strong>Ctrl+V</strong> (no celular, segure e cole). Ela é salva sozinha, sem endereço. Também dá para arrastar um arquivo para esta página.</p>
+              <div class="imres" id="imRes"></div>
+              <span class="status" id="imMsg" role="status"></span>
+            </div>
             <label class="f full">Foto de capa (vertical funciona melhor)<input id="gFile" type="file" accept="image/*"></label>
             <label class="f full">Ou endereço da imagem da capa (https:// ou img/nome.jpg)<input id="gCoverUrl" placeholder="https://…"></label>
             <label class="f">Cor da capa sem foto<input id="gC1" type="color" value="#1f7ae0"></label>
@@ -178,7 +194,7 @@ button:disabled{opacity:.55;cursor:wait}
   const KEY = "playhub:admin";
   let cfg = {}; try { cfg = JSON.parse(sessionStorage.getItem(KEY) || localStorage.getItem(KEY)) || {}; } catch {}
   const forget = () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch {} };
-  let data = { raw: "", sha: "", games: [], cats: [] }, editing = null, coverData = "";
+  let data = { raw: "", sha: "", games: [], cats: [] }, editing = null, coverData = "", coverCredit = "";
 
   const say = (el, t, bad) => { $(el).textContent = t; $(el).style.color = bad ? "#ff8a8a" : "#6cb2ff"; };
   const busy = on => document.querySelectorAll("button").forEach(b => b.disabled = on);
@@ -273,7 +289,7 @@ button:disabled{opacity:.55;cursor:wait}
     say("#eHint", "Endereço e permissões lidos do iframe ✓");
   }
   function resetForm() {
-    editing = null; coverData = ""; embedAllow = "";
+    editing = null; coverData = ""; coverCredit = ""; embedAllow = "";
     ["#gName", "#gDesc", "#gAbout", "#gUrl", "#gEmbed", "#gCredit", "#gCoverUrl"].forEach(s => $(s).value = "");
     $("#gPop").value = 70; $("#gFile").value = ""; $("#gFeat").checked = false;
     $("#gDate").value = new Date().toISOString().slice(0, 10); $("#gRatio").value = "16/9";
@@ -369,7 +385,7 @@ ${main}
   const absImg = (site, p) => !p ? site + "/og-default.png" : /^https:/.test(p) ? p : site + "/" + p.replace(/^\//, "");
   function gamePage(g, site) {
     const url = `${site}/jogo/${g.id}/`, cu = `${site}/categoria/${slug(g.category)}/`;
-    const text = g.about || g.desc, desc = trunc((g.about ? g.about : g.desc + " Jogue online grátis no Play Brasil.").replace(/\s+/g, " "), 155);
+    const gd = g.desc || `Jogue ${g.name} online grátis no navegador.`, text = g.about || gd, desc = trunc((g.about ? g.about : gd + " Jogue online grátis no Play Brasil.").replace(/\s+/g, " "), 155);
     const title = `Jogar ${trunc(g.name, 36)} online grátis | Play Brasil`, image = absImg(site, g.cover);
     const ld = [{ "@context": "https://schema.org", "@type": "VideoGame", name: g.name, description: trunc(text.replace(/\s+/g, " "), 300), url, image, genre: g.category, inLanguage: "pt-BR", gamePlatform: "Navegador web", applicationCategory: "Game", datePublished: g.added, offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", availability: "https://schema.org/InStock" } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Início", site + "/"], [g.category, cu], [g.name, url]].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] })) }];
@@ -377,8 +393,8 @@ ${main}
     const main = `<main class="wrap section"><div id="gameView">
   <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="categoria/${slug(g.category)}/">${esc(g.category)}</a><span aria-hidden="true">/</span><span>${esc(g.name)}</span></nav>
   <div class="game-head"><h1>${esc(g.name)}</h1></div>
-  <div class="info"><div class="meta"><a href="categoria/${slug(g.category)}/">${esc(g.category)}</a><span>Popularidade ${+g.popularity || 0}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}</div><p>${esc(g.desc)}</p></div>
-  ${about}
+  <div class="info"><div class="meta"><a href="categoria/${slug(g.category)}/">${esc(g.category)}</a><span>Popularidade ${+g.popularity || 0}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}</div><p>${esc(gd)}</p></div>
+  ${about}${g.coverCredit ? `<p class="credit">Imagem da capa: ${esc(g.coverCredit)}</p>` : ""}
 </div></main>`;
     return shell({ title, desc, url, image, ld, attrs: `data-page="game" data-id="${esc(g.id)}"`, main });
   }
@@ -447,6 +463,59 @@ ${main}
   ["gName", "gCat", "gC1", "gC2", "gCoverUrl"].forEach(id => $("#" + id).addEventListener(id === "gCat" ? "change" : "input", updatePreview));
   ["lcat", "lsort"].forEach(id => $("#" + id).addEventListener("change", renderList));
 
+
+  /* ---------- buscador de capas (imagens livres) e colar/arrastar ---------- */
+  const stripHtml = t => (new DOMParser().parseFromString(String(t || ""), "text/html").body.textContent || "").trim();
+  async function searchCommons(q) {
+    const u = "https://commons.wikimedia.org/w/api.php?" + new URLSearchParams({ action: "query", generator: "search", gsrsearch: q, gsrnamespace: "6", gsrlimit: "20", prop: "imageinfo", iiprop: "url|extmetadata|mime", iiurlwidth: "900", format: "json", origin: "*" });
+    const r = await fetch(u); if (!r.ok) throw new Error("commons");
+    const j = await r.json();
+    return Object.values((j.query && j.query.pages) || {}).map(p => {
+      const i = (p.imageinfo || [])[0]; if (!i || !/^image\/(jpeg|png|webp)$/.test(i.mime || "")) return null;
+      const m = i.extmetadata || {}, lic = stripHtml(m.LicenseShortName && m.LicenseShortName.value), who = stripHtml(m.Artist && m.Artist.value).slice(0, 80), name = p.title.replace(/^File:/, "");
+      return { src: i.thumburl || i.url, title: name, lic: lic || "Wikimedia", credit: `${name}${who ? ", " + who : ""}${lic ? " (" + lic + ")" : ""}, via Wikimedia Commons`.slice(0, 200) };
+    }).filter(Boolean);
+  }
+  async function searchOpenverse(q) {
+    const r = await fetch("https://api.openverse.org/v1/images/?" + new URLSearchParams({ q, page_size: "20", license_type: "commercial,modification" })); if (!r.ok) throw new Error("openverse");
+    const j = await r.json(), tag = x => "CC " + String(x || "").toUpperCase();
+    return (j.results || []).map(x => ({ src: x.thumbnail, title: x.title || "", lic: tag(x.license), credit: String(x.attribution || `${x.title || "Imagem"}, ${x.creator || "autor desconhecido"} (${tag(x.license)})`).slice(0, 200) }));
+  }
+  const imQuery = () => $("#imQ").value.trim() || $("#gName").value.trim();
+  let imList = [];
+  async function useBlob(blob, credit) {
+    coverData = await resize(blob); coverCredit = credit || ""; $("#gCoverUrl").value = ""; updatePreview();
+    say("#imMsg", "Capa escolhida ✓ Clique em Publicar para salvar.");
+  }
+  $("#imGoogle").addEventListener("click", () => { $("#imGoogle").href = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent((imQuery() + " capa jogo").trim()); });
+  $("#imGo").addEventListener("click", async () => {
+    const q = imQuery(); if (!q) return say("#imMsg", "Digite o nome do jogo.", true);
+    say("#imMsg", "Buscando…"); $("#imRes").innerHTML = ""; imList = [];
+    const [a, b] = await Promise.allSettled([searchCommons(q), searchOpenverse(q)]);
+    imList = [...(a.value || []), ...(b.value || [])].filter(x => /^https:\/\//.test(x.src || ""));
+    if (!imList.length) return say("#imMsg", a.status === "rejected" && b.status === "rejected" ? "A busca não respondeu agora. Use o Google Imagens e cole a imagem com Ctrl+V." : `Nenhuma imagem livre para “${q}”. Capas de jogos comerciais quase nunca têm licença livre: use o Google Imagens e cole com Ctrl+V.`, true);
+    $("#imRes").innerHTML = imList.map((x, n) => `<button class="imtile" type="button" data-i="${n}" title="${esc(x.title)}"><img src="${esc(x.src)}" alt="" loading="lazy"><span>${esc(x.lic)}</span></button>`).join("");
+    say("#imMsg", imList.length + " imagens com licença livre. Clique na que quiser usar.");
+  });
+  $("#imRes").addEventListener("click", async e => {
+    const t = e.target.closest(".imtile"); if (!t) return;
+    const x = imList[+t.dataset.i]; if (!x) return;
+    say("#imMsg", "Baixando…");
+    try { const r = await fetch(x.src); if (!r.ok) throw new Error(); await useBlob(await r.blob(), x.credit); document.querySelectorAll(".imtile").forEach(n => n.classList.toggle("on", n === t)); }
+    catch { say("#imMsg", "Não consegui baixar essa imagem. Tente outra ou cole uma com Ctrl+V.", true); }
+  });
+  document.addEventListener("paste", e => {
+    if ($("#tab-add").hidden) return;
+    const f = [...((e.clipboardData && e.clipboardData.files) || [])].find(x => /^image\//.test(x.type)); if (!f) return;
+    e.preventDefault(); useBlob(f, "").catch(() => say("#imMsg", "Não consegui ler essa imagem.", true));
+  });
+  const dz = $("#tab-add");
+  dz.addEventListener("dragover", e => e.preventDefault());
+  dz.addEventListener("drop", e => {
+    const f = [...((e.dataTransfer && e.dataTransfer.files) || [])].find(x => /^image\//.test(x.type)); if (!f) return;
+    e.preventDefault(); useBlob(f, "").catch(() => say("#imMsg", "Não consegui ler essa imagem.", true));
+  });
+
   let watchId = 0;
   async function watchLive(sel, done, probe) {
     const me = ++watchId, want = data.raw.trim(), t0 = Date.now();
@@ -464,7 +533,7 @@ ${main}
   async function save() {
     if ($("#gEmbed").value.trim()) parseEmbed();
     const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), url = $("#gUrl").value.trim(), cu = $("#gCoverUrl").value.trim();
-    if (!name || !desc) return say("#sMsg", "Preencha o nome e a descrição.", true);
+    if (!name) return say("#sMsg", "Preencha o nome do jogo.", true);
     if (url && !/^https:\/\//i.test(url)) return say("#sMsg", "O endereço do jogo deve começar com https:// (http:// não é aceito)", true);
     if (cu && !/^(https:\/\/|img\/[\w.\-\/]+$)/i.test(cu)) return say("#sMsg", "O endereço da capa deve começar com https:// ou img/", true);
     busy(true); say("#sMsg", "Publicando…");
@@ -482,6 +551,7 @@ ${main}
       const about = $("#gAbout").value.trim(); if (about) game.about = about;
       if (embedAllow) game.allow = embedAllow;
       if ($("#gFeat").checked) game.featured = true;
+      if (coverData) { if (coverCredit) game.coverCredit = coverCredit; } else if (old.coverCredit && !cu) game.coverCredit = old.coverCredit;
       if (coverData) { await upload(`img/${id}.jpg`, coverData, "Capa: " + name); game.cover = `img/${id}.jpg?v=${Date.now()}`; }
       await commit(g => {
         if (game.featured) g.forEach(x => { delete x.featured; });
@@ -523,7 +593,7 @@ ${main}
   $("#gCancel").addEventListener("click", () => { resetForm(); say("#sMsg", ""); });
   $("#gFile").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { coverData = await resize(f); updatePreview(); }
+    try { coverData = await resize(f); coverCredit = ""; updatePreview(); }
     catch { say("#sMsg", "Não consegui ler essa imagem.", true); }
   });
   $("#list").addEventListener("click", e => {

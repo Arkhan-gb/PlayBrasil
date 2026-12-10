@@ -1123,5 +1123,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/trollface-quest-video-games.jpg?v=1796932960947",
     "url": "https://html5.gamedistribution.com/911d7c59270d4437b7312019ed84539b/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "talking-tom-gold-run",
+    "name": "Talking Tom Gold Run",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/talking-tom-gold-run.jpg?v=1796933013350",
+    "url": "https://arcadrome.com/embed/talking-tom-gold-run",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

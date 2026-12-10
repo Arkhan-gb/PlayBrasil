@@ -1011,5 +1011,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/five-nights-at-freddy-s-sl.jpg?v=1796932348099",
     "url": "https://en.gameslol.net/data/fnaf/fnafsl.html",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "la-madriguera",
+    "name": "La Madriguera",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/la-madriguera.jpg?v=1796932403375",
+    "url": "https://ext.minijuegosgratis.com/la-madriguera/index.html",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

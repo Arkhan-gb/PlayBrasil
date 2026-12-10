@@ -1155,5 +1155,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/brotato.jpg?v=1796933081042",
     "url": "https://pizzaedition.io/brotato.embed",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "mr-bullet",
+    "name": "Mr Bullet",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/mr-bullet.jpg?v=1796933130349",
+    "url": "https://pkgames.org/mr-bullet/index.html",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

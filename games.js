@@ -1075,5 +1075,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/rogue.jpg?v=1796932771270",
     "url": "https://dosdeck.com/game/rogue",
     "allow": "fullscreen; autoplay; gamepad; clipboard-write; accelerometer; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "prince-of-persia",
+    "name": "Prince of Persia",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/prince-of-persia.jpg?v=1796932851137",
+    "url": "https://dosdeck.com/game/prince-of-persia",
+    "allow": "fullscreen; autoplay; gamepad; clipboard-write; accelerometer; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

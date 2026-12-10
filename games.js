@@ -1027,5 +1027,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/la-madriguera.jpg?v=1796932403375",
     "url": "https://ext.minijuegosgratis.com/la-madriguera/index.html",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "capybara-go",
+    "name": "Capybara Go",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/capybara-go.jpg?v=1796932476534",
+    "url": "https://html5.gamedistribution.com/63e8c2d0709e452f842f261a7c9f43f9/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

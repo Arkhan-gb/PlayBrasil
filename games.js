@@ -1059,5 +1059,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/wolfenstein.jpg?v=1796932708671",
     "url": "https://dosdeck.com/game/wolfenstein-3d",
     "allow": "fullscreen; autoplay; gamepad; clipboard-write; accelerometer; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "rogue",
+    "name": "Rogue",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/rogue.jpg?v=1796932771270",
+    "url": "https://dosdeck.com/game/rogue",
+    "allow": "fullscreen; autoplay; gamepad; clipboard-write; accelerometer; encrypted-media; gyroscope; picture-in-picture"
   }
 ]/*END*/;

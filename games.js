@@ -1235,5 +1235,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/ragdoll-hit.jpg?v=1796933371479",
     "url": "https://freetoplayz.github.io/ragdoll-hit/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "rowdy-wrestling",
+    "name": "Rowdy Wrestling",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/rowdy-wrestling.jpg?v=1796933419832",
+    "url": "https://games.playtropolis.com/rowdy-wrestling/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

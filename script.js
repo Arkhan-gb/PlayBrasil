@@ -60,6 +60,12 @@
     }
   };
 
+  const recentStore = store("playhub:recent", []);
+  const Recent = {
+    list: () => recentStore.get().filter(id => GAMES.some(g => g.id === id)),
+    add(id) { const l = recentStore.get().filter(x => x !== id); l.unshift(id); recentStore.set(l.slice(0, 12)); }
+  };
+
   /* ---------- capas: games.js > arte gerada ---------- */
   function art(g) {
     const [a, b] = g.colors;
@@ -148,7 +154,7 @@
         <input type="search" name="q" id="q" placeholder="Buscar jogos" aria-label="Buscar jogos" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" value="${esc(params.get("q") || "")}">
         <div class="suggest" id="suggest" role="listbox" hidden></div>
       </form></div></header>`;
-    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>Play Brasil — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span></div></footer>`;
+    $("#site-footer").innerHTML = `<footer><div class="wrap"><span>Play Brasil — catálogo de jogos de navegador</span><span>Os jogos pertencem aos seus respectivos criadores.</span><button class="linklike" id="install" type="button" hidden>Instalar o app</button><span id="iosHint" hidden>No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.</span></div></footer>`;
   }
 
   /* ---------- busca com sugestões enquanto digita ---------- */
@@ -239,7 +245,8 @@
         <h1 class="hero-site">Jogos online grátis no navegador</h1>
         <span class="badge">Em destaque em ${esc(f.category)}</span>
         <h2 class="hero-title">${esc(f.name)}</h2><p>${esc(f.desc)}</p>
-        <div class="actions"><a class="btn" href="${gameUrl(f.id)}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a></div></div></div>`;
+        <div class="actions"><a class="btn" href="${gameUrl(f.id)}">Jogar agora</a><a class="btn ghost" href="games.html">Explorar jogos</a><button class="btn ghost" id="heroRand" type="button">Jogo aleatório</button></div></div></div>`;
+    $("#heroRand").addEventListener("click", randomGame);
 
     const row = (title, list, more, opt) => list.length ? `<section class="wrap section">
       <div class="section-head"><h2>${esc(title)}</h2>${more ? `<a class="more" href="${more}">Ver todos</a>` : ""}</div>
@@ -253,7 +260,9 @@
     const perCat = CATEGORIES.map(c => ({ c, list: GAMES.filter(g => g.category === c.name).sort(sorters.pop) }))
       .filter(x => x.list.length >= 2).sort((a, b) => b.list.length - a.list.length).slice(0, 4)
       .map(x => row("Jogos de " + x.c.name, x.list.slice(0, 10), catUrl(x.c.name))).join("");
+    const recent = Recent.list().map(byId);
     const parts = [
+      row("Continue jogando", recent.slice(0, 10)),
       row("Melhores avaliados", byPop.slice(0, 10), "games.html?sort=pop"),
       row("Novidades", byNew.slice(0, 10), "games.html?sort=new", { date: true }),
       row("Seus favoritos", favs.slice(0, 10), "games.html?fav=1"),
@@ -329,6 +338,10 @@
     $("#grid").innerHTML = GAMES.filter(g => g.category === c.name).sort(sorters.pop).map(g => card(g)).join("");
     const st = $("#catStatic"); if (st) st.remove();
   }
+  function randomGame() {
+    const cur = document.body.dataset.id, o = GAMES.filter(x => x.id !== cur);
+    if (o.length) location.href = gameUrl(o[Math.floor(Math.random() * o.length)].id);
+  }
   function renderGame() {
     const g = byId(document.body.dataset.id || params.get("id"));
     const view = $("#gameView");
@@ -340,28 +353,46 @@
     document.title = `Jogar ${g.name} online grátis | Play Brasil`;
     const related = GAMES.filter(x => x.id !== g.id && x.category === g.category);
     const more = related.concat(GAMES.filter(x => x.id !== g.id && x.category !== g.category).sort(sorters.pop)).slice(0, 4);
+    const frame = () => `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="${sandboxOf(g)}"></iframe>`;
     const player = g.url
-      ? `<iframe src="${esc(g.url)}" title="${esc(g.name)}" allow="${esc(allowOf(g))}" allowfullscreen referrerpolicy="no-referrer" sandbox="${sandboxOf(g)}"></iframe>`
-      : `<div class="placeholder">${cover(g, "", true)}<div><h2>Integração em breve</h2><p>${esc(g.name)} ainda não tem uma fonte de jogo configurada. Adicione a URL no campo <code>url</code> em games.js, respeitando as permissões de incorporação do jogo.</p></div></div>`;
+      ? `<div class="gate">${cover(g, "", true)}<div class="gate-copy"><button class="btn play" id="play" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Jogar ${esc(g.name)}</button><small>O jogo é carregado de outro site quando você clica.</small></div></div>`
+      : `<div class="placeholder">${cover(g, "", true)}<div><h2>Integração em breve</h2><p>${esc(g.name)} ainda não tem uma fonte de jogo configurada.</p></div></div>`;
     view.innerHTML = `
       <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="${catUrl(g.category)}">${esc(g.category)}</a><span aria-hidden="true">/</span><span>${esc(g.name)}</span></nav>
       <div class="game-head"><h1>${esc(g.name)}</h1>${favBtn(g.id)}</div>
       <div class="player" id="player"${/^\d+\/\d+$/.test(g.ratio || "") ? ` style="aspect-ratio:${g.ratio}"` : ""}>${player}</div>
-      <div class="player-bar"><span>${g.url ? "Se o jogo não carregar, o site de origem pode bloquear a incorporação." : "Prévia da capa"}</span>
-        <span style="display:flex;gap:10px;align-items:center"><button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
+      <div class="player-bar"><span>${g.url ? `O jogo não carregou? <a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Abrir no site original</a>` : "Prévia da capa"}</span>
+        <span class="bar-btns"><span class="share-msg" id="shareMsg" role="status"></span><button class="btn ghost small" id="share" type="button">Compartilhar</button><button class="btn ghost small" id="rand" type="button">Jogo aleatório</button><button class="btn ghost small" id="fs" type="button">Tela cheia</button></span></div>
       <div class="info"><div class="meta"><a href="${catUrl(g.category)}">${esc(g.category)}</a><span>Popularidade ${g.popularity}</span>${g.credit ? `<span>Criado por ${esc(g.credit)}</span>` : ""}<span>Adicionado em ${fmtDate(g.added)}</span></div><p>${esc(g.desc)}</p></div>
       ${aboutHtml(g)}
       ${adSlot("game")}
       <section class="related"><div class="section-head"><h2>Jogos relacionados</h2></div><div class="grid">${more.map(x => card(x)).join("")}</div></section>`;
 
     const box = $("#player");
+    let started = false;
+    const start = () => {
+      if (started || !g.url) return;
+      started = true; box.innerHTML = frame(); Recent.add(g.id);
+      const f = box.querySelector("iframe"); if (f) f.focus();
+    };
+    if ($("#play")) $("#play").addEventListener("click", start);
     $("#fs").addEventListener("click", () => {
       if (document.fullscreenElement) return document.exitFullscreen();
       if (box.classList.contains("fs-fallback")) return box.classList.remove("fs-fallback");
-      if (g.url && openInBlank(g)) return;
+      if (g.url && openInBlank(g)) { Recent.add(g.id); return; }
+      start();
       const req = box.requestFullscreen || box.webkitRequestFullscreen;
       req ? Promise.resolve(req.call(box)).catch(() => box.classList.add("fs-fallback")) : box.classList.add("fs-fallback");
     });
+    $("#share").addEventListener("click", async () => {
+      const data = { title: `${g.name} | Play Brasil`, text: `Jogue ${g.name} grátis no Play Brasil`, url: location.href }, msg = $("#shareMsg");
+      try {
+        if (navigator.share) { await navigator.share(data); return; }
+        await navigator.clipboard.writeText(data.url); msg.textContent = "Link copiado";
+      } catch (e) { if (e && e.name === "AbortError") return; msg.textContent = "Não foi possível copiar o link"; }
+      setTimeout(() => { msg.textContent = ""; }, 2500);
+    });
+    $("#rand").addEventListener("click", randomGame);
     loadAds();
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") { const p = $("#player"); if (p) p.classList.remove("fs-fallback"); } });
@@ -382,6 +413,11 @@
   });
 
   mountChrome();
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#install").hidden = false; });
+  $("#install").addEventListener("click", () => { if (installEvt) { installEvt.prompt(); installEvt = null; $("#install").hidden = true; } });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone) $("#iosHint").hidden = false;
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
   if (page === "home") { initSearch(); renderHome(); }
   if (page === "games") { initSearch(v => { state.q = v; renderCatalog(); }); initCatalog(); }
   if (page === "game") { initSearch(); renderGame(); }

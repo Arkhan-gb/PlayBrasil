@@ -1171,5 +1171,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/mr-bullet.jpg?v=1796933130349",
     "url": "https://pkgames.org/mr-bullet/index.html",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "bowmasters",
+    "name": "Bowmasters",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/bowmasters.jpg?v=1796933183784",
+    "url": "https://www.madkidgames.com/full/bowmasters-archery-shooting",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

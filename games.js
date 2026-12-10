@@ -1283,5 +1283,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/sandbox-city.jpg?v=1796933596750",
     "url": "https://arcadrome.com/embed/sandbox-city",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "monkey-mart",
+    "name": "Monkey Mart",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/monkey-mart.jpg?v=1796933763599",
+    "url": "https://unblockedgamewtf.gitlab.io/monkey-mart/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

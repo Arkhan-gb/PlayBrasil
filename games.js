@@ -694,7 +694,7 @@ const GAMES = /*GAMES*/[
   },
   {
     "id": "fnaf-2",
-    "name": "Fnaf 2",
+    "name": "Five Night at Freddy's 2",
     "category": "Ação",
     "popularity": 70,
     "added": "2026-12-07",

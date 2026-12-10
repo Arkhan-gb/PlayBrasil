@@ -979,5 +979,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/five-nights-at-freddy-s-3.jpg?v=1796932209146",
     "url": "https://en.gameslol.net/data/fnaf/fnaf3.html",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "five-nights-at-freddy-s-4",
+    "name": "Five Nights at Freddy's 4",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/five-nights-at-freddy-s-4.jpg?v=1796932271272",
+    "url": "https://en.gameslol.net/data/fnaf/fnaf4.html",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

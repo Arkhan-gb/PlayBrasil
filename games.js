@@ -1091,5 +1091,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/prince-of-persia.jpg?v=1796932851137",
     "url": "https://dosdeck.com/game/prince-of-persia",
     "allow": "fullscreen; autoplay; gamepad; clipboard-write; accelerometer; encrypted-media; gyroscope; picture-in-picture"
+  },
+  {
+    "id": "adem-ve-havva",
+    "name": "Adem ve Havva",
+    "category": "Ação",
+    "popularity": 70,
+    "added": "2026-12-10",
+    "emoji": "⚡",
+    "colors": [
+      "#ff6a5c",
+      "#b3265a"
+    ],
+    "desc": "",
+    "cover": "img/adem-ve-havva.jpg?v=1796932923091",
+    "url": "https://html5.gamedistribution.com/14be1af7c626473893e1f79a40ad85c6/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

@@ -1410,5 +1410,20 @@ const GAMES = /*GAMES*/[
     "desc": "",
     "cover": "img/sonic-the-hedgehog-2.jpg?v=1797032692271",
     "url": "https://old-school-games.win/original-games/free-game-frame.html?src=%2Foriginal-games%2Fgenesis%2Findex.html%3From%3Dsonic-2"
+  },
+  {
+    "id": "gta-iii",
+    "name": "GTA III",
+    "category": "Mundo Aberto",
+    "popularity": 70,
+    "added": "2026-12-11",
+    "emoji": "",
+    "colors": [
+      "#1d4700",
+      "#102700"
+    ],
+    "desc": "",
+    "cover": "img/gta-iii.jpg?v=1797032767846",
+    "url": "https://old-school-games.win/play-runtime/gta3.html?lang=en"
   }
 ]/*END*/;

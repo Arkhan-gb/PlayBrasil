@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a/hfyQTnZJyzGO/e0NUEtkfuRaaSU+oUfkGZ4Lbq5xc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://commons.wikimedia.org https://upload.wikimedia.org https://api.openverse.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aXX5yfSiDyxFPDlGcQ0i9KjzCWL0EdlLZ5iMVahxDZo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://commons.wikimedia.org https://upload.wikimedia.org https://api.openverse.org; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <style id="fb">html{display:none}</style>
@@ -107,6 +107,7 @@ button:disabled{opacity:.55;cursor:wait}
     <nav class="tabs" aria-label="Seções do painel">
       <button class="tab" data-tab="jogos" type="button">Jogos</button>
       <button class="tab" data-tab="add" type="button">Adicionar ou editar</button>
+      <button class="tab" data-tab="bulk" type="button">Adicionar em lote</button>
       <button class="tab" data-tab="cats" type="button">Categorias</button>
       <button class="tab" data-tab="seo" type="button">Google</button>
     </nav>
@@ -131,6 +132,7 @@ button:disabled{opacity:.55;cursor:wait}
         <div>
           <div class="sec"><h3>Jogo</h3><div class="fields">
             <label class="f full">Código do jogo (iframe)<textarea id="gEmbed" placeholder="Cole aqui o código que começa com &lt;iframe …"></textarea><span class="status hint-s" id="eHint" role="status"></span></label>
+            <label class="f full">Site de origem (só para códigos cujo endereço começa com /; fica salvo)<input id="gBase" type="url" placeholder="https://old-school-games.win"></label>
             <label class="f full">Ou só o endereço do jogo (começa com https://)<input id="gUrl" type="url" placeholder="https://…"></label>
             <label class="f">Nome<input id="gName" maxlength="60"></label>
             <label class="f">Categoria<select id="gCat"></select></label>
@@ -164,6 +166,22 @@ button:disabled{opacity:.55;cursor:wait}
         <aside class="preview" aria-label="Prévia"><h3>Prévia no catálogo</h3><img id="pvImg" alt=""><strong id="pvName"></strong><span id="pvCat"></span></aside>
       </div>
       <div class="savebar"><button class="btn" id="gSave" type="button">Publicar</button><button class="btn ghost" id="gCancel" type="button">Limpar</button><span class="status" id="sMsg" role="status"></span></div>
+    </section>
+
+    <section class="tabpanel" id="tab-bulk" hidden>
+      <div class="panel">
+        <h2>Adicionar vários jogos de uma vez</h2>
+        <p class="hint">Cole vários códigos &lt;iframe&gt; um depois do outro. O painel lê o nome e o endereço de cada um, e você confere a lista antes de publicar tudo junto. As capas você coloca depois, editando cada jogo.</p>
+        <div class="fields">
+          <label class="f full">Códigos dos jogos<textarea id="bCode" rows="8" placeholder="&lt;iframe src=&quot;…&quot; title=&quot;Nome do jogo&quot; …&gt;&lt;/iframe&gt;"></textarea></label>
+          <label class="f">Site de origem (só para endereços que começam com /; fica salvo)<input id="bBase" type="url" placeholder="https://old-school-games.win"></label>
+          <label class="f">Categoria dos jogos<select id="bCat"></select></label>
+          <label class="f">Popularidade (0 a 100)<input id="bPop" type="number" min="0" max="100" value="70"></label>
+        </div>
+        <div class="row"><button class="btn ghost" id="bRead" type="button">Ler os códigos</button><span class="status" id="bMsg" role="status"></span></div>
+        <div id="bList" style="margin-top:16px"></div>
+        <div class="row"><button class="btn" id="bPub" type="button" hidden>Publicar todos</button></div>
+      </div>
     </section>
 
     <section class="tabpanel" id="tab-cats" hidden>
@@ -280,11 +298,15 @@ button:disabled{opacity:.55;cursor:wait}
     const code = $("#gEmbed").value.trim(); if (!code) return say("#eHint", "");
     if (/^https:\/\//i.test(code)) { $("#gUrl").value = code; return say("#eHint", "Endereço lido ✓"); }
     const f = new DOMParser().parseFromString(code, "text/html").querySelector("iframe");
-    const s = f && f.getAttribute("src");
+    let s = f ? f.getAttribute("src") : (/^\//.test(code) ? code : "");
+    if (s && !/^https?:/i.test(s)) {
+      if (!getBase()) return say("#eHint", "Esse endereço não tem o domínio. Preencha “Site de origem” acima (uma vez só) e cole de novo.", true);
+      s = resolveSrc(s, getBase());
+    }
     if (!s || !/^https:\/\//i.test(s)) return say("#eHint", "Não achei um endereço https:// nesse código. Cole o iframe completo.", true);
     $("#gUrl").value = s;
-    embedAllow = (f.getAttribute("allow") || "").replace(/[^a-z0-9;\- ]/gi, "").trim();
-    const t = (f.getAttribute("title") || "").trim();
+    embedAllow = f ? (f.getAttribute("allow") || "").replace(/[^a-z0-9;\- ]/gi, "").trim() : "";
+    const t = f ? (f.getAttribute("title") || "").trim() : "";
     if (!$("#gName").value.trim() && t) $("#gName").value = t.slice(0, 60);
     say("#eHint", "Endereço e permissões lidos do iframe ✓");
   }
@@ -312,6 +334,7 @@ button:disabled{opacity:.55;cursor:wait}
     $("#gCat").innerHTML = data.cats.map(c => `<option>${esc(c.name)}</option>`).join("");
     if (data.cats.some(c => c.name === cur)) $("#gCat").value = cur;
     $("#catList").textContent = data.cats.map(c => c.name).join(", ");
+    $("#bCat").innerHTML = data.cats.map(c => `<option>${esc(c.name)}</option>`).join("");
     const lc = $("#lcat").value; $("#lcat").innerHTML = '<option value="">Todas as categorias</option>' + data.cats.map(c => `<option>${esc(c.name)}</option>`).join(""); if (data.cats.some(c => c.name === lc)) $("#lcat").value = lc;
   }
   function setTab(n) {
@@ -322,6 +345,7 @@ button:disabled{opacity:.55;cursor:wait}
     refreshCats();
     $("#connPanel").hidden = true; $("#app").hidden = false; $("#cOut").hidden = false;
     $("#pill").classList.add("on"); $("#pillTxt").textContent = cfg.owner + "/" + cfg.repo;
+    $("#gBase").value = $("#bBase").value = getBase();
     $("#seoSite").value = siteUrl(); $("#seoMap").textContent = siteUrl() + "/sitemap.xml";
     setTab("jogos"); resetForm(); renderList();
   }
@@ -514,6 +538,62 @@ ${main}
   dz.addEventListener("drop", e => {
     const f = [...((e.dataTransfer && e.dataTransfer.files) || [])].find(x => /^image\//.test(x.type)); if (!f) return;
     e.preventDefault(); useBlob(f, "").catch(() => say("#imMsg", "Não consegui ler essa imagem.", true));
+  });
+
+
+  /* ---------- domínio de origem e adição em lote ---------- */
+  const BASE_KEY = "playhub:embedBase";
+  const getBase = () => { try { return localStorage.getItem(BASE_KEY) || ""; } catch { return ""; } };
+  const setBase = v => { try { localStorage.setItem(BASE_KEY, v); } catch {} };
+  const resolveSrc = (s, base) => { try { return new URL(s, base || undefined).href; } catch { return ""; } };
+  const cleanBase = v => v.trim().replace(/\/+$/, "");
+  $("#gBase").addEventListener("input", e => { setBase(cleanBase(e.target.value)); $("#bBase").value = getBase(); if ($("#gEmbed").value.trim()) parseEmbed(); });
+  $("#bBase").addEventListener("input", e => { setBase(cleanBase(e.target.value)); $("#gBase").value = getBase(); });
+  let bItems = [];
+  const hostOf = u => { try { return new URL(u).hostname; } catch { return ""; } };
+  function renderBulk() {
+    $("#bList").innerHTML = bItems.map((it, i) => `<div class="lrow"><strong>${i + 1}</strong>
+      <label class="f"><input data-bn="${i}" value="${esc(it.name)}" maxlength="60" aria-label="Nome do jogo ${i + 1}"></label>
+      <div class="tags"><span class="tag ok">${esc(hostOf(it.url))}</span></div>
+      <div class="acts"><button class="btn ghost small" data-bx="${i}" type="button">Remover</button></div></div>`).join("");
+    $("#bPub").hidden = !bItems.length;
+  }
+  $("#bRead").addEventListener("click", () => {
+    setBase(cleanBase($("#bBase").value)); $("#gBase").value = getBase();
+    const base = getBase(), doc = new DOMParser().parseFromString($("#bCode").value, "text/html");
+    let skipped = 0; bItems = [];
+    doc.querySelectorAll("iframe").forEach(f => {
+      let s = f.getAttribute("src") || "";
+      if (!/^https?:/i.test(s)) s = base ? resolveSrc(s, base) : "";
+      if (!/^https:\/\//i.test(s)) { skipped++; return; }
+      bItems.push({ name: (f.getAttribute("title") || "").trim().slice(0, 60) || "Jogo " + (bItems.length + 1), url: s, allow: (f.getAttribute("allow") || "").replace(/[^a-z0-9;\- ]/gi, "").trim() });
+    });
+    renderBulk();
+    say("#bMsg", bItems.length ? `${bItems.length} jogo(s) lido(s).` + (skipped ? ` ${skipped} ignorado(s) por falta do domínio ou por não serem https.` : "") + " Confira os nomes e publique." : (skipped ? "Esses códigos não têm o domínio. Preencha “Site de origem” e leia de novo." : "Não achei nenhum <iframe> no texto colado."), !bItems.length);
+  });
+  $("#bList").addEventListener("input", e => { const i = e.target.dataset.bn; if (i !== undefined && bItems[i]) bItems[i].name = e.target.value; });
+  $("#bList").addEventListener("click", e => { const x = e.target.closest("[data-bx]"); if (x) { bItems.splice(+x.dataset.bx, 1); renderBulk(); } });
+  $("#bPub").addEventListener("click", async () => {
+    if (!bItems.length) return;
+    busy(true); say("#bMsg", "Publicando…");
+    try {
+      await load();
+      const cat = data.cats.find(c => c.name === $("#bCat").value) || data.cats[0], pop = Math.max(0, Math.min(100, +$("#bPop").value || 70));
+      const today = new Date().toISOString().slice(0, 10), ids = new Set(data.games.map(g => g.id)), urls = new Set(data.games.map(g => g.url)), add = []; let dup = 0;
+      for (const it of bItems) {
+        const name = it.name.trim(); if (!name) continue;
+        if (urls.has(it.url)) { dup++; continue; }
+        const b = slug(name) || "jogo"; let id = b, n = 2; while (ids.has(id)) id = b + "-" + n++; ids.add(id); urls.add(it.url);
+        const g = { id, name, category: cat.name, popularity: pop, added: today, emoji: cat.icon || "", colors: [...cat.colors], desc: "", cover: "", url: it.url };
+        if (it.allow) g.allow = it.allow;
+        add.push(g);
+      }
+      if (!add.length) throw new Error(dup ? "Todos esses jogos já estão cadastrados." : "Nenhum jogo com nome.");
+      await commit(g => { add.forEach(x => g.push(x)); return g; }, `Adicionar ${add.length} jogos`);
+      bItems = []; renderBulk(); $("#bCode").value = ""; renderList();
+      await afterPublish("#bMsg", add.length + " jogo(s) publicado(s)" + (dup ? ` (${dup} já existia)` : ""));
+    } catch (e) { say("#bMsg", e.message, true); }
+    finally { busy(false); }
   });
 
   let watchId = 0;

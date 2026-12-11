@@ -1315,5 +1315,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/there-is-no-game-wd.jpg?v=1796952587460",
     "url": "https://kdata1.com/2015/6/there-is-no-game/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "cat-bird",
+    "name": "Cat Bird",
+    "category": "Aventura",
+    "popularity": 70,
+    "added": "2026-12-11",
+    "emoji": "🧭",
+    "colors": [
+      "#2dd4a7",
+      "#0e7c86"
+    ],
+    "desc": "",
+    "cover": "img/cat-bird.jpg?v=1796952634688",
+    "url": "https://arcadrome.com/embed/cat-bird-adventure",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

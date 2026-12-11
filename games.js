@@ -1299,5 +1299,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/monkey-mart.jpg?v=1796933763599",
     "url": "https://unblockedgamewtf.gitlab.io/monkey-mart/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "there-is-no-game-wd",
+    "name": "There Is No Game: WD",
+    "category": "Aventura",
+    "popularity": 70,
+    "added": "2026-12-11",
+    "emoji": "🧭",
+    "colors": [
+      "#2dd4a7",
+      "#0e7c86"
+    ],
+    "desc": "",
+    "cover": "img/there-is-no-game-wd.jpg?v=1796952587460",
+    "url": "https://kdata1.com/2015/6/there-is-no-game/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

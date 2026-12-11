@@ -1379,5 +1379,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/rooftop-snipers.jpg?v=1796952823771",
     "url": "https://games.playtropolis.com/rooftop-snipers/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "geometry-arrow",
+    "name": "Geometry Arrow",
+    "category": "Aventura",
+    "popularity": 70,
+    "added": "2026-12-11",
+    "emoji": "🧭",
+    "colors": [
+      "#2dd4a7",
+      "#0e7c86"
+    ],
+    "desc": "",
+    "cover": "img/geometry-arrow.jpg?v=1796952922201",
+    "url": "https://html5.gamedistribution.com/9ee26ba4405c456094c70af7dc31a524/?gd_sdk_referrer_url=https://www.blipzi.com/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

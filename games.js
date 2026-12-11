@@ -1395,5 +1395,20 @@ const GAMES = /*GAMES*/[
     "cover": "img/geometry-arrow.jpg?v=1796952922201",
     "url": "https://html5.gamedistribution.com/9ee26ba4405c456094c70af7dc31a524/?gd_sdk_referrer_url=https://www.blipzi.com/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "sonic-the-hedgehog-2",
+    "name": "Sonic the Hedgehog 2",
+    "category": "Aventura",
+    "popularity": 70,
+    "added": "2026-12-11",
+    "emoji": "🧭",
+    "colors": [
+      "#2dd4a7",
+      "#0e7c86"
+    ],
+    "desc": "",
+    "cover": "img/sonic-the-hedgehog-2.jpg?v=1797032692271",
+    "url": "https://old-school-games.win/original-games/free-game-frame.html?src=%2Foriginal-games%2Fgenesis%2Findex.html%3From%3Dsonic-2"
   }
 ]/*END*/;

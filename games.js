@@ -1409,7 +1409,8 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "",
     "cover": "img/sonic-the-hedgehog-2.jpg?v=1797032692271",
-    "url": "https://old-school-games.win/original-games/free-game-frame.html?src=%2Foriginal-games%2Fgenesis%2Findex.html%3From%3Dsonic-2"
+    "url": "https://old-school-games.win/original-games/free-game-frame.html?src=%2Foriginal-games%2Fgenesis%2Findex.html%3From%3Dsonic-2",
+    "allow": "fullscreen; autoplay; clipboard-read; clipboard-write; pointer-lock"
   },
   {
     "id": "gta-iii",

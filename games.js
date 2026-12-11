@@ -1426,21 +1426,5 @@ const GAMES = /*GAMES*/[
     "desc": "",
     "cover": "img/gta-iii.jpg?v=1797032767846",
     "url": "https://old-school-games.win/play-runtime/gta3.html?lang=en"
-  },
-  {
-    "id": "gta-iii-2",
-    "name": "GTA III",
-    "category": "Aventura",
-    "popularity": 70,
-    "added": "2026-12-11",
-    "emoji": "🧭",
-    "colors": [
-      "#2dd4a7",
-      "#0e7c86"
-    ],
-    "desc": "",
-    "cover": "img/gta-iii-2.jpg?v=1797033271073",
-    "url": "https://old-school-games.win/play-runtime/gta3.html?lang=en",
-    "allow": "autoplay; fullscreen; gamepad; keyboard-map"
   }
 ]/*END*/;

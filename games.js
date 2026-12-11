@@ -1363,5 +1363,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/shady-bears.jpg?v=1796952749466",
     "url": "https://freetoplayz.github.io/shady-bears/",
     "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
+  },
+  {
+    "id": "rooftop-snipers",
+    "name": "Rooftop Snipers",
+    "category": "Aventura",
+    "popularity": 70,
+    "added": "2026-12-11",
+    "emoji": "🧭",
+    "colors": [
+      "#2dd4a7",
+      "#0e7c86"
+    ],
+    "desc": "",
+    "cover": "img/rooftop-snipers.jpg?v=1796952823771",
+    "url": "https://games.playtropolis.com/rooftop-snipers/",
+    "allow": "autoplay; fullscreen; gamepad; keyboard-map ; xr-spatial-tracking; clipboard-write; accelerometer; magnetometer; gyroscope"
   }
 ]/*END*/;

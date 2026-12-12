@@ -1425,6 +1425,7 @@ const GAMES = /*GAMES*/[
     ],
     "desc": "",
     "cover": "img/gta-iii.jpg?v=1797032767846",
-    "url": "https://old-school-games.win/play-runtime/gta3.html?lang=en"
+    "url": "https://iii.quenq.com",
+    "allow": "accelerometer; autoplay; bluetooth; camera; clipboard-read; clipboard-write; cross-origin-isolated; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; local-fonts; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; window-management; xr-spatial-tracking; keyboard-map"
   }
 ]/*END*/;

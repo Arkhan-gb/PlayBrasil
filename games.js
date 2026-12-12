@@ -1474,5 +1474,21 @@ const GAMES = /*GAMES*/[
     "desc": "",
     "cover": "img/mario-63.jpg?v=1797034201033",
     "url": "https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0FJRs-GB0tEzpXDHNcHws4DnxfBCEW/?__gn_view=1"
+  },
+  {
+    "id": "fez",
+    "name": "FEZ",
+    "category": "Mundo Aberto",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "",
+    "colors": [
+      "#1d4700",
+      "#102700"
+    ],
+    "desc": "",
+    "cover": "img/fez.jpg?v=1797034425885",
+    "url": "https://wasm.rip/files/FEZ/fez.html",
+    "allow": "fullscreen; gamepad; autoplay; keyboard-map; clipboard-write; screen-wake-lock"
   }
 ]/*END*/;

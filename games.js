@@ -1490,5 +1490,20 @@ const GAMES = /*GAMES*/[
     "cover": "img/fez.jpg?v=1797034425885",
     "url": "https://wasm.rip/files/FEZ/fez.html",
     "allow": "fullscreen; gamepad; autoplay; keyboard-map; clipboard-write; screen-wake-lock"
+  },
+  {
+    "id": "granny-3",
+    "name": "Granny 3",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/granny-3.jpg?v=1797034669598",
+    "url": "https://wasm.rip/files/granny/granny3.html"
   }
 ]/*END*/;

@@ -1519,5 +1519,21 @@ const GAMES = /*GAMES*/[
     "cover": "img/the-binding-of-isaac-repentance.jpg?v=1797034951805",
     "url": "https://tboi.online/",
     "allow": "fullscreen; gamepad; autoplay; keyboard-map; clipboard-write; screen-wake-lock"
+  },
+  {
+    "id": "soccer-random",
+    "name": "Soccer Random",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/soccer-random.jpg?v=1797035595552",
+    "url": "https://files.twoplayergames.org/files/games/other/Soccer_Random/index.html",
+    "allow": "microphone"
   }
 ]/*END*/;

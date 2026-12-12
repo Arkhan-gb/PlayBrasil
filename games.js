@@ -1505,5 +1505,20 @@ const GAMES = /*GAMES*/[
     "desc": "",
     "cover": "img/granny-3.jpg?v=1797034669598",
     "url": "https://wasm.rip/files/granny/granny3.html"
+  },
+  {
+    "id": "plauge",
+    "name": "Plauge",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/plauge.jpg?v=1797034722981",
+    "url": "https://wasm.rip/files/plauge/index.html"
   }
 ]/*END*/;

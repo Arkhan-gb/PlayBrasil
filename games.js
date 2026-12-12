@@ -1445,22 +1445,6 @@ const GAMES = /*GAMES*/[
     "allow": "accelerometer; autoplay; bluetooth; camera; clipboard-read; clipboard-write; cross-origin-isolated; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; local-fonts; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; window-management; xr-spatial-tracking; keyboard-map"
   },
   {
-    "id": "hill-climb-racing",
-    "name": "Hill Climb Racing",
-    "category": "Mundo Aberto",
-    "popularity": 70,
-    "added": "2026-12-12",
-    "emoji": "",
-    "colors": [
-      "#1d4700",
-      "#102700"
-    ],
-    "desc": "",
-    "cover": "img/hill-climb-racing.jpg?v=1797033917481",
-    "url": "https://static.quenq.com/apps/hill-climb-racing/app.html",
-    "allow": "accelerometer; autoplay; encrypted-media; fullscreen; gamepad; screen-wake-lock"
-  },
-  {
     "id": "mario-63",
     "name": "Mario 63",
     "category": "Mundo Aberto",

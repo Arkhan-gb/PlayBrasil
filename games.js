@@ -1459,5 +1459,20 @@ const GAMES = /*GAMES*/[
     "cover": "img/hill-climb-racing.jpg?v=1797033917481",
     "url": "https://static.quenq.com/apps/hill-climb-racing/app.html",
     "allow": "accelerometer; autoplay; encrypted-media; fullscreen; gamepad; screen-wake-lock"
+  },
+  {
+    "id": "mario-63",
+    "name": "Mario 63",
+    "category": "Mundo Aberto",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "",
+    "colors": [
+      "#1d4700",
+      "#102700"
+    ],
+    "desc": "",
+    "cover": "img/mario-63.jpg?v=1797034201033",
+    "url": "https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0FJRs-GB0tEzpXDHNcHws4DnxfBCEW/?__gn_view=1"
   }
 ]/*END*/;

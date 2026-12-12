@@ -1429,22 +1429,6 @@ const GAMES = /*GAMES*/[
     "allow": "fullscreen; gamepad; autoplay; keyboard-map; clipboard-write; screen-wake-lock"
   },
   {
-    "id": "gta-san-andreas",
-    "name": "GTA San Andreas",
-    "category": "Mundo Aberto",
-    "popularity": 70,
-    "added": "2026-12-12",
-    "emoji": "",
-    "colors": [
-      "#1d4700",
-      "#102700"
-    ],
-    "desc": "",
-    "cover": "img/gta-san-andreas.jpg?v=1797033874632",
-    "url": "https://san.quenq.com",
-    "allow": "accelerometer; autoplay; bluetooth; camera; clipboard-read; clipboard-write; cross-origin-isolated; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; local-fonts; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; window-management; xr-spatial-tracking; keyboard-map"
-  },
-  {
     "id": "mario-63",
     "name": "Mario 63",
     "category": "Mundo Aberto",

@@ -1535,5 +1535,21 @@ const GAMES = /*GAMES*/[
     "desc": "",
     "cover": "img/crashout-crew.jpg?v=1797034763615",
     "url": "https://wasm.rip/files/cc/index.html"
+  },
+  {
+    "id": "the-binding-of-isaac-repentance",
+    "name": "The Binding of Isaac: Repentance+",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/the-binding-of-isaac-repentance.jpg?v=1797034951805",
+    "url": "https://tboi.online/",
+    "allow": "fullscreen; gamepad; autoplay; keyboard-map; clipboard-write; screen-wake-lock"
   }
 ]/*END*/;

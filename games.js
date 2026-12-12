@@ -1520,5 +1520,20 @@ const GAMES = /*GAMES*/[
     "desc": "",
     "cover": "img/plauge.jpg?v=1797034722981",
     "url": "https://wasm.rip/files/plauge/index.html"
+  },
+  {
+    "id": "crashout-crew",
+    "name": "Crashout Crew",
+    "category": "Puzzle",
+    "popularity": 70,
+    "added": "2026-12-12",
+    "emoji": "🧩",
+    "colors": [
+      "#a78bff",
+      "#5b3fd1"
+    ],
+    "desc": "",
+    "cover": "img/crashout-crew.jpg?v=1797034763615",
+    "url": "https://wasm.rip/files/cc/index.html"
   }
 ]/*END*/;
